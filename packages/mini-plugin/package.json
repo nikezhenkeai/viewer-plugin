@@ -1,0 +1,17 @@
+{
+  "name": "@soulmate/mini-plugin",
+  "version": "1.0.0",
+  "description": "Mini-program plugin project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ts-essentials": "^9.3.0"
+  },
+  "devDependencies": {
+    "ts-loader": "^9.2.6"
+  },
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,46 @@
+{
+  "version": "2.0",
+  "reqId": "20260508-prop正面朝向指定",
+  "title": "splat-studio Prop 标注 — 正面朝向指定（方案 E：默认面向相机 + 四面点选）",
+  "createdAt": "2026-05-08T15:42:00+08:00",
+  "updatedAt": "2026-05-08T16:34:00+08:00",
+  "currentPhase": "IMPL_SELF_CHECK",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-05-08T15:42:00+08:00", "completedAt": "2026-05-08T15:42:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-05-08T15:42:00+08:00", "completedAt": "2026-05-08T15:48:00+08:00", "agent": "01-init-agent", "outputs": ["state.json[metadata.relatedArchives]", "01_init_prd.md[相关历史章节]"] },
+    "CLARIFY_ANALYZE":         { "status": "COMPLETED", "startedAt": "2026-05-08T15:48:00+08:00", "completedAt": "2026-05-08T15:55:00+08:00", "agent": "02-clarify-agent", "outputs": ["02_clarify_analysis.md"] },
+    "CLARIFY_DIALOG":          { "status": "COMPLETED", "startedAt": "2026-05-08T15:55:00+08:00", "completedAt": "2026-05-08T15:58:00+08:00", "agent": "02-clarify-agent", "clarifyRounds": 1, "outputs": ["03_clarify_prd-refined.md[澄清决策章节]"], "decisions": { "CL-1": "A-完全交给face-picker", "CL-2": "A-锁定不跟随相机", "CL-3": "同意-DESIGN阶段固化对照表", "CL-4": "A-切工具完全放弃创建" } },
+    "CLARIFY_REFINE":          { "status": "COMPLETED", "startedAt": "2026-05-08T15:58:00+08:00", "completedAt": "2026-05-08T16:06:00+08:00", "agent": "02-clarify-agent", "decision": "ACCEPT", "outputs": ["03_clarify_prd-refined.md"] },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-05-08T16:06:00+08:00", "completedAt": "2026-05-08T16:08:00+08:00", "agent": "03-design-agent", "searchesUsed": 12, "outputs": ["context[exploration]"] },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-05-08T16:08:00+08:00", "completedAt": "2026-05-08T16:15:00+08:00", "agent": "03-design-agent", "teamsMode": "single", "outputs": ["04_design_tech-design.md", "risks.json"], "risksIdentified": 7 },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-05-08T16:15:00+08:00", "completedAt": "2026-05-08T16:34:00+08:00", "agent": "03-design-agent", "outputs": ["05_design_task-breakdown.md"], "tasks": { "architect": 6, "business": 10, "total": 16 } },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "COMPLETED", "startedAt": "2026-05-08T16:34:00+08:00", "completedAt": "2026-05-08T16:42:00+08:00", "agent": "04-implement-agent", "outputs": ["types/editor.ts[v0.5.0]", "utils/facePickingMath.ts[v1.0.0 新增]", "composables/useSelection/face-picker.ts[v1.0.0 新增]", "composables/useSelection/useFacePicker.ts[v1.0.0 新增]", "composables/useSelection/index.ts[v1.1.0]"], "completedTasks": ["A-01", "A-03", "A-04", "A-05", "A-06"], "deferredTasks": ["A-02 → B-02 (LL-004)"], "checkpoint": { "phase": "IMPL_ARCHITECT_BACKEND", "timestamp": "2026-05-08T16:42:00+08:00", "snapshot": { "changedFiles": 5, "newFiles": 3, "searchBudgetUsed": 1 } } },
+    "IMPL_CODE":               { "status": "PENDING" },
+    "IMPL_SELF_CHECK":         { "status": "PENDING" },
+    "TEST_PLAN":               { "status": "PENDING" },
+    "TEST_EXECUTE":            { "status": "PENDING" },
+    "TEST_VERDICT":            { "status": "PENDING" },
+    "ARCHIVE_COMPLETE":        { "status": "PENDING" }
+  },
+  "evolution": { "corrections": [], "retries": [], "learnings": [] },
+  "searchBudget": {
+    "totalUsed": 0,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 12, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "metadata": {
+    "priority": "P1",
+    "keywords": ["splat-studio", "prop", "正面朝向", "rotation.y", "OBB", "FacePicker", "标注", "框选", "创建驱动"],
+    "relatedArchives": ["20260422-splat-studio-scene-config-editor", "20260427-创建驱动标注", "20260427-splat-studio-create-driven-annotation"],
+    "prdSource": "docs/prd/20260508-splat-studio-prop-front-face-picking.md",
+    "iteratesFrom": null,
+    "branches": { "viewer-plugin": "feat/splat-studio" },
+    "branchStrategy": "reuse-shared"
+  }
+}

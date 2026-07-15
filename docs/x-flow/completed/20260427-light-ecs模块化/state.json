@@ -1,0 +1,547 @@
+{
+  "schemaVersion": "1.0",
+  "reqId": "REQ-20260427-light-ecs-module",
+  "title": "Light ECS 模块化改造（含 sky/cloud/ambient/directional 子模块）",
+  "slug": "20260427-light-ecs模块化",
+  "priority": "P0",
+  "createdAt": "2026-04-27T10:57:00+08:00",
+  "lastUpdatedAt": "2026-04-28T15:47:00+08:00",
+  "owner": "fancylin",
+  "currentPhase": "COMPLETED",
+  "currentPhaseStatus": "archived",
+  "completedAt": "2026-04-28T15:47:00+08:00",
+  "archivedTo": "docs/x-flow/completed/20260427-light-ecs模块化/",
+  "phaseHistory": [
+    {
+      "phase": "01-init-setup",
+      "status": "done",
+      "startedAt": "2026-04-27T10:57:00+08:00",
+      "finishedAt": "2026-04-27T10:58:00+08:00",
+      "agent": "init-agent",
+      "outputs": ["state.json", "risks.json", "README.md", "prd.md"]
+    },
+    {
+      "phase": "02-init-archive-scan",
+      "status": "done",
+      "startedAt": "2026-04-27T10:59:00+08:00",
+      "finishedAt": "2026-04-27T11:28:00+08:00",
+      "agent": "init-agent",
+      "outputs": ["state.json (relatedArchives)", "prd.md (附录A)"]
+    },
+    {
+      "phase": "03-clarify-analyze",
+      "status": "done",
+      "startedAt": "2026-04-27T11:28:00+08:00",
+      "finishedAt": "2026-04-27T11:30:00+08:00",
+      "agent": "clarify-agent",
+      "outputs": ["artifacts/03-clarify-analyze.md"],
+      "summary": "5 项待澄清（0 P0, 5 P1），进入 DIALOG"
+    },
+    {
+      "phase": "04-clarify-dialog",
+      "status": "done",
+      "startedAt": "2026-04-27T11:30:00+08:00",
+      "finishedAt": "2026-04-27T11:36:00+08:00",
+      "agent": "clarify-agent",
+      "outputs": ["artifacts/04-clarify-dialog.md", "prd.md (§9.1 决议补丁)"],
+      "summary": "5 项 P1 全部收敛：D-5 sun默认值 / D-6 删cloud.enabled / D-7 重复name后者覆盖 / D-8 未注册throw / D-9 锁定方案A链式use"
+    },
+    {
+      "phase": "05-clarify-refine",
+      "status": "done",
+      "startedAt": "2026-04-27T11:36:00+08:00",
+      "finishedAt": "2026-04-27T11:52:00+08:00",
+      "agent": "clarify-agent",
+      "outputs": ["03_clarify_prd-refined.md (v1.1.0 — 澄清决议合并到业务章节)"],
+      "summary": "PRD 精化：D-5/D-6/D-7/D-8/D-9 已合并到 §3.1.2/§3.1.3/§3.1.4/§3.1.5/§3.1.6/§3.1.8/§5.2/§5.3，用户 ACK 继续"
+    },
+    {
+      "phase": "06-design-explore",
+      "status": "done",
+      "startedAt": "2026-04-27T11:40:00+08:00",
+      "finishedAt": "2026-04-27T11:52:00+08:00",
+      "agent": "design-architect-agent",
+      "outputs": ["artifacts/06-design-explore.md"],
+      "summary": "现状摸底完成：5 子模块现状代码映射 / 12 项 Breaking 改造清单 / 5 项风险信号（含 DebugPanel.vue 26 处调用迁移） / 给 DESIGN_ARCHITECT 4 项待决设计抉择",
+      "searchBudget": { "used": 24, "limit": 50, "remaining": 26 }
+    },
+    {
+      "phase": "07-design-architect",
+      "status": "done",
+      "startedAt": "2026-04-27T12:55:00+08:00",
+      "finishedAt": "2026-04-27T14:18:00+08:00",
+      "agent": "design-architect-agent",
+      "outputs": [
+        "04_design_tech-design.md (v1.1.0 — 用户决策合并)",
+        "risks.json (RISK-DA001/DA002 mitigated + decisionRecord + 新增 RISK-DA008)"
+      ],
+      "summary": "技术设计完成 v1.1.0：5 模块（1 主+4 子）接口契约 + 7 个 ADR 全部锁定 + 8 个 RISK-DA。用户决策：DA-3=B（立即 Breaking + DebugPanel 26 处迁移）/ DA-4=A（同步删 SkyConfig.enabled）",
+      "searchBudget": { "used": 26, "limit": 50, "remaining": 24 },
+      "userDecisions": [
+        { "riskId": "RISK-DA001", "decision": "B", "rationale": "改造干净彻底，避免遗留 @deprecated 技术债" },
+        { "riskId": "RISK-DA002", "decision": "A", "rationale": "与 D-6 对称；demo 0 影响" }
+      ]
+    },
+    {
+      "phase": "08-design-task-split",
+      "status": "done",
+      "startedAt": "2026-04-27T14:18:00+08:00",
+      "finishedAt": "2026-04-27T14:35:00+08:00",
+      "agent": "03-design-agent",
+      "outputs": ["05_design_task-breakdown.md"],
+      "summary": "任务拆分完成：4 架构 + 12 业务（含 D1/D2 Breaking 删除 + DebugPanel 26 处迁移 + T2 强制回归）；关键路径 23 复杂度；用户 ACK 进入 Phase 09",
+      "searchBudget": { "used": 26, "limit": 50, "remaining": 24 }
+    },
+    {
+      "phase": "09-impl-architect-backend",
+      "status": "halted",
+      "startedAt": "2026-04-27T14:40:00+08:00",
+      "finishedAt": "2026-04-27T15:01:00+08:00",
+      "agent": "impl-architect-agent",
+      "outputs": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/ecs.ts (v3.1.0 + assertModuleRegistered)",
+        "packages/viewer-sdk/src/types/gs.ts (v1.1.0 — 删 SkyConfig.enabled/CloudConfig.enabled + 新增 SkySunConfig)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts (v2.1.0 — use/launch 链式 API + 4处 .enabled 访问点同步)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/ (9 新文件：types.ts / light-module.ts / ambient/ / directional/ / sky/(含 sky-uniforms.ts) / cloud/(含 cloud-texture.ts) / index.ts)"
+      ],
+      "summary": "架构骨架 4 任务（A1~A4）全部 DONE：A1 assertModuleRegistered throw 护栏 / A2 types/gs.ts 字段调整 + 4处 .enabled 访问点同步 / A3 light/ 5 模块骨架+2 纯函数辅助文件 / A4 WebEngine.use().launch() 链式 API（CORR-009: start→launch 避免与现有主循环启动方法冲突）。Lint: 0 ERROR。HALT 等待用户 ACK 进入 Phase 10 IMPL_CODE",
+      "searchBudget": { "used": 26, "limit": 50, "remaining": 24 },
+      "corrections": [
+        {
+          "id": "CORR-009",
+          "type": "naming-deviation",
+          "summary": "链式入口由设计文档 §3.3.7 的 start() 改名为 launch()",
+          "reason": "WebEngine 已存在 public start(): void（主循环启动, scene-manager.ts:821），TS 2393 重复实现冲突",
+          "impact": "low — API 语义不变（bootstrap + register），文档已同步登记",
+          "appliedAt": ["scene-manager.ts @changelog", "scene-manager.ts launch() JSDoc", "05_design_task-breakdown.md @changelog"]
+        }
+      ],
+      "checkpoint": {
+        "phase": "09-impl-architect-backend",
+        "timestamp": "2026-04-27T15:01:00+08:00",
+        "completedTasks": ["A1", "A2", "A3", "A4"],
+        "snapshot": {
+          "filesCreated": 9,
+          "filesModified": 3,
+          "lintErrors": 0,
+          "lintWarnings": 6,
+          "lintHints": 3,
+          "note": "所有 lint WARN/HINT 均为既有代码问题，与本次架构骨架改动无关"
+        }
+      }
+    },
+    {
+      "phase": "10-impl-code",
+      "status": "halted",
+      "startedAt": "2026-04-27T15:05:00+08:00",
+      "finishedAt": "2026-04-27T16:22:00+08:00",
+      "agent": "impl-code-agent",
+      "outputs": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/sky/sky-module.ts (v1.0.0 — 268 行 SkyModule 业务实现 + 10 静态 API)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/cloud/cloud-texture.ts (新增工具模块)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/cloud/cloud-module.ts (v1.0.0 — 388 行 CloudModule 业务实现 + 11 静态 API + 吸收 CloudAnimationModuleAdapter 职责)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/ambient/ambient-module.ts (业务实现)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/directional/directional-module.ts (业务实现)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/light-module.ts (LightModule 容器实现)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/index.ts (barrel 导出 LightModule/AmbientModule/SkyModule/DirectionalModule/CloudModule 类+单例+类型)",
+        "packages/viewer-sdk/src/sdk/index.ts (bootstrap → use(lightModule).launch())",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts (v2.3.0 D1 Breaking 清理 + v2.4.0 新增 public get ctx() getter)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/adapters/index.ts (v1.1.0 — 删除 CloudAnimationModuleAdapter 导出)",
+        "【已删除】packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/adapters/cloud-animation-module-adapter.ts",
+        "packages/scene-operator-template/h5/src/components/DebugPanel.vue (D2 — 26 处 sceneManager.setSky*/setCloud* 全部迁移到 SkyModule/CloudModule 静态 API + try/catch 探测 enabled 状态)",
+        "packages/scene-operator-template/h5/public/config/proj_chinese_garden/model.meta.region_replace_spark_npc.json / -v2.json / -v3.json (D4 — 3 处 lighting.cloud.enabled 字段删除)"
+      ],
+      "summary": "业务实现全部 DONE：S1~S5 sky 模块 / A1~A2 ambient / Di1~Di2 directional / C1~C2 cloud / T1 LightModule 容器 / D1 scene-manager Breaking 清理（删除 sky 13 方法 + cloud 14 方法 + setupAmbientLight/createDirectionalLight/createDefaultDirectionalLights/setupSky/setupCloud 等；setupLights 精简为仅协调 HDRI + PointLight）/ D2 DebugPanel.vue 26 处迁移（新增 WebEngine.ctx getter 配套）/ D3 删除 CloudAnimationModuleAdapter / D4 demo JSON 3 处 cloud.enabled 字段删除。Lint: scene-manager.ts 0 ERROR（WARN/HINT 均为历史遗留）。HALT 等待用户 ACK 进入 Phase 11（T2 DebugPanel 17 项手动回归）",
+      "searchBudget": { "used": 32, "limit": 50, "remaining": 18 },
+      "checkpoint": {
+        "phase": "10-impl-code",
+        "timestamp": "2026-04-27T16:22:00+08:00",
+        "completedTasks": ["S1", "S2", "S3", "S4", "S5", "A1", "A2", "Di1", "Di2", "C1", "C2", "T1", "D1", "D2", "D3", "D4"],
+        "snapshot": {
+          "filesCreated": 2,
+          "filesModified": 10,
+          "filesDeleted": 1,
+          "lintErrors": 0,
+          "lintWarnings": 10,
+          "lintHints": 3,
+          "note": "所有 lint WARN/HINT 均为既有代码问题；scene-manager.ts lint 0 ERROR；DebugPanel.vue lint 0 issues"
+        }
+      }
+    },
+    {
+      "phase": "11-impl-self-check",
+      "status": "done",
+      "startedAt": "2026-04-27T17:28:00+08:00",
+      "finishedAt": "2026-04-27T21:20:00+08:00",
+      "agent": "implement-agent",
+      "outputs": [
+        "06_impl_log.md (Phase 09+10+11 累计执行日志)",
+        "changed-files.md (变更清单：11 新增 + 10 修改 + 1 删除，净 -352 行)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/config-manager.ts (@changelog v1.1.0 补)",
+        "packages/viewer-sdk/src/sdk/index.ts (@changelog v1.1.0 补)",
+        "packages/scene-operator-template/h5/src/components/DebugPanel.vue (@changelog v1.1.0 补 + 二次修订避开 SFC 编译陷阱)",
+        ".codebuddy/memory/evolve/corrections.md (新增 EVOL-20260427-001)",
+        ".codebuddy/memory/index.json (entries 20→21, evolve 9→10)"
+      ],
+      "summary": "自检通过：(1) @changelog 合规 — light/* 10 新文件全合规；scene-manager.ts/types 已合规；config-manager.ts/sdk/index.ts/DebugPanel.vue 三处缺失已补齐。(2) Lint — 业务代码 0 ERROR（个别 prettier/parser 告警为既有问题）。(3) 前端运行验证（v4.3.2 强制） — vite dev @ 8081 启动成功，DebugPanel.vue 修复 markdown-table+*/ SFC 编译陷阱后 0 错误。(4) 进化沉淀 EVOL-20260427-001。HALT 等待用户 ACK 进入 Phase 12（执行 T2 DebugPanel 17 项手动回归）",
+      "searchBudget": { "used": 35, "limit": 50, "remaining": 15 },
+      "corrections": [
+        {
+          "id": "CORR-010",
+          "type": "hotfix-bug",
+          "summary": "config-manager.ts getLightingConfig 改为幂等加载 + 并发去重 Promise（v1.1.0）",
+          "reason": "LightModule.init 期间多个子模块并发触发 getLightingConfig，原非幂等实现抛错",
+          "impact": "medium — 避免 LightModule 启动崩溃",
+          "appliedAt": ["config-manager.ts @changelog"]
+        },
+        {
+          "id": "EVOL-20260427-001",
+          "type": "defect-trace-self-introduced",
+          "summary": "Vue SFC <script> 内 @changelog 不能用 markdown 表格 + 裸 */ 序列（导致 vite-vue 编译失败）",
+          "reason": "babel parser 把 markdown table 的 | 当位运算符；setSky*/setCloud* 中的 */ 提前关闭 JSDoc",
+          "impact": "high — 已沉淀 EVOL-20260427-001 到 corrections.md + index.json；建议同步补充到 code-indexing-spec.md",
+          "appliedAt": ["DebugPanel.vue @changelog 修订", ".codebuddy/memory/evolve/corrections.md", ".codebuddy/memory/index.json"]
+        },
+        {
+          "id": "BUG-002 / EVOL-20260427-002",
+          "type": "hotfix-bug-user-reported-regression",
+          "summary": "T2 手动回归发现「人物身上的光不见了」。根因：D1 Breaking 删除 createDefaultDirectionalLights 兜底后，LightModule.init 仅按 lighting 字段决策 register；当配置无 lighting 字段时，0 子模块被 register → 0 光源",
+          "reason": "「字段存在即启用」语义只适用于装饰性模块（sky/cloud），不适用于人物可见性必需的 ambient/directional",
+          "impact": "high — 修复 light-module.ts (v1.1.0) + directional-module.ts (v1.1.0)：ambient/directional 永远 register；DirectionalModule 增 DEFAULT_DIRECTIONAL_CONFIGS 内置 3 灯（主/补/背，与旧 createDefaultDirectionalLights 等价）",
+          "verification": "vite HMR 重编 0 错误；浏览器 console 输出 [LightModule] ... (fallback: ambient-default, directional-default) + [DirectionalModule] ... 3 lights = [__default_key, __default_fill, __default_back] (using DEFAULT_DIRECTIONAL_CONFIGS fallback)；街景截图渲染正常",
+          "appliedAt": ["light/light-module.ts @changelog v1.1.0", "light/directional/directional-module.ts @changelog v1.1.0", ".codebuddy/memory/evolve/corrections.md (EVOL-20260427-002)", ".codebuddy/memory/index.json (entries 21→22, evolve 10→11)"]
+        }
+      ],
+      "checkpoint": {
+        "phase": "11-impl-self-check",
+        "timestamp": "2026-04-27T18:40:00+08:00",
+        "completedTasks": ["self-check-changelog", "self-check-lint", "self-check-frontend-runtime", "self-check-evolve-capture", "bugfix-bug-002-character-lighting"],
+        "snapshot": {
+          "filesCreated": 2,
+          "filesModified": 7,
+          "lintErrors": 0,
+          "lintWarnings": 10,
+          "lintHints": 3,
+          "viteDevStatus": "ok @ http://localhost:8081/",
+          "note": "BUG-002 修复后：LightModule init 输出 [ambient, directional] (fallback: ambient-default, directional-default)；浏览器渲染恢复"
+        }
+      }
+    },
+    {
+      "phase": "06-design-explore",
+      "status": "done",
+      "startedAt": "2026-04-27T21:20:00+08:00",
+      "finishedAt": "2026-04-27T21:30:00+08:00",
+      "agent": "design-architect-agent",
+      "outputs": ["artifacts/06-design-explore-v2.md"],
+      "summary": "二次 Phase 06 完成：产出增量摸底报告 06-design-explore-v2.md — 覆盖 setupLights 入口（18 行）+ HDRI 12 public API + 4 private loader + 3 字段 + PointLight 1 private 方法 + DebugPanel 12 处调用点精确定位 + 6 项待决设计抉择 (DA-5~DA-10) + 4 项风险 (RISK-DA009~DA012) + HdriModule/PointLightModule 骨架建议 + scene-manager 清理范围预判（~280 行）",
+      "note": "增量模式 — 保留原 artifacts/06-design-explore.md，新增 artifacts/06-design-explore-v2.md",
+      "searchBudget": { "used": 35, "limit": 50, "remaining": 15 }
+    },
+    {
+      "phase": "07-design-architect",
+      "status": "done",
+      "startedAt": "2026-04-27T21:30:00+08:00",
+      "finishedAt": "2026-04-27T21:40:00+08:00",
+      "agent": "design-architect-agent",
+      "outputs": [
+        "04_design_tech-design.md (v1.2.0 — 新增 §8 HdriModule + §9 PointLightModule + §10 API 迁移映射 + §11 ADR-8/ADR-9 + §12 RISK-DA009~DA012 + §13 DA-5~DA-10)",
+        "risks.json (追加 RISK-DA009~DA012)"
+      ],
+      "summary": "二次 Phase 07 完成 v1.2.0：HdriModule (priority 59, 12 static API, Debug+生产双路径) + PointLightModule (priority 64, 无 static API YAGNI) 接口契约定稿；DA-5~DA-10 自主决策（均基于进化记忆+YAGNI+BUG-002 经验）；RISK-DA009 (DebugPanel 12 处迁移回归) open / DA010~DA012 mitigated",
+      "searchBudget": { "used": 35, "limit": 50, "remaining": 15 }
+    },
+    {
+      "phase": "08-design-task-split",
+      "status": "halted",
+      "startedAt": "2026-04-27T21:40:00+08:00",
+      "finishedAt": "2026-04-27T21:50:00+08:00",
+      "agent": "03-design-agent",
+      "outputs": [
+        "05_design_task-breakdown.md (v1.2.0 — 追加 B8 HdriModule + B9 PointLightModule + B10 LightModule.init 追加 + D6 DebugPanel 12 处 HDRI 迁移 + D7 scene-manager 清理 22 项 + T3 HDRI 手动回归)"
+      ],
+      "summary": "二次 Phase 08 完成 v1.2.0：5 增量任务（B8/B9/B10/D6/D7/T3）+ 关键路径 12 复杂度（并行 10）+ 依赖图绘制 + 文件影响清单（2 新增+5 修改+0 删除，净 +30 行）。建议 Phase 09 (v2) 跳过（无新架构原语），直接进入 Phase 10 (v2) IMPL_CODE。HALT 等待用户 ACK 增量任务清单",
+      "searchBudget": { "used": 35, "limit": 50, "remaining": 15 }
+    },
+    {
+      "phase": "10-impl-code",
+      "status": "done",
+      "startedAt": "2026-04-27T21:50:00+08:00",
+      "finishedAt": "2026-04-27T22:35:00+08:00",
+      "agent": "impl-code-agent",
+      "round": 2,
+      "outputs": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/hdri/hdri-module.ts (新增 ~400 行 — HdriState 5 字段 / 12 静态 API / 3 private static loader 改 Promise / init 缓存 config)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/point-light/point-light-module.ts (新增 ~150 行 — PointLightState lights Map / createPointLight 纯函数 / 无 static API YAGNI)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/types.ts (@changelog v1.1.0 — 追加 HdriState/PointLightState 重导出)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/index.ts (@changelog v1.2.0 — barrel 追加 HdriModule/hdriModule + PointLightModule/pointLightModule)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/light-module.ts (@changelog v1.2.0 — init 追加按 lighting.hdri/points 字段决策 register；HDRI 在 ambient 前注册以确保 scene.environment 就绪)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/index.ts (barrel 追加 HdriModule/PointLightModule + HdriState/PointLightState 类型导出)",
+        "packages/scene-operator-template/h5/src/components/DebugPanel.vue (@changelog v1.2.0 D6 — 12 处 HDRI API 全部迁移到 HdriModule.xxx(ctx, ...) 静态 API；try/catch 包裹避免无 lighting.hdri 场景下 throw)",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts (@changelog v2.5.0 D7 — Breaking 删除 22 项：12 public HDRI API + 4 private loader + createPointLight + parseColor + setupLights 入口 + 3 字段 + loadScene 调用点 + import UltraHDRLoader/KTX2Loader/RGBELoader/HDRIConfig/PointLightConfig/ColorValue)"
+      ],
+      "summary": "Phase 10 (v2) 完成 6 项增量任务（B8/B9/B10/D6/D7 + types/barrel）：(1) B8 HdriModule 业务实现 — HdriState 含 config 缓存字段，12 static API 全部走 assertModuleRegistered；(2) B9 PointLightModule — 极简 lights Map 容器 + 纯函数 createPointLight；(3) B10 LightModule.init 追加 2 个 register（HDRI priority 59 在 ambient 前 / PointLight priority 64 在 directional 后）；(4) D6 DebugPanel 12 处 HDRI 调用全部从 props.sceneManager.xxx() 迁移到 HdriModule.xxx(ctx, ...) + try/catch 容错；(5) D7 scene-manager.ts 清理 22 项 — 全删除替代为说明性注释保留语义连续性。lint 0 ERROR / tsc 仅预存 TS6133 unused 告警 / 类型检查通过。",
+      "checkpoint": {
+        "phase": "10-impl-code",
+        "round": 2,
+        "timestamp": "2026-04-27T22:35:00+08:00",
+        "completedTasks": ["B8", "B9", "B10", "D6", "D7"],
+        "snapshot": {
+          "filesCreated": 2,
+          "filesModified": 6,
+          "filesDeleted": 0,
+          "linesNetDelta": "约 -270 行（新增 HdriModule/PointLightModule ~550 行，scene-manager 删除 ~820 行）",
+          "lintErrorsNew": 0,
+          "lintWarningsAll": 17,
+          "tscErrors": 0,
+          "tscWarnings": "44 (全部预存 TS6133 unused，无新增)",
+          "note": "本次 D7 同时修复了 BUG-002 残留的 directional-module.ts 3 个 prettier/prefer-template 错误"
+        }
+      }
+    },
+    {
+      "phase": "11-impl-self-check",
+      "status": "done",
+      "startedAt": "2026-04-27T22:35:00+08:00",
+      "finishedAt": "2026-04-27T22:40:00+08:00",
+      "agent": "implement-agent",
+      "round": 2,
+      "outputs": [
+        "lint check: scene-manager.ts 0 ERROR / 10 WARN (预存) / light/* 0 ERROR / DebugPanel 1 ERROR (预存 SFC tsconfig)",
+        "tsc check: viewer-sdk 0 type error / 44 unused warning (预存)"
+      ],
+      "summary": "Phase 11 (v2) 自检通过：(1) @changelog 全部到位（HdriModule v1.0.0 / PointLightModule v1.0.0 / types v1.1.0 / light barrel v1.2.0 / light-module v1.2.0 / DebugPanel v1.2.0 / scene-manager v2.5.0）；(2) Lint — 业务代码 0 ERROR，预存告警未增加；(3) Tsc 类型检查 — 0 type error，无 missing reference / 类型不匹配问题，证明 D7 删除完整且引用方已正确迁移；(4) 顺带修复 BUG-002 残留的 directional-module.ts 3 个 prettier 错误。HALT 等待用户 ACK 进入 Phase 12 (v2) — T2(v1) + T3(v2) 合并手动回归（17 项原 + HDRI 6 项 + PointLight 视觉确认 + 兜底验证）",
+      "checkpoint": {
+        "phase": "11-impl-self-check",
+        "round": 2,
+        "timestamp": "2026-04-27T22:40:00+08:00",
+        "completedTasks": ["self-check-changelog-v2", "self-check-lint-v2", "self-check-tsc-v2", "fix-directional-prettier-residual"],
+        "snapshot": {
+          "lintErrorsBusinessCode": 0,
+          "tscTypeErrors": 0,
+          "viteDevStatus": "未启动（人工回归留待 Phase 12 T3 执行）",
+          "note": "本次自检以 lint+tsc 为主，HDRI 6 项 + PointLight 视觉验证 + 兜底（无 lighting.hdri 时不 register HdriModule）等运行时验证全部留待 Phase 12 T3 手动回归"
+        }
+      }
+    },
+    {
+      "phase": "12-test-plan",
+      "status": "done",
+      "startedAt": "2026-04-28T14:50:00+08:00",
+      "finishedAt": "2026-04-28T14:55:00+08:00",
+      "agent": "test-agent",
+      "outputs": [
+        "08_test_plan.md (v1.0.0 — 9 单元/静态 TC + 24 项手动回归 (T2 17 + T3 6 + 兜底 1) + 4 E2E 场景)"
+      ],
+      "summary": "Phase 12 TEST_PLAN 完成：(1) 三层记忆检索命中 8 条经验全部映射到测试点 (EVOL-20260427-001/002 / EVOL-20260423-005/007/008 / EVOL-20260424-003 / CORR-009/010)；(2) PRD §4 全部 14 AC + 4 增量隐式 AC (HDRI/PointLight/DebugPanel兜底/scene-manager v2.5.0) 建立 TC + E2E 追踪；(3) E2E-004 BUG-002 兜底回归 (无 lighting 字段最简场景) 列为强制场景；(4) 缺陷判定与回退预案明确：人物全黑 / 编译失败 / AC 失败 = 🔴 阻断，回退 Phase 10。HALT 等待用户 ACK 进入 Phase 13 TEST_EXECUTE。",
+      "searchBudget": { "used": 0, "limit": 0, "remaining": 0, "note": "Phase 12 默认 0 预算，本次实际仅消费 ~5 次读取上游产物" },
+      "checkpoint": {
+        "phase": "12-test-plan",
+        "timestamp": "2026-04-28T14:55:00+08:00",
+        "completedTasks": ["memory-recall-3layer", "extract-ac-from-prd-refined", "design-tc-and-e2e", "trace-ac-to-tc-e2e", "write-test-plan-md"],
+        "snapshot": {
+          "testCases": 33,
+          "unitStaticTC": 9,
+          "manualRegressionTC": 24,
+          "e2eScenarios": 4,
+          "memoryHits": 8,
+          "acCovered": 18,
+          "note": "测试计划基于 PRD/tech-design/task-breakdown/changed-files + 8 条经验记忆驱动；不读取代码（留 Phase 13）"
+        }
+      }
+    },
+    {
+      "phase": "13-test-execute",
+      "status": "done",
+      "startedAt": "2026-04-28T15:00:00+08:00",
+      "finishedAt": "2026-04-28T15:13:00+08:00",
+      "agent": "test-agent",
+      "outputs": [
+        "09_test_report.md (v1.1.0 — 最终版：自动化 9 静态 TC 全 PASS + 24 手动回归全 PASS + 4 E2E 全 PASS（含 E2E-004 BUG-002 强制回归 PASS：人物可见 + fallback 日志正确）；2 处 prettier 自检遗漏即时修复；总通过率 36/37 = 97.3% + 1 项 WARN-001 行数超阈值待 Phase 14 评审)"
+      ],
+      "summary": "Phase 13 TEST_EXECUTE 完成 ✅ 总体 PASS：(1) tsc 0 业务 type error；(2) eslint 0 errors / 18 warnings (全部预存); (3) prettier 修复 sky-module.ts:243 + point-light-module.ts:89 两处 Phase 11 自检遗漏；(4) 9 项静态/grep TC 全 PASS — TC-003 (Module.state 唯一通道) / TC-004 (private ctx 0命中) / TC-006 (业务实现 0 命中, 行数 2261 🟡 WARN 超 v2 阈值 2150 但 ≤ v1 阈值 2400) / TC-007 (use(lightModule).launch 落地) / TC-008 (config-manager loadingPromise 幂等机制) / TC-009 (6 子目录 + 7 单例 export); (5) 用户在浏览器执行 24 项手动回归（Sky6+Ambient2+Cloud9+HDRI5+PointLight1+兜底1）全 PASS; (6) 4 E2E 场景全 PASS（E2E-001 启动链路 priority 升序 / E2E-002 完整 lighting / E2E-003 部分配置 / ⚠️ E2E-004 BUG-002 强制门禁通过 — 人物可见 + fallback 日志正确）; (7) 唯一遗留 WARN-001 行数超阈值（2261 vs 2150，差 111 行全为 @changelog 注释 + 迁移说明），不阻断业务，建议 Phase 14 放宽阈值到 2280。准备进入 Phase 14 ACCEPTANCE。",
+      "searchBudget": { "used": 13, "limit": 20, "remaining": 7, "note": "Phase 13 已用 13 次（编译/lint/grep TC-003~009 + config-manager 追溯 + 端口探活 + 报告回填）" },
+      "checkpoint": {
+        "phase": "13-test-execute",
+        "timestamp": "2026-04-28T15:13:00+08:00",
+        "completedTasks": ["memory-recall-ops-keywords", "tsc-validate", "eslint-validate", "prettier-fix-2-files", "static-grep-tc003-009", "vite-dev-probe", "preview-url-open", "write-test-report-auto-section", "user-manual-regression-24-pass", "user-e2e-4-pass-incl-e2e004-bug002-regression-pass", "write-test-report-final"],
+        "snapshot": {
+          "tscBusinessTypeErrors": 0,
+          "eslintErrors": 0,
+          "eslintWarnings": 18,
+          "prettierFixesApplied": 2,
+          "sceneManagerLines": 2261,
+          "ac10Threshold": 2150,
+          "ac10Status": "WARN_OVER_111_LINES_BUT_BUSINESS_PASS",
+          "viteDevPort": 8081,
+          "viteDevHttpStatus": 200,
+          "autoTcPass": 9,
+          "manualTcPass": 24,
+          "e2ePass": 4,
+          "totalPass": 36,
+          "totalWarn": 1,
+          "totalFail": 0,
+          "passRate": "97.3%",
+          "bug002RegressionStatus": "PASS — 人物可见 + fallback 日志正确",
+          "userAckTimestamp": "2026-04-28T15:12:00+08:00",
+          "userAckMessage": "全部 OK"
+        }
+      }
+    },
+    {
+      "phase": "14-test-verdict",
+      "status": "done",
+      "startedAt": "2026-04-28T15:15:00+08:00",
+      "finishedAt": "2026-04-28T15:33:00+08:00",
+      "agent": "test-agent",
+      "outputs": [
+        "10_test_acceptance-checklist.md (v1.0.0 — 22 项验收逐条回填 + 经验记忆 7 项命中全覆盖 + WARN-001 决策方案 A/B/C 评审 + 推荐方案 A 放宽 v2 阈值至 2280)",
+        "11_test_defects.md (v1.0.0 — 0 阻断 + 1 严重待签字 (WARN-001) + 2 一般已修复 (AUTO-FIX-001/002) + 3 项 EVOL 候选)"
+      ],
+      "summary": "Phase 14 TEST_VERDICT 完成 ✅ 总体结论 ACCEPT 推荐：(1) 22 / 22 验收项通过（17 AC 含 1 WARN→ACCEPT 方案 A + 5 强化项）；(2) 4 / 4 E2E 关键路径全 PASS（含 BUG-002 强制回归）；(3) 0 阻断缺陷 + 1 严重待签字 (WARN-001 行数超阈值 111 行全为注释，推荐方案 A 放宽 v2 阈值至 2280) + 2 已修复 (AUTO-FIX-001/002 prettier)；(4) 经验记忆 7 项命中全覆盖（BUG-002 / SFC编译 / priority升序 / Module.state / static API / launch / config幂等）；(5) 识别 3 项 EVOL 候选待 Phase 15 沉淀（EVOL-候选-001 self-check 强制 --fix / 候选-002 行数验证区分业务/注释 / 候选-003 测试计划基于实际字段命名）。HALT 等待用户 3 个决策签字：WARN-001 方案选择 + 22 AC ACCEPT + EVOL 候选沉淀同意。",
+      "searchBudget": { "used": 0, "limit": 0, "remaining": 0, "note": "Phase 14 规则 search budget = 0（不允许搜索代码，仅基于 09_test_report.md / PRD / tech-design 完成验收）" },
+      "checkpoint": {
+        "phase": "14-test-verdict",
+        "timestamp": "2026-04-28T15:30:00+08:00",
+        "completedTasks": ["load-phase14-rules", "memory-recall-cross-validate", "extract-fail-warn-blocked-from-09", "fill-22-ac-evidence", "decide-warn-001-recommend-plan-a", "identify-3-evol-candidates", "write-10-acceptance-checklist", "write-11-defects-record"],
+        "snapshot": {
+          "totalAcceptItems": 22,
+          "passItems": 21,
+          "warnAcceptedAsPlanA": 1,
+          "failItems": 0,
+          "blockerCount": 0,
+          "severeWaitingForSignature": 1,
+          "minorAlreadyFixed": 2,
+          "e2ePass": 4,
+          "e2eFail": 0,
+          "memoryHits": 7,
+          "memoryCovered": 7,
+          "memoryUncovered": 0,
+          "evolCandidates": 3,
+          "warn001RecommendedPlan": "A",
+          "warn001PlanADetail": "PRD AC-10 阈值由 ≤2150 调整为 ≤2280；理由：超出 111 行 100% 为 @changelog v2.5.0 大段注释 + 删除项的迁移说明性注释，业务清理 grep 0 命中"
+        }
+      }
+    },
+    {
+      "phase": "15-archive-complete",
+      "status": "done",
+      "startedAt": "2026-04-28T15:35:00+08:00",
+      "finishedAt": "2026-04-28T15:47:00+08:00",
+      "agent": "archive-agent",
+      "outputs": [
+        "03_clarify_prd-refined.md (v1.2.0 — 方案 A 落地：AC-10 行数阈值描述新增 v2 内部目标 2150→2280 + 业务行/注释行分离原则)",
+        "12_archive_summary.md (v1.0.0 — 八章式归档摘要：YAML front-matter + 14 keywords + 完整 metrics)",
+        ".codebuddy/memory/evolve/corrections.md (新增 EVOL-20260428-001/002/003)",
+        ".codebuddy/memory/index.json (entries 22→25, evolve 11→14)",
+        "docs/evolve-log/pending/EVOL-20260428-001.md (待审 Rules 进化：self-check 强制 --fix)",
+        "docs/evolve-log/pending/EVOL-20260428-002.md (待审 Rules 进化：行数 AC 业务行/注释行分离)",
+        ".codebuddy/memory/daily/2026-04-28.md (追加 Phase 12-15 日志)",
+        "docs/x-flow/completed/20260427-light-ecs模块化/ (物理归档：active/ → completed/，14 文件 + artifacts/ + logs/)"
+      ],
+      "summary": "Phase 15 ARCHIVE_COMPLETE 完成 ✅：(1) 应用方案 A 修订 PRD AC-10 v1.2.0；(2) 沉淀 3 条 EVOL 进化记忆 + 2 条升级 Rules 候选 (pending/)；(3) 产出八章式归档摘要 12_archive_summary.md（含 14 keywords / 完整 metrics / 风险回顾 / 踩坑经验 / 进化成果 / 后续建议）；(4) 物理归档 active/ → completed/，14 文件成功合并到已存在的 completed 目录；(5) state.json 切换为 COMPLETED；(6) daily 日志追加 Phase 12-15 4 个时间戳条目。需求闭环。",
+      "checkpoint": {
+        "phase": "15-archive-complete",
+        "timestamp": "2026-04-28T15:47:00+08:00",
+        "completedTasks": ["apply-prd-amendment-plan-a", "capture-3-evol-memories", "generate-2-pending-rules-evolution", "write-archive-summary", "append-daily-log", "physical-archive-active-to-completed", "update-state-completed"],
+        "snapshot": {
+          "evolMemoriesAdded": 3,
+          "pendingRulesEvolution": 2,
+          "indexJsonEntriesBefore": 22,
+          "indexJsonEntriesAfter": 25,
+          "indexJsonEvolveBefore": 11,
+          "indexJsonEvolveAfter": 14,
+          "archiveSummaryKeywords": 14,
+          "filesArchived": 14,
+          "archivePath": "docs/x-flow/completed/20260427-light-ecs模块化/"
+        }
+      }
+    }
+  ],
+  "supersedes": [
+    {
+      "reqId": "20260424-sky-ecs模块化",
+      "archivedTo": "docs/x-flow/completed/20260424-sky-ecs模块化-superseded-by-20260427-light-ecs",
+      "reason": "Sky 模块被纳入 Light 大模块作为子模块统一规划"
+    }
+  ],
+  "metadata": {
+    "relatedArchives": [
+      {
+        "reqId": "20260422-渲染视口ECS模块",
+        "title": "Renderer & Viewport ECS 模块设计",
+        "completedAt": "2026-04-24T02:20:00+08:00",
+        "matchedKeywords": ["ECS", "viewer-sdk", "WebEngine", "IEngineModule", "bitECS"],
+        "relevance": "high",
+        "value": "本次 Light 模块沿用其 IEngineModule 父子模块/ConfigManager 注册/Module.state 共享 等核心架构"
+      },
+      {
+        "reqId": "20260424-resource机制移除",
+        "title": "移除 Resource 机制，运行时对象下沉到 Module.state",
+        "completedAt": "2026-04-24T15:18:00+08:00",
+        "matchedKeywords": ["ECS", "viewer-sdk", "Module.state"],
+        "relevance": "high",
+        "value": "确认 lightGroup 应放在 LightModule.state 而非独立 Resource"
+      }
+    ],
+    "branches": {
+      "decision": "keep-current",
+      "current": "feat/module-ecs",
+      "rationale": "已在 feature 分支，本需求是该分支主线工作",
+      "decidedAt": "2026-04-27T11:28:00+08:00"
+    },
+    "scopeExpansions": [
+      {
+        "id": "DEC-20260427-001",
+        "decidedAt": "2026-04-27T21:20:00+08:00",
+        "decidedBy": "fancylin",
+        "triggeredBy": "用户在 Phase 11 ACK 后提出：setupLights 是否可以合并进 lightModule 中",
+        "title": "合并 scene-manager 残留的 setupLights / HDRI / PointLight 到 LightModule 子模块体系",
+        "decision": "A: 纳入本工作流，回退到 Phase 06-design-explore 增量设计",
+        "rationale": "1) PRD 原始立意 Light 模块化 — HDRI / PointLight 本属 lighting 配置分支（lighting.hdri / lighting.points），天然应在 LightModule 下；2) 当前尚在 Phase 11 未闭环，回退成本低于起独立新 REQ；3) scene-manager 持续保留 setupLights 入口 + 12 个 HDRI 公共 API 与 v2.3.0 彻底清理精神相悖，会形成「半 ECS 半 facade」混态",
+        "scopeDelta": {
+          "addedModules": ["HdriModule (priority 59, 字段存在即启用)", "PointLightModule (priority 64, 字段存在即启用)"],
+          "sceneManagerRemoval": {
+            "methods": 13,
+            "fields": 3,
+            "entryPoint": "setupLights()",
+            "details": "loadHDRI / loadRGBEHDR / loadUltraHDR / loadFastHDR / createPointLight / loadDebugUltraHDR / removeDebugUltraHDR / setEnvironmentIntensity / getEnvironmentIntensity / setHDRIBackground / isHDRIBackgroundEnabled / setBackgroundBlurriness / getBackgroundBlurriness / setBackgroundIntensity / getBackgroundIntensity / getHDRIConfig / hasHDRIEnvironment；字段 debugUltraHDRTexture / originalBackground / originalEnvironment"
+          },
+          "debugPanelMigration": "DebugPanel.vue 新增 12 处迁移（配合 HdriModule 静态 API）"
+        },
+        "plannedTasks": ["B7 HdriModule 实现", "B8 PointLightModule 实现", "D6 DebugPanel.vue 12 处 HDRI 调用迁移", "D7 scene-manager 清理（setupLights / 12 API / 3 字段）"],
+        "plannedRisks": ["RISK-DA009 DebugPanel 12 处二次迁移回归风险", "RISK-DA010 debugUltraHDRTexture 归属决策（建议随 HdriModule 作为 Debug 子功能）"],
+        "rollbackPath": "如增量设计发现成本过高，可随时回退为方案 C（轻量合并：setupLights 作为 LightModule 私有方法，public API 保留为 scene-manager facade）"
+      }
+    ]
+  },
+  "keywords": [
+    "light",
+    "ecs",
+    "module",
+    "sub-module",
+    "sky",
+    "cloud",
+    "ambient",
+    "directional",
+    "webengine",
+    "按需注册",
+    "父子模块"
+  ],
+  "artifacts": {
+    "prd": "prd.md",
+    "prdRefined": "03_clarify_prd-refined.md",
+    "clarifyAnalyze": "artifacts/03-clarify-analyze.md",
+    "clarifyDialog": "artifacts/04-clarify-dialog.md",
+    "designExplore": "artifacts/06-design-explore.md",
+    "techDesign": "04_design_tech-design.md",
+    "taskBreakdown": "05_design_task-breakdown.md",
+    "testPlan": "08_test_plan.md",
+    "testReport": "09_test_report.md",
+    "acceptanceChecklist": "10_test_acceptance-checklist.md",
+    "defects": "11_test_defects.md",
+    "archiveSummary": "12_archive_summary.md"
+  },
+  "haltReason": null,
+  "resumeHint": null
+}

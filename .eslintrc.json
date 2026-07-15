@@ -1,0 +1,74 @@
+{
+  "root": true,
+  "env": {
+    "es6": true,
+    "browser": true,
+    "node": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module",
+    "project": [
+      "packages/scene-operator-template/h5/tsconfig.json",
+      "packages/viewer-sdk/tsconfig.json",
+      "packages/scene-operator-template/mp/tsconfig.json",
+      "packages/mini-plugin/tsconfig.json"
+    ]
+  },
+  "extends": [
+    "@tencent/eslint-config-tencent",
+    "@tencent/eslint-config-tencent/ts",
+    "@tencent/eslint-config-tencent/prettier"
+  ],
+  "plugins": ["prettier"],
+  "rules": {
+    "prettier/prettier": "error",
+    "@typescript-eslint/no-unused-vars": "warn",
+    "no-plusplus": "warn",
+    "@typescript-eslint/member-ordering": "off",
+    "@typescript-eslint/naming-convention": "off"
+  },
+  "overrides": [
+    {
+      "files": ["packages/scene-operator-template/**/*.vue"],
+      "extends": [
+        "@tencent/eslint-config-tencent",
+        "@tencent/eslint-config-tencent/ts",
+        "plugin:vue/vue3-recommended",
+        "@tencent/eslint-config-tencent/prettier"
+      ],
+      "plugins": ["vue", "prettier"],
+      "parser": "vue-eslint-parser",
+      "parserOptions": {
+        "parser": "@typescript-eslint/parser",
+        "ecmaVersion": 2020,
+        "sourceType": "module",
+        "project": "packages/scene-operator-template/h5/tsconfig.json",
+        "extraFileExtensions": [".vue"]
+      },
+      "rules": {
+        "vue/html-self-closing": "off",
+        "vue/max-attributes-per-line": "off",
+        "vue/first-attribute-linebreak": "off",
+        "prettier/prettier": "off",
+        "vue/html-closing-bracket-newline": "off",
+        "vue/html-indent": "off",
+        "vue/singleline-html-element-content-newline": "off"
+      }
+    },
+    {
+      "files": ["packages/mini-plugin/**/*.ts"],
+      "globals": {
+        "wx": "readonly",
+        "App": "readonly",
+        "Page": "readonly",
+        "getCurrentPages": "readonly",
+        "getApp": "readonly",
+        "Component": "readonly",
+        "requirePlugin": "readonly",
+        "requireMiniProgram": "readonly"
+      }
+    }
+  ],
+  "ignorePatterns": ["node_modules/", "dist/", "public/", "*.min.js", "miniprogram_npm/", "typings/"]
+}

@@ -1,0 +1,72 @@
+{
+  "version": "2.0",
+  "reqId": "20260422-splat-studio-meta加载",
+  "title": "SplatStudio 接入 meta.json 加载（ViewerSDK 集成）",
+  "createdAt": "2026-04-22T16:15:00+08:00",
+  "updatedAt": "2026-04-22T17:12:00+08:00",
+  "currentPhase": "COMPLETED",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-04-22T16:15:00+08:00", "completedAt": "2026-04-22T16:15:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-04-22T16:16:00+08:00", "completedAt": "2026-04-22T16:18:00+08:00", "agent": "01-init-agent" },
+    "CLARIFY_ANALYZE":         { "status": "COMPLETED", "startedAt": "2026-04-22T16:19:00+08:00", "completedAt": "2026-04-22T16:20:00+08:00", "agent": "02-clarify-agent", "pendingClarifyItems": 2, "p0Count": 1, "p1Count": 1 },
+    "CLARIFY_DIALOG":          { "status": "COMPLETED", "startedAt": "2026-04-22T16:20:00+08:00", "completedAt": "2026-04-22T16:26:00+08:00", "agent": "02-clarify-agent", "clarifyRounds": 1, "outputs": ["02_clarify_log.md"] },
+    "CLARIFY_REFINE":          { "status": "COMPLETED", "startedAt": "2026-04-22T16:26:00+08:00", "completedAt": "2026-04-22T16:27:00+08:00", "agent": "02-clarify-agent", "decision": "ACCEPT", "outputs": ["03_clarify_prd-refined.md"] },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-04-22T16:30:00+08:00", "completedAt": "2026-04-22T16:32:00+08:00", "agent": "03-design-agent", "searchUsed": 3 },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-04-22T16:32:00+08:00", "completedAt": "2026-04-22T16:36:00+08:00", "agent": "03-design-agent", "teamsMode": "single", "risksAdded": 7, "outputs": ["04_design_tech-design.md"] },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-04-22T16:36:00+08:00", "completedAt": "2026-04-22T16:40:00+08:00", "agent": "03-design-agent", "decision": "ACCEPT", "archTasks": 3, "bizTasks": 10, "outputs": ["05_design_task-breakdown.md"] },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "COMPLETED", "startedAt": "2026-04-22T16:42:00+08:00", "completedAt": "2026-04-22T16:45:00+08:00", "agent": "04-implement-agent", "checkpoint": true, "completedTasks": ["A1", "A2", "A3"] },
+    "IMPL_CODE":               { "status": "COMPLETED", "startedAt": "2026-04-22T16:45:00+08:00", "completedAt": "2026-04-22T17:00:00+08:00", "agent": "04-implement-agent", "teamsMode": "single", "searchUsed": 2, "completedTasks": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "UI-REDO-HierarchyPanel"], "outputs": ["06_impl_log.md"] },
+    "IMPL_SELF_CHECK":         { "status": "COMPLETED", "startedAt": "2026-04-22T17:00:00+08:00", "completedAt": "2026-04-22T17:10:00+08:00", "agent": "04-implement-agent", "decision": "ACCEPT", "frontendVerify": "PASS", "devServerUrl": "http://localhost:8081/#/splat-studio", "outputs": ["07_impl_changed-files.md"] },
+    "TEST_PLAN":               { "status": "SKIPPED", "startedAt": "2026-04-22T17:10:00+08:00", "completedAt": "2026-04-22T17:10:00+08:00", "agent": "05-test-agent", "decision": "USER_SKIP", "reason": "用户主动跳过 TEST 阶段直接归档；预览验证已在 Phase 11 + UI 重做后通过 Vite HMR + preview_url 多次确认；真实 URL E2E 由用户实际使用中完成", "outputs": ["08_test_plan.md"] },
+    "TEST_EXECUTE":            { "status": "SKIPPED", "decision": "USER_SKIP", "reason": "TEST_PLAN 已 SKIPPED" },
+    "TEST_VERDICT":            { "status": "SKIPPED", "decision": "USER_SKIP", "reason": "TEST_PLAN 已 SKIPPED" },
+    "ARCHIVE_COMPLETE":        { "status": "COMPLETED", "startedAt": "2026-04-22T17:10:00+08:00", "completedAt": "2026-04-22T17:12:00+08:00", "agent": "06-archive-agent", "memoryAdded": 4, "rulesEvolved": 0, "outputs": ["12_archive_summary.md"] }
+  },
+    "CLARIFY_ANALYZE":         { "status": "PENDING" },
+    "CLARIFY_DIALOG":          { "status": "PENDING" },
+    "CLARIFY_REFINE":          { "status": "PENDING" },
+    "DESIGN_EXPLORE":          { "status": "PENDING" },
+    "DESIGN_ARCHITECT":        { "status": "PENDING" },
+    "DESIGN_TASK_SPLIT":       { "status": "PENDING" },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "PENDING" },
+    "IMPL_CODE":               { "status": "PENDING" },
+    "IMPL_SELF_CHECK":         { "status": "PENDING" },
+    "TEST_PLAN":               { "status": "PENDING" },
+    "TEST_EXECUTE":            { "status": "PENDING" },
+    "TEST_VERDICT":            { "status": "PENDING" },
+    "ARCHIVE_COMPLETE":        { "status": "PENDING" }
+  },
+  "evolution": {
+    "corrections": [],
+    "retries": [],
+    "learnings": [
+      {
+        "id": "LEARN-001",
+        "type": "process-decision",
+        "phase": "TEST_PLAN",
+        "createdAt": "2026-04-22T17:10:00+08:00",
+        "summary": "用户主动跳过 TEST 阶段（Phase 12-14），直接进入 ARCHIVE。原因：Phase 11 + UI 重做共 2 次 Vite HMR 热更新 + preview_url 验证均通过；真实 meta.json URL 的 E2E 联调由用户在实际使用中完成。跳过风险由用户承担。",
+        "context": "本次属于增强型前端需求（非阻塞、内部工具），且改动范围严格可控（10 文件全部在 splat-studio/ 目录内），静态验证已充分。"
+      }
+    ]
+  },
+  "searchBudget": {
+    "totalUsed": 0,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 0, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "metadata": {
+    "priority": "P1",
+    "keywords": ["SplatStudio", "meta.json", "ViewerSDK", "双引擎切换", "creative-mode", "场景加载", "层级树只读"],
+    "relatedArchives": ["20260421-splat-studio-port", "20260422-创造模式"],
+    "prdSource": "docs/prd/20260422-splat-studio-meta加载.md",
+    "iteratesFrom": null,
+    "branches": { "viewer-plugin": "feat/splat-studio" }
+  }
+}

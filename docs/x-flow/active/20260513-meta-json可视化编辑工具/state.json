@@ -1,0 +1,55 @@
+{
+  "version": "2.0",
+  "reqId": "20260513-meta-json可视化编辑工具",
+  "title": "meta.json 可视化可编辑工具",
+  "createdAt": "2026-05-13T15:46:00+08:00",
+  "updatedAt": "2026-05-13T15:46:00+08:00",
+  "currentPhase": "INIT_ARCHIVE_SCAN",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-05-13T15:46:00+08:00", "completedAt": "2026-05-13T15:46:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "PENDING" },
+    "CLARIFY_ANALYZE":         { "status": "PENDING" },
+    "CLARIFY_DIALOG":          { "status": "PENDING" },
+    "CLARIFY_REFINE":          { "status": "PENDING" },
+    "DESIGN_EXPLORE":          { "status": "PENDING" },
+    "DESIGN_ARCHITECT":        { "status": "PENDING" },
+    "DESIGN_TASK_SPLIT":       { "status": "PENDING" },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "PENDING" },
+    "IMPL_CODE":               { "status": "PENDING" },
+    "IMPL_SELF_CHECK":         { "status": "PENDING" },
+    "TEST_PLAN":               { "status": "PENDING" },
+    "TEST_EXECUTE":            { "status": "PENDING" },
+    "TEST_VERDICT":            { "status": "PENDING" },
+    "ARCHIVE_COMPLETE":        { "status": "PENDING" }
+  },
+  "evolution": {
+    "corrections": [
+      {
+        "phase": "INIT_ARCHIVE_SCAN",
+        "at": "2026-05-13T15:49:00+08:00",
+        "type": "user-strategy-change",
+        "summary": "用户决定改为「先静态页面 demo → 用户确认 UI → 再做交互」的两阶段实施策略，暂停标准 15 阶段编排，先在 IDE 直接产出静态页面"
+      }
+    ],
+    "retries": [],
+    "learnings": []
+  },
+  "searchBudget": {
+    "totalUsed": 0,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 0, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "metadata": {
+    "priority": "P0",
+    "keywords": ["meta-editor", "visual-editor", "meta.json", "scene-config", "h5-page", "raw-mode", "zip-export", "drag-drop-import"],
+    "relatedArchives": [],
+    "prdSource": "docs/prd/20260513-meta-json-visual-editor.md",
+    "iteratesFrom": null
+  }
+}

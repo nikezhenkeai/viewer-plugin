@@ -1,0 +1,6 @@
+<!-- Web-view 内容 -->
+<web-view
+src="{{url}}"
+scroll="false"
+bindmessage="onMessage"
+></web-view>

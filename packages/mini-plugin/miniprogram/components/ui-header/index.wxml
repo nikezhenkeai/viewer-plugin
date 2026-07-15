@@ -1,0 +1,14 @@
+<view class='nav-box' style="height: {{navHeight}}px;">
+  <view style="background: {{background}};" class="nav {{fixed ? 'fixed-to-top' : ''}}">
+    <view class='nav-title' style="text-align: {{titleAlign}}; color: {{titleColor}};height:{{navTitleHeight}}px;line-height:{{navTitleHeight}}px;margin-top:{{marginTop}}px;">
+      <!-- 新增 -->
+      <view wx:if="{{requireBack}}" class="nav-icon-back" data-type="back" bind:tap="navBack">
+        <view class="nav-back-party" qq:if="{{roomMode === 'party'}}"></view>
+        <view class="iconfont icon-arrow-l" qq:else></view>
+      </view>
+      <view class="nav-content" style="text-indent: {{titleAlign==='center' && requireBack ?'-24rpx':'0rpx'}}">
+        <slot></slot>
+      </view>
+    </view>
+  </view>
+</view>

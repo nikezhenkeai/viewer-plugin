@@ -1,0 +1,103 @@
+{
+  "version": "2.0",
+  "reqId": "20260422-创造模式",
+  "title": "SDK 创造模式（Creative Mode）",
+  "createdAt": "2026-04-22T10:13:00+08:00",
+  "updatedAt": "2026-04-22T15:25:00+08:00",
+  "currentPhase": "COMPLETED",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-04-22T10:13:00+08:00", "completedAt": "2026-04-22T10:13:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-04-22T10:13:00+08:00", "completedAt": "2026-04-22T10:13:00+08:00" },
+    "CLARIFY_ANALYZE":         { "status": "SKIPPED", "reason": "PRD 信息充分，无 P0/P1 级待澄清项" },
+    "CLARIFY_DIALOG":          { "status": "SKIPPED" },
+    "CLARIFY_REFINE":          { "status": "SKIPPED" },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-04-22T10:25:00+08:00", "completedAt": "2026-04-22T10:25:00+08:00" },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-04-22T10:41:00+08:00", "completedAt": "2026-04-22T10:45:00+08:00", "outputs": ["04_design_tech-design.md"] },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-04-22T10:45:00+08:00", "completedAt": "2026-04-22T10:48:00+08:00", "decision": "ACCEPT", "outputs": ["05_design_task-breakdown.md"] },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "COMPLETED", "startedAt": "2026-04-22T10:56:00+08:00", "completedAt": "2026-04-22T11:20:00+08:00", "checkpoint": true, "outputs": ["packages/viewer-sdk/src/types/gs.ts", "packages/viewer-sdk/src/sdk/index.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/index.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/creative-mode-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/fly-camera-controller.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/orbit-camera-controller.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/gizmo-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/module-selection-manager.ts"] },
+    "IMPL_CODE":               { "status": "COMPLETED", "startedAt": "2026-04-22T11:22:00+08:00", "completedAt": "2026-04-22T11:45:00+08:00", "outputs": ["06_impl_log.md", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/gaussian-splatting-manager.ts"], "implProgress": { "completedTasks": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "B12"], "completedFiles": ["packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/gaussian-splatting-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/fly-camera-controller.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/orbit-camera-controller.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/gizmo-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/module-selection-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/creative-mode-manager.ts"], "currentTaskIndex": 12, "lastCompletedAt": "2026-04-22T11:45:00+08:00" } },
+    "IMPL_SELF_CHECK":         { "status": "COMPLETED", "startedAt": "2026-04-22T11:46:00+08:00", "completedAt": "2026-04-22T11:50:00+08:00", "outputs": ["07_impl_changed-files.md"] },
+    "TEST_PLAN":               { "status": "COMPLETED", "startedAt": "2026-04-22T12:04:00+08:00", "completedAt": "2026-04-22T12:08:00+08:00", "outputs": ["08_test_plan.md"] },
+    "TEST_EXECUTE":            { "status": "COMPLETED", "startedAt": "2026-04-22T12:09:00+08:00", "completedAt": "2026-04-22T12:20:00+08:00", "outputs": ["09_test_report.md", "packages/scene-operator-template/h5/src/pages/creative-viewer/CreativeViewer.vue", "packages/scene-operator-template/h5/src/router/index.ts"] },
+    "TEST_VERDICT":            { "status": "COMPLETED", "startedAt": "2026-04-22T12:20:00+08:00", "completedAt": "2026-04-22T12:24:00+08:00", "outputs": ["10_test_acceptance-checklist.md"], "decision": "ACCEPT" },
+    "ARCHIVE_COMPLETE":        { "status": "COMPLETED", "startedAt": "2026-04-22T15:10:00+08:00", "completedAt": "2026-04-22T15:25:00+08:00", "outputs": ["12_archive_summary.md", "docs/evolve-log/pending/EVOL-20260422-001.md", "docs/evolve-log/pending/EVOL-20260422-002.md", "docs/evolve-log/pending/EVOL-20260422-003.md"] }
+  },
+  "checkpoint": {
+    "phase": "IMPL_ARCHITECT_BACKEND",
+    "timestamp": "2026-04-22T11:20:00+08:00",
+    "completedTasks": ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"],
+    "snapshot": {
+      "changedFiles": [
+        "packages/viewer-sdk/src/types/gs.ts",
+        "packages/viewer-sdk/src/sdk/index.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/index.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/creative-mode-manager.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/fly-camera-controller.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/orbit-camera-controller.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/gizmo-manager.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/creative/module-selection-manager.ts"
+      ],
+      "searchBudgetUsed": 5
+    }
+  },
+  "evolution": {
+    "corrections": [
+      {
+        "id": "CORR-01",
+        "phase": "POST_TEST",
+        "summary": "用户要求砍掉 Orbit/Gizmo/ModuleSelection，只保留 FlyCamera；旋转从右键改为左键",
+        "impact": "requirement-simplified",
+        "date": "2026-04-22"
+      },
+      {
+        "id": "CORR-02",
+        "phase": "POST_TEST",
+        "summary": "漏调 sdk.animate() 致场景加载成功但黑屏",
+        "evol": "EVOL-20260422-001",
+        "date": "2026-04-22"
+      },
+      {
+        "id": "CORR-03",
+        "phase": "POST_TEST",
+        "summary": "animate() 末尾 orbitControls.update() 未按 mode 分流，导致创造模式相机绕圈",
+        "evol": "EVOL-20260422-002",
+        "date": "2026-04-22"
+      },
+      {
+        "id": "CORR-04",
+        "phase": "POST_TEST",
+        "summary": "滚轮行为从调速改为沿相机前方位移（zoom）",
+        "impact": "ux-refinement",
+        "date": "2026-04-22"
+      }
+    ],
+    "retries": [],
+    "learnings": [
+      {
+        "id": "LEARN-01",
+        "summary": "风险评估 5/5 预测全部未命中，真实爆发的 3 个问题全部在盲区。ARCHIVE 必须沉淀校准机制",
+        "evol": "EVOL-20260422-003",
+        "date": "2026-04-22"
+      }
+    ]
+  },
+  "searchBudget": {
+    "totalUsed": 38,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 25, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 5, "limit": 10 },
+      "IMPL_CODE": { "used": 8, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "metadata": {
+    "priority": "P0",
+    "keywords": ["创造模式", "creative-mode", "Gizmo", "场景编辑", "自由相机", "轨道相机", "高斯泼溅", "viewer-sdk"],
+    "relatedArchives": [],
+    "prdSource": "docs/prd/20260422-creative-mode.md",
+    "iteratesFrom": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": "2.0",
+  "reqId": "20260422-creative-camera-scene-loading",
+  "title": "创造模式相机驱动场景动态加载",
+  "createdAt": "2026-04-22T15:45:00+08:00",
+  "updatedAt": "2026-04-22T16:47:00+08:00",
+  "currentPhase": "ARCHIVE_COMPLETE",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-04-22T15:45:00+08:00", "completedAt": "2026-04-22T15:45:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-04-22T15:45:00+08:00", "completedAt": "2026-04-22T15:46:00+08:00" },
+    "CLARIFY_ANALYZE":         { "status": "SKIPPED", "reason": "PRD 信息充分，无 P0/P1 级待澄清项" },
+    "CLARIFY_DIALOG":          { "status": "SKIPPED" },
+    "CLARIFY_REFINE":          { "status": "SKIPPED" },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-04-22T15:47:00+08:00", "completedAt": "2026-04-22T15:48:00+08:00" },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-04-22T15:48:00+08:00", "completedAt": "2026-04-22T15:48:00+08:00", "outputs": ["04_design_tech-design.md"] },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-04-22T15:48:00+08:00", "completedAt": "2026-04-22T15:48:00+08:00", "decision": "ACCEPT", "outputs": ["05_design_task-breakdown.md"] },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "COMPLETED", "startedAt": "2026-04-22T15:50:00+08:00", "completedAt": "2026-04-22T15:52:00+08:00", "checkpoint": true },
+    "IMPL_CODE":               { "status": "COMPLETED", "startedAt": "2026-04-22T15:52:00+08:00", "completedAt": "2026-04-22T16:43:00+08:00", "outputs": ["06_impl_log.md"], "implProgress": { "completedTasks": ["A1", "A2", "A3", "B1"], "completedFiles": ["strategies/region-replace-strategy.ts", "strategies/gaussian-splat-strategy-manager.ts", "gaussian-splatting-manager.ts", "scene-manager.ts", "creative/fly-camera-controller.ts"], "currentTaskIndex": 4, "lastCompletedAt": "2026-04-22T16:43:00+08:00" } },
+    "IMPL_SELF_CHECK":         { "status": "COMPLETED", "startedAt": "2026-04-22T16:43:00+08:00", "completedAt": "2026-04-22T16:44:00+08:00", "outputs": ["07_impl_changed-files.md"] },
+    "TEST_PLAN":               { "status": "COMPLETED", "startedAt": "2026-04-22T16:45:00+08:00", "completedAt": "2026-04-22T16:46:00+08:00", "outputs": ["08_test_plan.md"] },
+    "TEST_EXECUTE":            { "status": "COMPLETED", "startedAt": "2026-04-22T16:46:00+08:00", "completedAt": "2026-04-22T16:47:00+08:00", "outputs": ["09_test_report.md"] },
+    "TEST_VERDICT":            { "status": "COMPLETED", "startedAt": "2026-04-22T16:47:00+08:00", "completedAt": "2026-04-22T16:47:00+08:00", "decision": "ACCEPT", "outputs": ["10_test_acceptance-checklist.md"] },
+    "ARCHIVE_COMPLETE":        { "status": "COMPLETED", "startedAt": "2026-04-22T16:48:00+08:00", "completedAt": "2026-04-22T16:48:00+08:00", "outputs": ["12_archive_summary.md"] }
+  },
+  "evolution": {
+    "corrections": [
+      { "id": "CORR-01", "phase": "POST_IMPL", "summary": "相机 Y 轴超出模块包围盒时场景不加载，需使用 XZ 平面检测", "date": "2026-04-22" },
+      { "id": "CORR-02", "phase": "POST_IMPL", "summary": "e.key 大小写不一致导致 Shift+WASD 后按键状态残留，改用 e.code", "date": "2026-04-22" },
+      { "id": "CORR-03", "phase": "POST_IMPL", "summary": "OrbitControlManager.handleMouseDown 在创造模式下重新激活 OrbitControls，导致鼠标旋转产生位移", "date": "2026-04-22" }
+    ],
+    "retries": [],
+    "learnings": []
+  },
+  "searchBudget": {
+    "totalUsed": 8,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 8, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "metadata": {
+    "priority": "P0",
+    "keywords": ["创造模式", "creative-mode", "相机移动", "场景加载", "RegionReplace", "高斯泼溅", "动态加载", "FlyCamera"],
+    "relatedArchives": ["20260422-创造模式"],
+    "prdSource": "docs/prd/20260422-creative-camera-scene-loading.md",
+    "iteratesFrom": "20260422-创造模式"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": "2.0",
+  "reqId": "20260427-框选迁移H5",
+  "title": "框选业务逻辑从 viewer-sdk 迁移到 H5（创建驱动标注 v2 迭代）",
+  "createdAt": "2026-04-27T16:10:00+08:00",
+  "updatedAt": "2026-04-27T16:45:00+08:00",
+  "currentPhase": "IMPL_ARCHITECT_BACKEND",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-04-27T16:10:00+08:00", "completedAt": "2026-04-27T16:10:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-04-27T16:10:30+08:00", "completedAt": "2026-04-27T16:11:00+08:00", "agent": "01-init-agent", "outputs": [], "scannedArchives": 5, "matchedArchives": 1 },
+    "CLARIFY_ANALYZE":         { "status": "PENDING" },
+    "CLARIFY_DIALOG":          { "status": "PENDING" },
+    "CLARIFY_REFINE":          { "status": "PENDING" },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-04-27T16:34:00+08:00", "completedAt": "2026-04-27T16:38:00+08:00", "agent": "03-design-agent", "outputs": [], "searchUsed": 1 },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-04-27T16:38:00+08:00", "completedAt": "2026-04-27T16:42:00+08:00", "agent": "03-design-agent", "outputs": ["04_design_tech-design.md"], "teamsMode": "single", "risksAdded": 8, "adrCount": 6 },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-04-27T16:42:00+08:00", "completedAt": "2026-04-27T16:45:00+08:00", "agent": "03-design-agent", "outputs": ["05_design_task-breakdown.md"], "decision": "PENDING_USER", "archTasks": 4, "bizTasks": 7 },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "PENDING" },
+    "IMPL_CODE":               { "status": "PENDING" },
+    "IMPL_SELF_CHECK":         { "status": "PENDING" },
+    "TEST_PLAN":               { "status": "PENDING" },
+    "TEST_EXECUTE":            { "status": "PENDING" },
+    "TEST_VERDICT":            { "status": "PENDING" },
+    "ARCHIVE_COMPLETE":        { "status": "PENDING" }
+  },
+  "evolution": { "corrections": [], "retries": [], "learnings": [] },
+  "searchBudget": {
+    "totalUsed": 1,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 1, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {
+    "iterationKind": "active-extension",
+    "iterationNote": "本需求是对仍在 active 的工作流『20260427-创建驱动标注』的 v2 延伸（PRD §5.3）。两者共享同一交互契约，但作用域不同：v1 改交互、v2 改架构归属"
+  },
+  "metadata": {
+    "priority": "P1",
+    "keywords": ["splat-studio", "框选迁移", "viewer-sdk", "SelectionManager", "BoundsHighlightRenderer", "SelectionOverlay", "架构纯化", "低层访问器", "技术债清理"],
+    "relatedArchives": ["20260422-splat-studio-meta加载", "20260422-创造模式", "20260422-splat-studio-scene-config-editor"],
+    "prdSource": "docs/prd/20260427-selection-migration-to-h5.md",
+    "iteratesFrom": "20260427-创建驱动标注",
+    "iteratesFromStatus": "active",
+    "branches": null,
+    "branchDecision": "stay-on-feat/splat-studio (B): 与 v1 共享上下文，避免合并冲突"
+  }
+}

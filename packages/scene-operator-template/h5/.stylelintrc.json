@@ -1,0 +1,9 @@
+{
+  "defaultSeverity": "error",
+  "extends": [
+    "@tencent/stylelint-config-tencent"
+  ],
+  "rules": {
+    "property-no-vendor-prefix": null
+  }
+}

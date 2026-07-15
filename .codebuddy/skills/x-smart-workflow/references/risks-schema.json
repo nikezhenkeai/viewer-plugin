@@ -1,0 +1,191 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "x-smart-workflow Risks Tracking Schema",
+  "description": "风险追踪文件 risks.json 的数据结构定义（v2.5）",
+  "version": "2.5",
+  "type": "object",
+  "required": ["reqId", "risks", "summary"],
+  "properties": {
+    "reqId": {
+      "type": "string",
+      "description": "需求 ID，格式: YYYYMMDD-{中文简称}",
+      "pattern": "^\\d{8}-.+$",
+      "examples": ["20260327-商品详情代理"]
+    },
+    "risks": {
+      "type": "array",
+      "description": "风险条目列表",
+      "items": {
+        "type": "object",
+        "required": ["id", "phase", "severity", "category", "description", "status", "createdAt"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "风险 ID，格式: RISK-{阶段前缀}{三位序号}",
+            "pattern": "^RISK-[A-Z]{2}\\d{3}$|^RISK-\\d{3}$",
+            "examples": ["RISK-DA001", "RISK-IC001", "RISK-TV001", "RISK-001"]
+          },
+          "phase": {
+            "type": "string",
+            "description": "发现风险的阶段",
+            "enum": [
+              "INIT_SETUP", "INIT_ARCHIVE_SCAN",
+              "CLARIFY_ANALYZE", "CLARIFY_DIALOG", "CLARIFY_REFINE",
+              "DESIGN_EXPLORE", "DESIGN_ARCHITECT", "DESIGN_TASK_SPLIT",
+              "IMPL_ARCHITECT_BACKEND", "IMPL_CODE", "IMPL_SELF_CHECK",
+              "TEST_PLAN", "TEST_EXECUTE", "TEST_VERDICT",
+              "ARCHIVE_COMPLETE"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "description": "严重度: high(方案不可行/重大返工), medium(增加工作量/已知缺陷), low(影响有限)",
+            "enum": ["high", "medium", "low"]
+          },
+          "probability": {
+            "type": "string",
+            "description": "发生概率: likely(>70%), possible(30%~70%), unlikely(<30%)",
+            "enum": ["likely", "possible", "unlikely"]
+          },
+          "category": {
+            "type": "string",
+            "description": "风险分类（8 个业务类 + 3 个系统类）",
+            "enum": [
+              "technical",
+              "performance",
+              "design",
+              "dependency",
+              "integration",
+              "security",
+              "requirement",
+              "resource",
+              "teams_degraded",
+              "budget_exceeded",
+              "retry"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "风险描述（简要说明风险是什么）"
+          },
+          "impact": {
+            "type": "string",
+            "description": "如果发生，对项目的具体影响"
+          },
+          "mitigation": {
+            "type": "string",
+            "description": "应对措施详述"
+          },
+          "strategy": {
+            "type": "string",
+            "description": "处理策略",
+            "enum": ["avoid", "mitigate", "transfer", "accept", "pending"]
+          },
+          "status": {
+            "type": "string",
+            "description": "风险状态",
+            "enum": ["open", "mitigated", "resolved", "accepted", "pending_decision"]
+          },
+          "needsUserDecision": {
+            "type": "boolean",
+            "description": "是否需要用户决策。high 风险或 pending 策略时为 true",
+            "default": false
+          },
+          "userQuestion": {
+            "type": "string",
+            "description": "当 needsUserDecision=true 时，需要用户回答的具体问题"
+          },
+          "alternatives": {
+            "type": "array",
+            "description": "备选方案列表（当存在多种处理方式时提供）",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "风险创建时间（ISO-8601）"
+          },
+          "resolvedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "风险解决时间（ISO-8601）"
+          },
+          "userDecision": {
+            "type": "string",
+            "description": "用户的决策内容（当 needsUserDecision=true 时记录用户回复）"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "风险统计摘要",
+      "required": ["total", "open", "mitigated", "resolved"],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "description": "风险总数"
+        },
+        "open": {
+          "type": "integer",
+          "description": "开放状态的风险数"
+        },
+        "mitigated": {
+          "type": "integer",
+          "description": "已缓解的风险数"
+        },
+        "resolved": {
+          "type": "integer",
+          "description": "已解决的风险数"
+        },
+        "accepted": {
+          "type": "integer",
+          "description": "已接受的风险数",
+          "default": 0
+        },
+        "pending_decision": {
+          "type": "integer",
+          "description": "等待用户决策的风险数",
+          "default": 0
+        }
+      }
+    }
+  },
+  "_meta": {
+    "riskIdPrefixes": {
+      "DA": "DESIGN_ARCHITECT",
+      "IC": "IMPL_CODE",
+      "IA": "IMPL_ARCHITECT_BACKEND",
+      "TV": "TEST_VERDICT",
+      "CL": "CLARIFY",
+      "DE": "DESIGN_EXPLORE"
+    },
+    "riskMatrix": {
+      "description": "severity × probability → 处理优先级",
+      "high_likely": "🔴 必须立即处理",
+      "high_possible": "🔴 必须处理",
+      "high_unlikely": "🟡 建议处理",
+      "medium_likely": "🔴 必须处理",
+      "medium_possible": "🟡 建议处理",
+      "medium_unlikely": "🟢 记录即可",
+      "low_likely": "🟡 建议处理",
+      "low_possible": "🟢 记录即可",
+      "low_unlikely": "🟢 记录即可"
+    },
+    "strategies": {
+      "avoid": "修改方案消除风险（适用于方案可替换的 high 风险）",
+      "mitigate": "降低发生概率或影响（适用于有具体技术手段）",
+      "transfer": "转移给用户/其他团队处理（适用于超出 AI 能力范围）",
+      "accept": "记录风险，暂不处理（适用于 low 风险或成本过高）",
+      "pending": "需要用户决策（适用于需求模糊、多种选择）"
+    },
+    "discussionStatus": {
+      "not_needed": "无需单独报备或讨论，记录即可",
+      "pending": "已写入 risks.json 并向用户报备，等待回复",
+      "in_progress": "已进入讨论，但尚未形成结论",
+      "closed": "已完成技术澄清，可以进入下游阶段"
+    }
+  }
+}

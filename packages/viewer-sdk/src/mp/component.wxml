@@ -1,0 +1,18 @@
+<view class="viewer-sdk-mp-root">
+  <canvas
+    class="viewer-sdk-mp-canvas"
+    type="{{type || 'webgl2'}}"
+    style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+    bindtouchstart="onTouch"
+    bindtouchmove="onTouch"
+    bindtouchend="onTouch"
+    bindtouchcancel="onTouch"
+  />
+  <view wx:if="{{loading}}" class="viewer-sdk-mp-mask">
+    <view class="viewer-sdk-mp-spinner" />
+    <text class="viewer-sdk-mp-mask-text">模型加载中...</text>
+  </view>
+  <view wx:if="{{error}}" class="viewer-sdk-mp-mask viewer-sdk-mp-mask--error">
+    <text class="viewer-sdk-mp-mask-text">{{errorMessage || '模型加载失败'}}</text>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+/*
+ * @changelog
+ * | 版本   | 变更说明                         | 关联                |
+ * | v1.0.0 | 初始实现：编辑器导航页设计变量   | REQ: feat-navigator |
+ * /@changelog
+ *
+ * @author DannyCheung
+ */
+:root {
+  color-scheme: light;
+  --navigator-primary: #2f54eb;
+  --navigator-primary-deep: #1d39c4;
+  --navigator-primary-soft: #597ef7;
+  --navigator-background: #f7f9fc;
+  --navigator-panel: rgba(255, 255, 255, 0.82);
+  --navigator-border: rgba(148, 163, 184, 0.22);
+  --navigator-text: #1f2937;
+  --navigator-subtext: #4b5563;
+  --navigator-muted: #9ca3af;
+}

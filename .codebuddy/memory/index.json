@@ -1,0 +1,594 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-06-03",
+  "stats": { "totalEntries": 29, "longTerm": 13, "shortTerm": 0, "evolve": 16 },
+  "entries": [
+    {
+      "id": "INIT-001",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:init",
+      "scope": "workspace",
+      "keywords": ["monorepo", "soulmate", "3D高斯泼溅", "viewer-sdk", "mini-plugin", "scene-operator-template", "npm-workspaces"],
+      "summary": "Monorepo 项目总览: soulmate-monorepo, 含 viewer-sdk/h5/mp/mini-plugin 四个子项目, TypeScript + Three.js + 高斯泼溅",
+      "file": "long-term/project-conventions.md",
+      "anchor": "INIT-001",
+      "createdAt": "2026-04-16",
+      "priority": "high",
+      "relatedFiles": ["package.json", "tsconfig.json", "packages/viewer-sdk/package.json", "packages/scene-operator-template/h5/package.json", "packages/mini-plugin/package.json"]
+    },
+    {
+      "id": "INIT-002",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:init",
+      "scope": "workspace",
+      "keywords": ["viewer-sdk", "ViewerSDK", "SceneManager", "管理器模式", "Three.js", "Rapier3D", "架构"],
+      "summary": "viewer-sdk 核心架构: 管理器模式(Facade), SceneManager 为核心协调者, 14+ 个专职 Manager 协作",
+      "file": "long-term/project-conventions.md",
+      "anchor": "INIT-002",
+      "createdAt": "2026-04-16",
+      "priority": "high",
+      "relatedFiles": ["packages/viewer-sdk/src/index.ts", "packages/viewer-sdk/src/sdk/index.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/index.ts"]
+    },
+    {
+      "id": "INIT-003",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:init",
+      "scope": "workspace",
+      "keywords": ["gaussian-splatting", "策略模式", "SingleScene", "RegionReplace", "Spark", "GaussianSplats3D"],
+      "summary": "高斯泼溅加载策略系统: 策略模式, SingleScene(单场景)/RegionReplace(分区域), 支持 Spark/Spark2.0/GaussianSplats3D 三种渲染后端",
+      "file": "long-term/project-conventions.md",
+      "anchor": "INIT-003",
+      "createdAt": "2026-04-16",
+      "priority": "high",
+      "relatedFiles": ["packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/gaussian-splatting-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/strategies/gaussian-splat-strategy-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/strategies/single-scene-strategy.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/strategies/region-replace-strategy.ts"]
+    },
+    {
+      "id": "INIT-004",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:init",
+      "scope": "workspace",
+      "keywords": ["character", "NPC", "动画状态机", "物理角色", "寻路", "交互", "BaseCharacter"],
+      "summary": "角色与NPC系统: BaseCharacter 继承链, 5种动画状态, Rapier3D 物理角色, NPC 支持漫游/巡逻/寻路/交互",
+      "file": "long-term/project-conventions.md",
+      "anchor": "INIT-004",
+      "createdAt": "2026-04-16",
+      "priority": "medium",
+      "relatedFiles": ["packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/base-character.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/character.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/npc.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/character-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/npc-manager.ts"]
+    },
+    {
+      "id": "INIT-005",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:init",
+      "scope": "workspace",
+      "keywords": ["H5", "Vue3", "Vite", "SceneViewer", "DebugSceneViewer", "ModelList", "路由"],
+      "summary": "H5演示应用: Vue3+Vite+Pinia, 3个路由页面(ModelList/SceneViewer/DebugSceneViewer), 依赖 viewer-sdk workspace 引用",
+      "file": "long-term/project-conventions.md",
+      "anchor": "INIT-005",
+      "createdAt": "2026-04-16",
+      "priority": "medium",
+      "relatedFiles": ["packages/scene-operator-template/h5/src/main.ts", "packages/scene-operator-template/h5/src/router/index.ts", "packages/scene-operator-template/h5/src/pages/scene-viewer/SceneViewer.vue", "packages/scene-operator-template/h5/src/pages/scene-viewer/DebugSceneViewer.vue"]
+    },
+    {
+      "id": "INIT-006",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:init",
+      "scope": "workspace",
+      "keywords": ["依赖关系", "数据流", "配置流转", "EventManager", "SceneManager", "ProjectConfig"],
+      "summary": "模块间依赖与数据流: H5→viewer-sdk(workspace), 用户操作→EventManager→ViewerSDK→SceneManager→各子Manager; 场景配置JSON→ConfigManager→各模块",
+      "file": "long-term/project-conventions.md",
+      "anchor": "INIT-006",
+      "createdAt": "2026-04-16",
+      "priority": "high",
+      "relatedFiles": ["package.json", "packages/viewer-sdk/src/sdk/index.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts", "packages/viewer-sdk/src/types/gs.ts"]
+    },
+    {
+      "id": "INIT-007",
+      "type": "long-term",
+      "subType": "decision-record",
+      "source": "x-flow:init",
+      "scope": "workspace",
+      "keywords": ["技术决策", "Three.js", "Rapier3D", "Spark", "策略模式", "管理器模式", "SharedArrayBuffer"],
+      "summary": "技术选型: Three.js渲染+Rapier3D物理+多高斯后端, SDK采用管理器+策略模式, H5用Vue3+Vite与SDK解耦, 部署需COEP/COOP头",
+      "file": "long-term/decision-records.md",
+      "anchor": "INIT-007",
+      "createdAt": "2026-04-16",
+      "priority": "medium",
+      "relatedFiles": ["packages/viewer-sdk/package.json", "packages/scene-operator-template/h5/package.json"]
+    },
+    {
+      "id": "ECS-001",
+      "type": "long-term",
+      "subType": "decision-record",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["ECS", "bitECS", "架构改造", "ThirdRoom", "多线程", "System Pipeline", "Module", "Component"],
+      "summary": "ECS架构改造决策: 从Manager/Facade改为bitECS架构, 参照ThirdRoom, 渐进式多线程, 8阶段实施, 允许Breaking Change",
+      "file": "long-term/decision-records.md",
+      "anchor": "ECS-001",
+      "createdAt": "2026-04-16",
+      "priority": "high",
+      "relatedFiles": ["docs/prd/ecs-architecture-refactor.md", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts"]
+    },
+    {
+      "id": "ECS-002",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["ECS", "IEngineModule", "RendererModule", "ViewportModule", "class implements", "static API", "register async", "bootstrap", "Module.state 唯一通道", "反 Resource", "单例 module", "API 表面最小化", "thirdroom 对齐", "单一 ThreadContext", "EngineContext 平铺", "BaseThreadContext", "v4.x"],
+      "summary": "viewer-sdk ECS 模块化模式 v4.x（v3.x 之上 + 合并 ctx）：①删除 Resource 全部 API；②共享 heavy 对象（scene/renderer/labelRenderer/camera/orbitControls/container）下沉到 Module.state；③module 改单例（rendererModule/viewportModule/audioModule export const）；④跨模块统一 getModule(ctx,M).state.x 最薄接口；⑤【v4.x 新增】合并 GameContext 进 EngineContext，IEngineModule.create(ctx: EngineContext, loader)，删除第三参 engineCtx 与 ctx.gameContext 二级访问，新增 BaseThreadContext 作为多线程扩展锚点；外部 SDK API 零变化",
+      "file": "long-term/project-conventions.md",
+      "anchor": "ECS-002",
+      "createdAt": "2026-04-24",
+      "updatedAt": "2026-06-03",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/engine.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/ecs.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/renderer-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/viewport-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts"
+      ]
+    },
+    {
+      "id": "CONV-001",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:consult",
+      "scope": "workspace",
+      "keywords": ["Node.js", "node", "nvm", "版本", "终端", "运行环境", "node22", ".nvmrc", "engines"],
+      "summary": "终端执行 Node.js 版本要求: >= 22.0.0, nvm 可用时自动切换, 不可用时提示安装, 配置 .nvmrc 和 engines 字段",
+      "file": "long-term/project-conventions.md",
+      "anchor": "CONV-001",
+      "createdAt": "2026-04-17",
+      "priority": "high",
+      "relatedFiles": ["package.json", ".nvmrc"]
+    },
+    {
+      "id": "ARCH-001",
+      "type": "long-term",
+      "subType": "project-convention",
+      "source": "x-flow:consult",
+      "scope": "workspace",
+      "keywords": ["gaussian-splatting", "四层架构", "门面模式", "策略模式", "工厂模式", "组件层", "GaussianSplattingManager", "GaussianComponent", "SparkComponent", "RegionReplaceStrategy", "SingleSceneStrategy", "边界可视化", "模块检测", "调用链路", "开发指南", "新增渲染后端", "新增加载策略"],
+      "summary": "高斯泼溅模块深度架构: 四层分层(消费层→门面层→策略层→组件层), GaussianSplattingManager 为门面统一入口, 策略层(Single/RegionReplace), 组件层工厂模式(Spark/GS3D), 完整调用链路和开发扩展指南",
+      "file": "long-term/project-conventions.md",
+      "anchor": "ARCH-001",
+      "createdAt": "2026-04-21",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/gaussian-splatting-manager.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/strategies/gaussian-splat-strategy-manager.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/strategies/gaussian-splat-load-strategy.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/strategies/single-scene-strategy.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/strategies/region-replace-strategy.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/components/gaussian-component.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/components/gaussian-abstract-component.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/components/spark-component.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/components/gaussian-splats-3d-component.ts",
+        "packages/viewer-sdk/src/types/gs.ts",
+        "docs/gaussian-splatting-architecture.md"
+      ]
+    },
+    {
+      "id": "EVOL-20260423-001",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["IEngineModule", "defineModule", "thirdroom", "对象字面量", "反冗余", "ECS 模块定义", "create", "init", "GameContext"],
+      "summary": "IEngineModule 接口重构为 thirdroom defineModule 风格：新增泛型 ModuleState + 可选 create/init；viewport/renderer 从 class 改为对象字面量；删除并行 ModuleDef",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260423-001",
+      "createdAt": "2026-04-23",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/engine.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/ecs.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/viewport-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/renderer-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts",
+        "docs/prd/20260422-renderer-viewport-ecs-modules.md"
+      ]
+    },
+    {
+      "id": "EVOL-20260423-002",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["IEngineModule", "class", "对象字面量", "OOP 风格", "实例方法", "封装性", "viewer-sdk 风格一致性"],
+      "summary": "对 EVOL-20260423-001 的修订：viewport/renderer 保留 class 写法（仅接口 IEngineModule 采用 v2.1 泛型 + create/init）；对外 API 还原为实例方法；WebEngine 恢复 new XxxModule()",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260423-002",
+      "createdAt": "2026-04-23",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/viewport-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/renderer-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts"
+      ]
+    },
+    {
+      "id": "EVOL-20260423-003",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["反冗余", "死代码清理", "defineModule", "ModuleDef", "AsModuleDef", "ModuleStateOf", "API 表面最小化"],
+      "summary": "清理 types/ecs.ts 中未被使用的 defineModule/ModuleDef/ModuleInitFn/initializeModules（CORR-002 后死代码）；同时清理 types/engine.ts 中未使用的 AsModuleDef/ModuleStateOf 类型别名",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260423-003",
+      "createdAt": "2026-04-23",
+      "priority": "medium",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/ecs.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/engine.ts"
+      ]
+    },
+    {
+      "id": "EVOL-20260423-004",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["反冗余", "死代码清理", "API 表面最小化", "持续重构", "tryGetModule", "hasResource", "SystemFn", "getGameContext"],
+      "summary": "持续清理：删除 viewport (getGameContext/setRenderSizeLimit/getRenderScale)、renderer (getGameContext)、ecs.ts (tryGetModule/hasResource/SystemFn) 等零外部调用导出；修订 engine.ts JSDoc 对齐 class-first 决策",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260423-004",
+      "createdAt": "2026-04-23",
+      "priority": "medium",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/viewport-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/renderer-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/ecs.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/engine.ts"
+      ]
+    },
+    {
+      "id": "EVOL-20260423-008",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["RendererModule", "create 返回 state", "scene 下沉", "thirdroom 对齐", "构造函数职责收敛", "definite assertion", "Manager 依赖推迟"],
+      "summary": "RendererModule.create 对齐 thirdroom：state 新增 scene/renderer/labelRenderer，create 中 new Scene()+setResource(SceneResource)+RendererInitSystem；scene-manager 构造函数删除三行占位 new，字段改 definite assertion，DebugManager/NPCManager/TerrainManager/PhysicsWorldManager 实例化推迟到 init()；新增 RendererModule.getScene(ctx) 静态方法；63 处 this.scene 使用点零改动（bootstrap 后回填缓存）",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260423-008",
+      "createdAt": "2026-04-23",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/renderer-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts"
+      ]
+    },
+    {
+      "id": "EVOL-20260423-007",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["async register", "registerAll", "bootstrap", "启动链路异步化", "Promise<void>", "构造函数副作用下沉", "命名冲突"],
+      "summary": "WebEngine.register 改为 async Promise<void>（内部 await create/init，同步模块零代价兼容）；新增 registerAll(modules[]) 串行 await；拆出 public async bootstrap() 替代构造函数同步 init() —— 原想叫 start() 但与主循环 start() 冲突改名；外层 ViewerSDK.initManagers 改 async 并 await sceneManager.bootstrap()；unregister/dispose 保持同步（Q4=B）",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260423-007",
+      "createdAt": "2026-04-23",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts",
+        "packages/viewer-sdk/src/sdk/index.ts"
+      ]
+    },
+    {
+      "id": "EVOL-20260423-006",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["反冗余", "死代码清理", "setModuleState", "API 表面最小化", "持续重构", "封装泄漏"],
+      "summary": "删除 types/ecs.ts 中零调用的 setModuleState（scene-manager.register 直接使用 __modules.set 写入，未经辅助函数）；保留 getModule/removeModuleState（均有活跃调用点）",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260423-006",
+      "createdAt": "2026-04-23",
+      "priority": "medium",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/ecs.ts"
+      ]
+    },
+    {
+      "id": "EVOL-20260423-005",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["去 private ctx", "静态方法", "纯函数式模块", "dispose(ctx)", "IEngineModule 接口演进", "命名空间 class"],
+      "summary": "ViewportModule/RendererModule 去除 private ctx 字段；对外 API 全部改为 static 方法（首参 ctx）；IEngineModule.dispose 签名新增 ctx 参数，9 个 Adapter 同步更新。模块成为'纯定义型' class",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260423-005",
+      "createdAt": "2026-04-23",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/engine.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/viewport-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/renderer-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/adapters/"
+      ]
+    },
+    {
+      "id": "EVOL-20260424-003",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["框架移植", "Cargo Cult", "thirdroom", "Resource", "RemoteResource", "单线程", "Module.state", "抽象动机", "反冗余", "飞轮 ROI", "自我修订型需求"],
+      "summary": "单线程项目禁止照搬多线程框架的 Resource/RemoteResource 抽象：thirdroom 的 Resource 本质是跨 Worker 的 SAB 协议层（schema+tripleBuffer），本项目单线程语境下退化为冗余 Map，应统一用 Module.state；同步沉淀飞轮 ROI 元观察 — 自我修订型需求 search 预算 13%，零缺陷一次通过",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260424-003",
+      "createdAt": "2026-04-24",
+      "priority": "high",
+      "context": {
+        "trigger": "user-correction",
+        "detail": "父需求 20260422 归档后，用户立即指出 Resource 是冗余抽象，触发本需求 20260424-resource机制移除 整轮删除"
+      },
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/ecs.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/resources.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/renderer-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/viewport-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts",
+        "docs/x-flow/active/20260424-resource机制移除/12_archive_summary.md",
+        "docs/evolve-log/pending/EVOL-20260424-003.md"
+      ]
+    },
+    {
+      "id": "EVOL-20260427-001",
+      "type": "evolve",
+      "subType": "defect-trace",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["vue-sfc", "@changelog", "markdown-table", "jsdoc", "vite-vue-compiler", "babel-parser", "comment-pitfall", "DebugPanel.vue", "Missing semicolon"],
+      "summary": "Vue SFC <script> 内的 @changelog 注释禁用 markdown 表格（| 被 babel 当位运算符）和裸 */ 序列（提前关闭注释块）。.vue 文件改用缩进列表格式；通配符用 Xxx 替代 *",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260427-001",
+      "createdAt": "2026-04-27",
+      "priority": "high",
+      "context": {
+        "trigger": "defect-trace",
+        "detail": "IMPL_SELF_CHECK 阶段补 @changelog 注释时，markdown table 与 setSky*/setCloud* 中的 */ 双双触发 vite-vue 编译失败"
+      },
+      "relatedFiles": [
+        "packages/scene-operator-template/h5/src/components/DebugPanel.vue",
+        ".codebuddy/skills/x-smart-workflow/references/code-indexing-spec.md"
+      ]
+    },
+    {
+      "id": "EVOL-20260427-002",
+      "type": "evolve",
+      "subType": "defect-trace",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["ecs-module", "light-module", "default-fallback", "breaking-change", "regression", "character-lighting", "three.js", "directional-light", "ambient-light", "lightingConfig", "semantic-trap"],
+      "summary": "ECS「字段存在即启用」语义只适用于装饰性模块（sky/cloud），不适用于人物可见性必需模块（ambient/directional）。Breaking 删除 scene-manager 兜底（createDefaultDirectionalLights）前必须确认 ECS 路径有等价兜底。修复：LightModule.init 中 ambient/directional 永远 register；DirectionalModule 增加 DEFAULT_DIRECTIONAL_CONFIGS 内置 3 灯",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260427-002",
+      "createdAt": "2026-04-27",
+      "priority": "high",
+      "context": {
+        "trigger": "defect-trace",
+        "detail": "T2 手动回归用户报「人物身上的光不见了」。根因：当场景配置无 lighting 字段时，旧 setupLights 走 createDefaultDirectionalLights 兜底创建 ambient+3 directional；新 LightModule.init 仅按字段决策 register 子模块，导致 0 光源"
+      },
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/light-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/directional/directional-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts"
+      ]
+    },
+    {
+      "id": "EVOL-20260428-001",
+      "type": "evolve",
+      "subType": "retry-success",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["impl-self-check", "eslint", "prettier", "fix-vs-check", "auto-fix", "phase-11", "sky-module", "point-light-module", "行宽折叠", "样式漏网", "缺陷分级污染"],
+      "summary": "Phase 11 IMPL_SELF_CHECK 必须强制 eslint --fix 而非仅 --check：本次 sky-module.ts:243 + point-light-module.ts:89 两处 prettier 行宽错误漏到 Phase 13 被记为 AUTO-FIX 缺陷。修订 phases/11-impl-self-check.md 增加强制 --fix + --check 兜底两步流程，避免样式问题污染缺陷报告",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260428-001",
+      "createdAt": "2026-04-28",
+      "priority": "medium",
+      "context": {
+        "trigger": "retry-success",
+        "detail": "Phase 11 自检报告标注业务代码 0 ERROR；Phase 13 ESLint 跑出 2 处行宽错误 → 即时 --fix 通过 → 触发反思 self-check 阶段是否应承担样式修复职责"
+      },
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/sky/sky-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/light/point-light/point-light-module.ts",
+        ".codebuddy/skills/x-smart-workflow/phases/11-impl-self-check.md",
+        "docs/x-flow/active/20260427-light-ecs模块化/11_test_defects.md"
+      ]
+    },
+    {
+      "id": "EVOL-20260428-002",
+      "type": "evolve",
+      "subType": "key-info",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["ac-line-threshold", "scene-manager", "refactor-validation", "wc-l", "业务行 vs 注释行", "@changelog 迁移痕迹", "度量陷阱", "MIGRATION 注释", "AC-10", "test-plan 模板"],
+      "summary": "大型重构后行数 AC 必须区分业务行与注释/迁移说明行：本次 scene-manager.ts v2.5.0 实际 2261 行超 v2 内部目标 2150 共 111 行，但业务实现 grep 0 命中（净 -963 行业务清理），超出部分 100% 为 @changelog v2.5.0 + 删除项迁移注释。Phase 14 决策方案 A 放宽阈值到 2280。沉淀「主指标业务行 + 副指标总行 + 评审决策树」三段式行数验证模板",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260428-002",
+      "createdAt": "2026-04-28",
+      "priority": "medium",
+      "context": {
+        "trigger": "key-info",
+        "detail": "Phase 14 评审 WARN-001 时识别 wc -l 单一指标度量盲区；推动 PRD AC-10 修订 + tech-design 内部目标修订 + Phase 12 测试模板修订"
+      },
+      "relatedFiles": [
+        "docs/x-flow/active/20260427-light-ecs模块化/03_clarify_prd-refined.md",
+        "docs/x-flow/active/20260427-light-ecs模块化/10_test_acceptance-checklist.md",
+        "docs/x-flow/active/20260427-light-ecs模块化/11_test_defects.md",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts",
+        ".codebuddy/skills/x-smart-workflow/phases/12-test-plan.md"
+      ],
+      "appliedToRules": true,
+      "appliedAt": "2026-04-28T15:57:00+08:00",
+      "appliedTargets": [
+        ".codebuddy/skills/x-smart-workflow/phases/12-test-plan.md (§3.5 行数类 TC 编写规范)",
+        ".codebuddy/rules/code-quality-standards.mdc (§6 重构 / Breaking 类需求 AC 度量原则)"
+      ],
+      "evolveLogPath": "docs/evolve-log/applied/EVOL-20260428-002.md"
+    },
+    {
+      "id": "EVOL-20260428-003",
+      "type": "evolve",
+      "subType": "retry-success",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["test-plan", "tc-008", "config-manager", "loadingPromise", "inflight", "cache", "字段命名", "关键词检索", "通用术语 vs 真实标识符"],
+      "summary": "TEST_PLAN 阶段编写静态/grep 验证类 TC 必须基于实际代码字段命名（非通用术语）：本次 TC-008 用 inflight/cache 但实际字段为 loadingPromise，Phase 13 grep 0 命中需测试 agent 二次推断。TC 描述模板修订为「<真实标识符>(<位置>) — <语义说明>」",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260428-003",
+      "createdAt": "2026-04-28",
+      "priority": "low",
+      "context": {
+        "trigger": "retry-success",
+        "detail": "Phase 13 验证 TC-008 关键词检索失败 → 阅读 config-manager.ts 确认 loadingPromise 实际命名 → 测试 agent 反思 TC 编写应基于真实 token"
+      }
+    },
+    {
+      "id": "LESSON-001",
+      "type": "long-term",
+      "subType": "lessons-learned",
+      "source": "defect-trace",
+      "scope": "workspace",
+      "keywords": ["playcanvas", "gsplat", "gaussian-splatting", "on-demand-render", "autoRender", "sorter", "worker", "instancingCount", "pendingSorted", "renderFrame", "PlayCanvasGaussianComponent", "双阶段渲染", "异步排序", "黑屏", "drawcall=0"],
+      "summary": "PlayCanvas GSplat 异步双阶段渲染：on-demand 模式下第一次 app.render() 只发 postMessage 不画 splat，必须监听 sorter.updated 并补一次 render 才能 apply pendingSorted 填充 instancingCount",
+      "file": "long-term/lessons-learned.md",
+      "anchor": "LESSON-001",
+      "createdAt": "2026-04-22",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/components/playcanvas-gaussian-component.ts",
+        "node_modules/playcanvas/build/playcanvas.dbg/src/scene/gsplat/gsplat-instance.js",
+        "node_modules/playcanvas/build/playcanvas.dbg/src/scene/gsplat/gsplat-sorter.js",
+        "node_modules/playcanvas/build/playcanvas.dbg/src/scene/renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "LESSON-001",
+      "type": "long-term",
+      "subType": "lessons-learned",
+      "source": "defect-trace",
+      "scope": "workspace",
+      "keywords": ["playcanvas", "gsplat", "gaussian-splatting", "on-demand-render", "autoRender", "sorter", "worker", "instancingCount", "pendingSorted", "renderFrame", "PlayCanvasGaussianComponent", "双阶段渲染", "异步排序", "黑屏", "drawcall=0"],
+      "summary": "PlayCanvas GSplat 异步双阶段渲染：on-demand 模式下第一次 app.render() 只发 postMessage 不画 splat，必须监听 sorter.updated 并补一次 render 才能 apply pendingSorted 填充 instancingCount",
+      "file": "long-term/lessons-learned.md",
+      "anchor": "LESSON-001",
+      "createdAt": "2026-04-22",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/components/playcanvas-gaussian-component.ts",
+        "node_modules/playcanvas/build/playcanvas.dbg/src/scene/gsplat/gsplat-instance.js",
+        "node_modules/playcanvas/build/playcanvas.dbg/src/scene/gsplat/gsplat-sorter.js",
+        "node_modules/playcanvas/build/playcanvas.dbg/src/scene/renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "LESSON-002",
+      "type": "long-term",
+      "subType": "lessons-learned",
+      "source": "key-info",
+      "scope": "workspace",
+      "keywords": ["空气墙", "airwall", "region-replace", "updateAirWalls", "相邻地块", "加载状态", "幂等", "物理屏障", "createAirWallsForCurrentScenes", "removeAirWalls", "reachabilityChecker", "findUserModule", "hasUnloadedAdjacentModule", "airWallForModuleId"],
+      "summary": "空气墙动态策略设计：独立于加载流程，基于用户实时位置+相邻可达地块加载状态判断建墙/拆墙，1.5倍范围，幂等设计",
+      "file": "long-term/lessons-learned.md",
+      "anchor": "LESSON-002",
+      "createdAt": "2026-05-20",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/strategies/region-replace-strategy.ts"
+      ]
+    },
+    {
+      "id": "LESSON-003",
+      "type": "long-term",
+      "subType": "lessons-learned",
+      "source": "key-info",
+      "scope": "workspace",
+      "keywords": ["audio-module", "bgm-module", "sfx-module", "listener-module", "audio-zone-module", "AudioConfig", "audioZones", "triggerZoneId", "pauseZoneId", "zoneLazy", "unloadDelayMs", "reenterPlayheadMode", "AudioPanel", "useAudioParams", "BgmHelpers", "SfxHelpers", "THREE.AudioListener", "PannerNode", "feat/bgm", "audio-ecs", "Phase7"],
+      "summary": "场景音频 ECS 子系统五件套：audio-module(总入口/Debug 试听) + listener(全局音量+unlock) + bgm(2D BGM) + sfx(2D/3D SFX with PannerNode) + audio-zone(玩家位置 enter/leave 差集联动)。设计要点：①双区触发模型 trigger/pause 拆分；②zoneLazy 懒加载 + unloadDelayMs 延迟卸载 + reenterPlayheadMode；③helpers 注入消除外部 API 与内部闭包重复实现；④AudioPanel 持久化「开关/音量」双维度独立；⑤音量层不做播放决策（产品口径）；⑥配置存在即启用",
+      "file": "long-term/lessons-learned.md",
+      "anchor": "LESSON-003",
+      "createdAt": "2026-06-03",
+      "priority": "high",
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/audio-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/bgm/bgm-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/sfx/sfx-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/listener/listener-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/audio-zone/audio-zone-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/types.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/audio-zone/zone-utils.ts",
+        "packages/scene-operator-template/h5/src/components/AudioPanel.vue",
+        "packages/scene-operator-template/h5/src/components/DebugPanel.vue",
+        "packages/scene-operator-template/h5/src/composables/useAudioParams.ts",
+        "packages/viewer-sdk/src/types/gs.ts"
+      ]
+    },
+    {
+      "id": "EVOL-20260529-001",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["CharacterPositionProvider", "EngineContext.character", "audio-zone-module", "过早抽象", "Cargo Cult", "YAGNI", "sceneManager 单例", "过渡方案", "character ECS 化", "types/engine.ts 边界", "抽象动机不足"],
+      "summary": "Phase 5 在 EngineContext 上加 character: CharacterPositionProvider 是过早抽象——provider 只有 audio-zone 一个消费方、且只是把 sceneManager 耦合从模块挪到了 web-engine（没真正解耦）。回滚：删除 CharacterPositionProvider 接口与 EngineContext.character 字段，audio-zone 改用 getSceneManagerInstance() 单例链路 optional chaining 直读，等 character ECS 化后再切 getModule",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260529-001",
+      "createdAt": "2026-05-29",
+      "priority": "high",
+      "context": {
+        "trigger": "user-correction",
+        "detail": "用户指出 character 不应是 WebEngine 抽象层概念，types/engine.ts 不应出现业务领域词；引出「单一消费方 + 未屏蔽真实变化点 = Cargo Cult ECS 美学」反模式"
+      },
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/engine.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/audio-zone/audio-zone-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/web-engine.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/plan/phase-5-audio-zone.md"
+      ]
+    },
+    {
+      "id": "EVOL-20260603-001",
+      "type": "evolve",
+      "subType": "user-correction",
+      "source": "x-flow:run",
+      "scope": "workspace",
+      "keywords": ["GameContext 合并", "EngineContext 平铺", "BaseThreadContext", "单一 ThreadContext", "thirdroom 对齐", "IEngineModule.create 签名", "world/dt/elapsed 平铺", "ctx.gameContext 二级访问", "v3.0 breaking", "ECS v4.x", "engineCtx 第三参移除", "多线程扩展锚点"],
+      "summary": "v3.0 Breaking 重构：合并 GameContext 进 EngineContext。新增 BaseThreadContext{tick,__modules} 类型骨架（多线程扩展锚点，故意不含 sendMessage/Thread 等具体字段）；EngineContext extends BaseThreadContext 平铺 world/dt/elapsed；删除独立 GameContext 类型与 ctx.gameContext 字段；IEngineModule.create 第一参 GameContext→EngineContext、删除第三参 engineCtx；所有 System/Module 签名统一为单一 EngineContext。音频 5 件套作为 v3.0 首批迁移样板（v2.0.0 changelog）",
+      "file": "evolve/corrections.md",
+      "anchor": "EVOL-20260603-001",
+      "createdAt": "2026-06-03",
+      "priority": "high",
+      "context": {
+        "trigger": "user-correction",
+        "detail": "对齐 thirdroom 单一 ThreadContext 模式——每个线程只有一个 ctx，平铺 ECS 字段消除二级访问；create 第三参 engineCtx 是历史遗留补丁，合并后自然消除"
+      },
+      "relatedFiles": [
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/engine.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/audio-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/bgm/bgm-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/sfx/sfx-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/listener/listener-module.ts",
+        "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/audio/audio-zone/audio-zone-module.ts"
+      ]
+    }
+  ]
+}

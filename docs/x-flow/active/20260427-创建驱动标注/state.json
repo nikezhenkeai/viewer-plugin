@@ -1,0 +1,50 @@
+{
+  "version": "2.0",
+  "reqId": "20260427-创建驱动标注",
+  "title": "splat-studio 标注交互改版 — 从「选后标注」到「创建驱动」",
+  "createdAt": "2026-04-27T12:10:00+08:00",
+  "updatedAt": "2026-04-27T15:15:00+08:00",
+  "currentPhase": "TEST_PLAN",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-04-27T12:10:00+08:00", "completedAt": "2026-04-27T12:10:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-04-27T12:11:00+08:00", "completedAt": "2026-04-27T12:11:00+08:00", "agent": "01-init-agent", "outputs": [] },
+    "CLARIFY_ANALYZE":         { "status": "COMPLETED", "startedAt": "2026-04-27T14:00:00+08:00", "completedAt": "2026-04-27T14:05:00+08:00", "agent": "02-clarify-agent", "outputs": [] },
+    "CLARIFY_DIALOG":          { "status": "COMPLETED", "startedAt": "2026-04-27T14:05:00+08:00", "completedAt": "2026-04-27T14:06:00+08:00", "agent": "02-clarify-agent", "outputs": ["02_clarify_log.md"] },
+    "CLARIFY_REFINE":          { "status": "COMPLETED", "startedAt": "2026-04-27T14:06:00+08:00", "completedAt": "2026-04-27T14:10:00+08:00", "agent": "02-clarify-agent", "outputs": ["03_clarify_prd-refined.md"] },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-04-27T14:10:00+08:00", "completedAt": "2026-04-27T14:15:00+08:00", "agent": "03-design-agent", "outputs": [] },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-04-27T14:15:00+08:00", "completedAt": "2026-04-27T14:20:00+08:00", "agent": "03-design-agent", "outputs": ["04_design_tech-design.md"] },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-04-27T14:20:00+08:00", "completedAt": "2026-04-27T14:25:00+08:00", "agent": "03-design-agent", "outputs": ["05_design_task-breakdown.md"] },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "COMPLETED", "startedAt": "2026-04-27T14:30:00+08:00", "completedAt": "2026-04-27T14:35:00+08:00", "agent": "04-implement-agent", "outputs": [], "note": "T-A1 + T-A2 完成；LL-004 决策偏差：T-A1 同时合并了 T-B1 的业务逻辑（Pinia setup-store return 需一次写完）" },
+    "IMPL_CODE":               { "status": "COMPLETED", "startedAt": "2026-04-27T14:40:00+08:00", "completedAt": "2026-04-27T15:10:00+08:00", "agent": "04-implement-agent", "outputs": ["06_impl_log.md"] },
+    "IMPL_SELF_CHECK":         { "status": "COMPLETED", "startedAt": "2026-04-27T15:10:00+08:00", "completedAt": "2026-04-27T15:15:00+08:00", "agent": "04-implement-agent", "outputs": ["07_impl_changed-files.md"] },
+    "DESIGN_EXPLORE":          { "status": "PENDING" },
+    "DESIGN_ARCHITECT":        { "status": "PENDING" },
+    "DESIGN_TASK_SPLIT":       { "status": "PENDING" },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "PENDING" },
+    "IMPL_CODE":               { "status": "PENDING" },
+    "IMPL_SELF_CHECK":         { "status": "PENDING" },
+    "TEST_PLAN":               { "status": "PENDING" },
+    "TEST_EXECUTE":            { "status": "PENDING" },
+    "TEST_VERDICT":            { "status": "PENDING" },
+    "ARCHIVE_COMPLETE":        { "status": "PENDING" }
+  },
+  "evolution": { "corrections": [], "retries": [], "learnings": [] },
+  "searchBudget": {
+    "totalUsed": 6,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 6, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "metadata": {
+    "priority": "P1",
+    "keywords": ["splat-studio", "region-select", "标注", "Floor", "Prop", "HierarchyPanel", "Toolbar", "交互改版", "框选", "pendingSelection"],
+    "relatedArchives": ["20260422-splat-studio-scene-config-editor"],
+    "prdSource": "docs/prd/20260427-splat-studio-create-driven-annotation.md",
+    "iteratesFrom": null
+  }
+}

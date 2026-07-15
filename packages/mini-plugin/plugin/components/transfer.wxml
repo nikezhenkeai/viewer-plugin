@@ -1,0 +1,11 @@
+<!-- <view class="index-home">
+  插件 组件
+  <button bindtap="test">test</button>
+   
+</view> -->
+  <!-- <button class="login" bind:tap="onClickSomeBtn">触发openWebview</button> -->
+<web-view src="https://res.cymini.qq.com/team6-base/gs-viewer/viewer/index.html" scroll="false" bindmessage="onMessage"></web-view>
+
+<cover-view class="close-view" bind:tap="pay">
+  <cover-image class="close-icon" src="/static/img/activity/test.png"></cover-image>
+</cover-view>

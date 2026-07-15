@@ -1,0 +1,85 @@
+{
+  "version": "2.0",
+  "reqId": "20260422-splat-studio-scene-config-editor",
+  "title": "SplatStudio 场景配置编辑器（scene-config.json 导出 + 场景/属性面板 UI/UX 重做）",
+  "createdAt": "2026-04-22T17:56:00+08:00",
+  "updatedAt": "2026-04-23T09:48:00+08:00",
+  "currentPhase": "COMPLETED",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-04-22T17:56:00+08:00", "completedAt": "2026-04-22T17:56:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-04-22T17:56:00+08:00", "completedAt": "2026-04-22T17:56:00+08:00", "agent": "01-init-agent" },
+    "CLARIFY_ANALYZE":         { "status": "COMPLETED", "startedAt": "2026-04-23T08:58:00+08:00", "completedAt": "2026-04-23T09:00:00+08:00", "agent": "02-clarify-agent", "clarifyItemsTotal": 10, "clarifyItemsByPriority": { "P0": 3, "P1": 6, "P2": 1 } },
+    "CLARIFY_DIALOG":          { "status": "COMPLETED", "startedAt": "2026-04-23T09:00:00+08:00", "completedAt": "2026-04-23T09:01:00+08:00", "agent": "02-clarify-agent", "clarifyRounds": 1, "questionsAsked": 5, "outputs": ["02_clarify_log.md"] },
+    "CLARIFY_REFINE":          { "status": "COMPLETED", "startedAt": "2026-04-23T09:01:00+08:00", "completedAt": "2026-04-23T09:05:00+08:00", "agent": "02-clarify-agent", "decision": "ACCEPT", "outputs": ["03_clarify_prd-refined.md"] },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-04-23T09:06:00+08:00", "completedAt": "2026-04-23T09:10:00+08:00", "agent": "03-design-agent", "searchUsed": 5 },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-04-23T09:10:00+08:00", "completedAt": "2026-04-23T09:20:00+08:00", "agent": "03-design-agent", "teamsMode": "single", "outputs": ["04_design_tech-design.md"], "risksAdded": 10 },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-04-23T09:20:00+08:00", "completedAt": "2026-04-23T09:22:00+08:00", "agent": "03-design-agent", "outputs": ["05_design_task-breakdown.md"], "taskCounts": { "architect": 5, "business": 10 } },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "COMPLETED", "startedAt": "2026-04-23T09:22:00+08:00", "completedAt": "2026-04-23T09:30:00+08:00", "agent": "04-implement-agent", "checkpoint": true, "completedTasks": ["A-1", "A-2", "A-3", "A-4"], "deferredTasks": ["A-5 -> merged into Phase 10 B-3 due to LL-004"] },
+    "IMPL_CODE":               { "status": "COMPLETED", "startedAt": "2026-04-23T09:30:00+08:00", "completedAt": "2026-04-23T09:50:00+08:00", "agent": "04-implement-agent", "teamsMode": "single", "outputs": ["06_impl_log.md"], "implProgress": { "completedTasks": ["B-1", "B-2", "B-3", "B-4", "B-5", "B-6", "B-7", "B-8", "B-9", "B-10"], "completedFiles": ["packages/scene-operator-template/h5/src/pages/splat-studio/types/scene-config.ts", "packages/scene-operator-template/h5/src/pages/splat-studio/utils/sceneConfigValidator.ts", "packages/scene-operator-template/h5/src/pages/splat-studio/utils/sceneConfigExporter.ts", "packages/scene-operator-template/h5/src/pages/splat-studio/stores/scene.ts", "packages/scene-operator-template/h5/src/pages/splat-studio/components/panels/HierarchyPanel.vue", "packages/scene-operator-template/h5/src/pages/splat-studio/components/panels/InspectorPanel.vue", "packages/scene-operator-template/h5/src/pages/splat-studio/components/dialogs/ExportErrorDialog.vue", "packages/scene-operator-template/h5/src/pages/splat-studio/components/layout/MenuBar.vue", "packages/scene-operator-template/h5/src/pages/splat-studio/SplatStudio.vue"], "lastCompletedAt": "2026-04-23T09:50:00+08:00" } },
+    "IMPL_SELF_CHECK":         { "status": "COMPLETED", "startedAt": "2026-04-23T09:50:00+08:00", "completedAt": "2026-04-23T09:55:00+08:00", "agent": "04-implement-agent", "outputs": ["07_impl_changed-files.md"], "previewUrlOpened": true, "lintNewErrors": 0 },
+    "TEST_PLAN":               { "status": "SKIPPED", "skippedAt": "2026-04-23T09:48:00+08:00", "reason": "用户请求跳过测试阶段" },
+    "TEST_EXECUTE":            { "status": "SKIPPED", "skippedAt": "2026-04-23T09:48:00+08:00", "reason": "用户请求跳过测试阶段" },
+    "TEST_VERDICT":            { "status": "SKIPPED", "skippedAt": "2026-04-23T09:48:00+08:00", "reason": "用户请求跳过测试阶段" },
+    "ARCHIVE_COMPLETE":        { "status": "COMPLETED", "startedAt": "2026-04-23T09:48:00+08:00", "completedAt": "2026-04-23T09:48:00+08:00", "agent": "06-archive-agent", "outputs": ["12_archive_summary.md"] }
+  },
+  "evolution": {
+    "corrections": [
+      {
+        "id": "EV-008",
+        "phase": "IMPL_SELF_CHECK",
+        "detail": "Bounds 2x2 grid 水平 label+input 布局导致输入框重叠；修复为 flex-col label 上置 + min-w-0",
+        "fixedFile": "packages/scene-operator-template/h5/src/pages/splat-studio/components/panels/InspectorPanel.vue",
+        "sunk": "evolve/corrections.md#EV-008",
+        "at": "2026-04-23T09:38:00+08:00"
+      }
+    ],
+    "retries": [],
+    "learnings": []
+  },
+  "searchBudget": {
+    "totalUsed": 5,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 5, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "checkpoint": {
+    "phase": "IMPL_ARCHITECT_BACKEND",
+    "timestamp": "2026-04-23T09:30:00+08:00",
+    "completedTasks": ["A-1", "A-2", "A-3", "A-4"],
+    "snapshot": {
+      "changedFiles": [
+        "packages/scene-operator-template/h5/src/pages/splat-studio/types/scene-config.ts",
+        "packages/scene-operator-template/h5/src/pages/splat-studio/utils/sceneConfigValidator.ts",
+        "packages/scene-operator-template/h5/src/pages/splat-studio/utils/sceneConfigExporter.ts"
+      ],
+      "searchBudgetUsed": 5
+    }
+  },
+  "metadata": {
+    "priority": "P1",
+    "keywords": [
+      "SplatStudio",
+      "scene-config.json",
+      "场景面板",
+      "属性面板",
+      "UI/UX 重做",
+      "ui-ux-pro-max",
+      "floor 标注",
+      "prop 标注",
+      "手动录入",
+      "JSON 导出"
+    ],
+    "relatedArchives": [
+      "20260421-splat-studio-port",
+      "20260422-splat-studio-meta加载"
+    ],
+    "prdSource": "docs/prd/archived/20260422-splat-studio-scene-config-editor.md",
+    "iteratesFrom": null,
+    "branches": { ".": "feat/splat-studio (reused)" }
+  }
+}

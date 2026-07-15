@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地面可达性检测原理演示</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+  padding: 20px;
+}
+h1 { text-align: center; margin-bottom: 10px; color: #64ffda; font-size: 22px; }
+.subtitle { text-align: center; color: #888; margin-bottom: 20px; font-size: 14px; }
+.container { max-width: 900px; margin: 0 auto; }
+.canvas-wrap {
+  background: #0f0f23;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+canvas {
+  width: 100%;
+  height: 400px;
+  display: block;
+  border-radius: 8px;
+  cursor: crosshair;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.control-group {
+  background: #16213e;
+  border-radius: 8px;
+  padding: 12px;
+}
+.control-group label {
+  display: block;
+  font-size: 12px;
+  color: #64ffda;
+  margin-bottom: 6px;
+}
+.control-group input[type="range"] {
+  width: 100%;
+  accent-color: #64ffda;
+}
+.control-group .value { float: right; color: #aaa; font-size: 12px; }
+.btn-group { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.btn-primary { background: #64ffda; color: #1a1a2e; }
+.btn-primary:hover { background: #4fd1b0; }
+.btn-secondary { background: #333; color: #eee; }
+.btn-secondary:hover { background: #444; }
+.btn-danger { background: #ff6b6b; color: #fff; }
+.btn-danger:hover { background: #ee5a5a; }
+.legend {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin-bottom: 16px; font-size: 12px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+.info-panel {
+  background: #16213e;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.info-panel h3 { color: #64ffda; margin-bottom: 8px; }
+.info-panel code { background: #0f0f23; padding: 2px 6px; border-radius: 4px; color: #ffd93d; }
+.result-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-left: 8px;
+}
+.result-pass { background: #064e3b; color: #6ee7b7; }
+.result-fail { background: #7f1d1d; color: #fca5a5; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎯 地面可达性检测原理演示</h1>
+  <p class="subtitle">从角色位置到目标地块，检测沿途地面是否连续可通行</p>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#64ffda"></div>角色位置</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ff6b6b"></div>目标地块中心</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4a5568"></div>地面碰撞体</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ffd93d"></div>向下探测射线</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>采样点</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div>水平墙体射线</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>不可达判定</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>可达判定</div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas"></canvas>
+    <div style="margin-top:8px; font-size:12px; color:#666;">
+      点击画布左半部分设置角色位置，点击右半部分设置目标位置。拖拽地面点可编辑地形。
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <button class="btn btn-primary" onclick="runDetection()">▶ 运行检测</button>
+    <button class="btn btn-secondary" onclick="loadPreset('flat')">平地</button>
+    <button class="btn btn-secondary" onclick="loadPreset('slope')">斜坡</button>
+    <button class="btn btn-secondary" onclick="loadPreset('cliff')">悬崖</button>
+    <button class="btn btn-secondary" onclick="loadPreset('gap')">地面断裂</button>
+    <button class="btn btn-secondary" onclick="loadPreset('wall')">高墙</button>
+    <button class="btn btn-secondary" onclick="loadPreset('lowWall')">低矮障碍</button>
+    <button class="btn btn-danger" onclick="loadPreset('steep')">陡坡(>60°)</button>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>步进间距 (groundProbeStep) <span class="value" id="stepVal">5.0m</span></label>
+      <input type="range" id="probeStep" min="1" max="15" step="0.5" value="5" oninput="updateParam()">
+    </div>
+    <div class="control-group">
+      <label>探测抬高 (groundProbeHeight) <span class="value" id="heightVal">10.0m</span></label>
+      <input type="range" id="probeHeight" min="3" max="20" step="1" value="10" oninput="updateParam()">
+    </div>
+    <div class="control-group">
+      <label>最大坡度角 (maxSlopeAngle) <span class="value" id="slopeVal">60°</span></label>
+      <input type="range" id="maxSlope" min="20" max="80" step="5" value="60" oninput="updateParam()">
+    </div>
+    <div class="control-group">
+      <label>最大落差 (maxFallHeight) <span class="value" id="fallVal">3.0m</span></label>
+      <input type="range" id="maxFall" min="1" max="10" step="0.5" value="3" oninput="updateParam()">
+    </div>
+  </div>
+
+  <div class="info-panel">
+    <h3>📖 检测原理（两阶段）</h3>
+    <p><strong>阶段1 — 步进地面探测：</strong></p>
+    <p>从角色位置出发，沿水平方向每隔 <code>groundProbeStep</code> 米设置一个采样点。
+    每个采样点从 <code>prevGroundY + groundProbeHeight</code> 高度向下发射射线，探测地面高度。</p>
+    <ul style="margin:8px 0 8px 20px;">
+      <li>未探测到地面 → <strong style="color:#ef4444">不可达</strong>（地面断裂）</li>
+      <li>相邻点上升坡度 > <code>tan(maxSlopeAngle)</code> → <strong style="color:#ef4444">不可达</strong>（陡坡/墙面）</li>
+      <li>下降落差 > <code>maxFallHeight</code> → <strong style="color:#ef4444">不可达</strong>（悬崖）</li>
+      <li>检测到斜坡（累计高度变化 > 0.5m）→ <strong style="color:#22c55e">可达</strong>，跳过阶段2</li>
+    </ul>
+    <p><strong>阶段2 — 墙体高度检测（仅平地时执行）：</strong></p>
+    <p>从角色脚踝高度 <code>0.3m</code> 发射水平射线，若命中障碍物，再从 <code>1.3m</code> 高度发射第二条。</p>
+    <ul style="margin:8px 0 0 20px;">
+      <li>低位未命中 → <strong style="color:#22c55e">可达</strong>（无障碍）</li>
+      <li>低位命中 + 高位未命中 → <strong style="color:#22c55e">可达</strong>（低矮可跨越）</li>
+      <li>低位命中 + 高位也命中 → <strong style="color:#ef4444">不可达</strong>（高墙）</li>
+    </ul>
+    <p style="margin-top:12px;color:#888;"><strong>关键设计：</strong>射线起点 Y 基于上一步探测到的地面高度，而非固定角色高度——确保斜坡上也能正确跟踪地面。</p>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+// 高 DPI 支持
+const dpr = window.devicePixelRatio || 1;
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+}
+resizeCanvas();
+window.addEventListener('resize', () => { resizeCanvas(); draw(); });
+
+const W = () => canvas.width / dpr;
+const H = () => canvas.height / dpr;
+
+// 世界坐标 → 画布坐标
+const SCALE = 8; // 1米 = 8像素
+const GROUND_Y_BASE = 300; // 画布中地面基准 Y（从上往下）
+function worldToCanvas(wx, wy) {
+  return [80 + wx * SCALE, GROUND_Y_BASE - wy * SCALE];
+}
+
+// 参数
+let config = {
+  groundProbeStep: 5,
+  groundProbeHeight: 10,
+  maxSlopeAngle: 60,
+  maxFallHeight: 3,
+  lowRayHeight: 0.3,
+  highRayHeight: 1.3,
+};
+
+// 场景数据
+let characterX = 5;   // 角色水平位置（米）
+let targetX = 80;     // 目标水平位置（米）
+let groundPoints = []; // 地面轮廓点 [{x, y}]（米）
+let walls = [];        // 墙体 [{x, bottom, top}]（米）
+let detectionResult = null; // 检测结果
+
+function updateParam() {
+  config.groundProbeStep = parseFloat(document.getElementById('probeStep').value);
+  config.groundProbeHeight = parseFloat(document.getElementById('probeHeight').value);
+  config.maxSlopeAngle = parseFloat(document.getElementById('maxSlope').value);
+  config.maxFallHeight = parseFloat(document.getElementById('maxFall').value);
+  config.highRayHeight = config.lowRayHeight + 1.0;
+  document.getElementById('stepVal').textContent = config.groundProbeStep.toFixed(1) + 'm';
+  document.getElementById('heightVal').textContent = config.groundProbeHeight.toFixed(1) + 'm';
+  document.getElementById('slopeVal').textContent = config.maxSlopeAngle + '°';
+  document.getElementById('fallVal').textContent = config.maxFallHeight.toFixed(1) + 'm';
+  detectionResult = null;
+  draw();
+}
+
+// 预设地形
+function loadPreset(name) {
+  walls = [];
+  detectionResult = null;
+  characterX = 5;
+  targetX = 80;
+  switch(name) {
+    case 'flat':
+      groundPoints = Array.from({length: 20}, (_, i) => ({x: i * 5, y: 0}));
+      break;
+    case 'slope':
+      groundPoints = Array.from({length: 20}, (_, i) => ({x: i * 5, y: i < 6 ? 0 : (i-6) * 2}));
+      break;
+    case 'cliff':
+      groundPoints = Array.from({length: 20}, (_, i) => ({x: i * 5, y: i < 8 ? 0 : -8}));
+      break;
+    case 'gap':
+      groundPoints = [];
+      for (let i = 0; i < 20; i++) {
+        if (i >= 7 && i <= 9) {
+          groundPoints.push({x: i * 5, y: null}); // null = 无地面
+        } else {
+          groundPoints.push({x: i * 5, y: 0});
+        }
+      }
+      break;
+    case 'wall':
+      groundPoints = Array.from({length: 20}, (_, i) => ({x: i * 5, y: 0}));
+      walls = [{x: 40, bottom: 0, top: 8}];
+      break;
+    case 'lowWall':
+      groundPoints = Array.from({length: 20}, (_, i) => ({x: i * 5, y: 0}));
+      walls = [{x: 40, bottom: 0, top: 0.8}];
+      break;
+    case 'steep':
+      groundPoints = Array.from({length: 20}, (_, i) => ({x: i * 5, y: i < 6 ? 0 : (i-6) * 6}));
+      break;
+  }
+  draw();
+}
+
+// 获取指定 x 位置的地面高度（插值）
+function getGroundY(x) {
+  if (groundPoints.length === 0) return null;
+  for (let i = 0; i < groundPoints.length - 1; i++) {
+    const p0 = groundPoints[i];
+    const p1 = groundPoints[i+1];
+    if (x >= p0.x && x <= p1.x) {
+      if (p0.y === null || p1.y === null) return null;
+      const t = (x - p0.x) / (p1.x - p0.x);
+      return p0.y + (p1.y - p0.y) * t;
+    }
+  }
+  // 超出范围
+  const last = groundPoints[groundPoints.length - 1];
+  if (x >= last.x) return last.y;
+  return groundPoints[0].y;
+}
+
+// 模拟射线向下探测
+function raycastDown(x, startY, maxDist) {
+  const groundY = getGroundY(x);
+  if (groundY === null) return null; // 无地面
+  const hitDist = startY - groundY;
+  if (hitDist < 0 || hitDist > maxDist) return null;
+  return { groundY, distance: hitDist };
+}
+
+// 模拟水平射线
+function raycastHorizontal(startX, startY, dirX, maxDist) {
+  for (const wall of walls) {
+    if (dirX > 0 && wall.x > startX && wall.x < startX + maxDist) {
+      if (startY >= wall.bottom && startY <= wall.top) {
+        return { hitX: wall.x, distance: wall.x - startX };
+      }
+    }
+  }
+  return null;
+}
+
+// 运行检测
+function runDetection() {
+  const maxSlopeTan = Math.tan(config.maxSlopeAngle * Math.PI / 180);
+  const charY = getGroundY(characterX) ?? 0;
+  const direction = 1; // 向右
+  const totalDistance = targetX - characterX;
+  
+  const steps = [];
+  let prevGroundY = charY;
+  let totalHeightChange = 0;
+  let result = { passable: true, reason: '', hasSlope: false, phase: '' };
+  const SLOPE_THRESHOLD = 0.5;
+
+  // 阶段1：步进地面探测
+  const stepCount = Math.floor(totalDistance / config.groundProbeStep);
+  
+  for (let i = 1; i <= stepCount; i++) {
+    const t = i * config.groundProbeStep;
+    const sampleX = characterX + t;
+    const probeStartY = prevGroundY + config.groundProbeHeight;
+    const probeMaxDist = config.groundProbeHeight * 2;
+    
+    const hit = raycastDown(sampleX, probeStartY, probeMaxDist);
+    
+    const step = {
+      index: i,
+      x: sampleX,
+      probeStartY,
+      hit,
+      deltaY: 0,
+      slope: 0,
+      status: 'ok',
+    };
+    
+    if (!hit) {
+      step.status = 'no_ground';
+      steps.push(step);
+      result = { passable: false, reason: `步进第${i}步无地面`, hasSlope: totalHeightChange > SLOPE_THRESHOLD, phase: '阶段1-地面断裂' };
+      break;
+    }
+    
+    const deltaY = hit.groundY - prevGroundY;
+    step.deltaY = deltaY;
+    totalHeightChange += Math.abs(deltaY);
+    
+    if (deltaY > 0) {
+      const slope = deltaY / config.groundProbeStep;
+      step.slope = slope;
+      if (slope > maxSlopeTan) {
+        step.status = 'steep';
+        steps.push(step);
+        result = { passable: false, reason: `坡度${(Math.atan(slope)*180/Math.PI).toFixed(0)}° > ${config.maxSlopeAngle}°`, hasSlope: true, phase: '阶段1-陡坡' };
+        break;
+      }
+    }
+    
+    if (deltaY < -config.maxFallHeight) {
+      step.status = 'cliff';
+      steps.push(step);
+      result = { passable: false, reason: `落差${(-deltaY).toFixed(1)}m > ${config.maxFallHeight}m`, hasSlope: totalHeightChange > SLOPE_THRESHOLD, phase: '阶段1-悬崖' };
+      break;
+    }
+    
+    prevGroundY = hit.groundY;
+    steps.push(step);
+  }
+  
+  // 阶段2：墙体检测（仅平地时）
+  let wallCheck = null;
+  if (result.passable && totalHeightChange <= SLOPE_THRESHOLD) {
+    const lowY = charY + config.lowRayHeight;
+    const highY = charY + config.highRayHeight;
+    const lowHit = raycastHorizontal(characterX, lowY, 1, totalDistance);
+    
+    wallCheck = { lowHit: null, highHit: null, result: 'pass' };
+    
+    if (lowHit) {
+      wallCheck.lowHit = lowHit;
+      const highHit = raycastHorizontal(characterX, highY, 1, totalDistance);
+      if (highHit && Math.abs(highHit.distance - lowHit.distance) < 3.0) {
+        wallCheck.highHit = highHit;
+        wallCheck.result = 'blocked';
+        result = { passable: false, reason: '高墙阻挡', hasSlope: false, phase: '阶段2-高墙' };
+      } else {
+        wallCheck.result = 'climbable';
+      }
+    }
+  } else if (result.passable && totalHeightChange > SLOPE_THRESHOLD) {
+    result.hasSlope = true;
+    result.phase = '斜坡路径-跳过墙体检测';
+  }
+
+  detectionResult = { steps, result, wallCheck, charY, totalHeightChange };
+  draw();
+}
+
+// 绘制
+function draw() {
+  const w = W(), h = H();
+  ctx.clearRect(0, 0, w, h);
+  
+  // 背景网格
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 0.5;
+  for (let x = 0; x < w; x += SCALE * 5) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+  for (let y = 0; y < h; y += SCALE * 5) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+  
+  // 绘制地面
+  ctx.beginPath();
+  ctx.strokeStyle = '#4a5568';
+  ctx.lineWidth = 3;
+  let firstDrawn = true;
+  for (let i = 0; i < groundPoints.length; i++) {
+    const p = groundPoints[i];
+    if (p.y === null) { firstDrawn = true; continue; }
+    const [cx, cy] = worldToCanvas(p.x, p.y);
+    if (firstDrawn) { ctx.moveTo(cx, cy); firstDrawn = false; }
+    else ctx.lineTo(cx, cy);
+  }
+  ctx.stroke();
+  
+  // 地面填充
+  ctx.beginPath();
+  ctx.fillStyle = 'rgba(74, 85, 104, 0.3)';
+  firstDrawn = true;
+  for (let i = 0; i < groundPoints.length; i++) {
+    const p = groundPoints[i];
+    if (p.y === null) { firstDrawn = true; continue; }
+    const [cx, cy] = worldToCanvas(p.x, p.y);
+    if (firstDrawn) { ctx.moveTo(cx, cy); firstDrawn = false; }
+    else ctx.lineTo(cx, cy);
+  }
+  const lastP = groundPoints[groundPoints.length - 1];
+  if (lastP && lastP.y !== null) {
+    const [lx, ly] = worldToCanvas(lastP.x, lastP.y);
+    ctx.lineTo(lx, ly + 80);
+    const [fx] = worldToCanvas(groundPoints[0].x, 0);
+    ctx.lineTo(fx, ly + 80);
+  }
+  ctx.closePath();
+  ctx.fill();
+  
+  // 绘制墙体
+  for (const wall of walls) {
+    const [wx, wy1] = worldToCanvas(wall.x, wall.bottom);
+    const [, wy2] = worldToCanvas(wall.x, wall.top);
+    ctx.fillStyle = 'rgba(139, 92, 246, 0.6)';
+    ctx.fillRect(wx - 3, wy2, 6, wy1 - wy2);
+    ctx.strokeStyle = '#a78bfa';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(wx - 3, wy2, 6, wy1 - wy2);
+  }
+  
+  // 角色
+  const charGroundY = getGroundY(characterX) ?? 0;
+  const [charCx, charCy] = worldToCanvas(characterX, charGroundY);
+  // 角色身体
+  ctx.fillStyle = '#64ffda';
+  ctx.beginPath();
+  ctx.arc(charCx, charCy - 12, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(charCx - 2, charCy - 7, 4, 7);
+  ctx.fillStyle = '#64ffda';
+  ctx.font = '11px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('角色', charCx, charCy - 22);
+  
+  // 目标
+  const [targetCx, targetCy] = worldToCanvas(targetX, getGroundY(targetX) ?? 0);
+  ctx.fillStyle = '#ff6b6b';
+  ctx.beginPath();
+  ctx.moveTo(targetCx, targetCy - 20);
+  ctx.lineTo(targetCx - 6, targetCy - 8);
+  ctx.lineTo(targetCx + 6, targetCy - 8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillText('目标', targetCx, targetCy - 25);
+  
+  // 绘制检测过程
+  if (detectionResult) {
+    const { steps, result, wallCheck, charY } = detectionResult;
+    
+    // 绘制步进采样点和射线
+    for (const step of steps) {
+      const [sx] = worldToCanvas(step.x, 0);
+      const [, probeTopY] = worldToCanvas(0, step.probeStartY);
+      
+      if (step.hit) {
+        const [, groundCanvasY] = worldToCanvas(0, step.hit.groundY);
+        // 向下射线
+        ctx.beginPath();
+        ctx.strokeStyle = step.status === 'ok' ? '#ffd93d' : '#ef4444';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 3]);
+        ctx.moveTo(sx, probeTopY);
+        ctx.lineTo(sx, groundCanvasY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        
+        // 采样点
+        ctx.beginPath();
+        ctx.fillStyle = step.status === 'ok' ? '#a78bfa' : '#ef4444';
+        ctx.arc(sx, groundCanvasY, 4, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // 命中标记
+        if (step.status !== 'ok') {
+          ctx.font = '10px sans-serif';
+          ctx.fillStyle = '#ef4444';
+          ctx.textAlign = 'center';
+          const label = step.status === 'steep' ? '陡坡!' : step.status === 'cliff' ? '悬崖!' : '×';
+          ctx.fillText(label, sx, groundCanvasY + 16);
+        }
+      } else {
+        // 无地面
+        ctx.beginPath();
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 3]);
+        ctx.moveTo(sx, probeTopY);
+        ctx.lineTo(sx, probeTopY + config.groundProbeHeight * 2 * SCALE);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        
+        ctx.font = '10px sans-serif';
+        ctx.fillStyle = '#ef4444';
+        ctx.textAlign = 'center';
+        ctx.fillText('无地面!', sx, probeTopY + 50);
+      }
+    }
+    
+    // 绘制墙体检测射线
+    if (wallCheck) {
+      const lowY = charY + config.lowRayHeight;
+      const highY = charY + config.highRayHeight;
+      const [cx1] = worldToCanvas(characterX, 0);
+      const [, cy1] = worldToCanvas(0, lowY);
+      const [cx2] = worldToCanvas(targetX, 0);
+      
+      // 低位射线
+      ctx.beginPath();
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 2]);
+      ctx.moveTo(cx1, cy1);
+      if (wallCheck.lowHit) {
+        const [hitCx] = worldToCanvas(characterX + wallCheck.lowHit.distance, 0);
+        ctx.lineTo(hitCx, cy1);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.fillStyle = '#f97316';
+        ctx.arc(hitCx, cy1, 4, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.lineTo(cx2, cy1);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      
+      // 高位射线（如果低位命中了）
+      if (wallCheck.lowHit) {
+        const [, cy2] = worldToCanvas(0, highY);
+        ctx.beginPath();
+        ctx.strokeStyle = wallCheck.highHit ? '#ef4444' : '#22c55e';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 2]);
+        ctx.moveTo(cx1, cy2);
+        if (wallCheck.highHit) {
+          const [hitCx] = worldToCanvas(characterX + wallCheck.highHit.distance, 0);
+          ctx.lineTo(hitCx, cy2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.fillStyle = '#ef4444';
+          ctx.arc(hitCx, cy2, 4, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.lineTo(cx2, cy2);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+      
+      // 标注射线高度
+      ctx.font = '9px sans-serif';
+      ctx.fillStyle = '#f97316';
+      ctx.textAlign = 'left';
+      ctx.fillText('0.3m', cx1 + 2, cy1 - 3);
+      if (wallCheck.lowHit) {
+        const [, cy2] = worldToCanvas(0, highY);
+        ctx.fillText('1.3m', cx1 + 2, cy2 - 3);
+      }
+    }
+    
+    // 结果展示
+    const resultText = result.passable ? '✅ 可达' : `❌ 不可达 (${result.phase})`;
+    const resultColor = result.passable ? '#22c55e' : '#ef4444';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.fillStyle = resultColor;
+    ctx.textAlign = 'left';
+    ctx.fillText(resultText, 10, 25);
+    if (result.reason) {
+      ctx.font = '11px sans-serif';
+      ctx.fillText(result.reason, 10, 42);
+    }
+    if (detectionResult.totalHeightChange > 0.5 && result.passable) {
+      ctx.fillStyle = '#a78bfa';
+      ctx.fillText(`斜坡路径（高度变化${detectionResult.totalHeightChange.toFixed(1)}m > 0.5m）→ 跳过墙体检测`, 10, 58);
+    }
+  }
+}
+
+// 画布点击交互
+canvas.addEventListener('click', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const cx = e.clientX - rect.left;
+  const w = rect.width;
+  
+  // 将画布坐标转回世界坐标
+  const worldX = (cx - 80) / SCALE;
+  
+  if (cx < w / 2) {
+    characterX = Math.max(0, Math.min(worldX, 90));
+  } else {
+    targetX = Math.max(5, Math.min(worldX, 95));
+  }
+  detectionResult = null;
+  draw();
+});
+
+// 初始化
+loadPreset('flat');
+updateParam();
+</script>
+</body>
+</html>

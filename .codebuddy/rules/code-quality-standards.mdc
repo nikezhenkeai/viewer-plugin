@@ -1,0 +1,130 @@
+---
+description: 用户工作空间代码质量标准（可选增强规则，删除不影响飞轮核心能力）
+alwaysApply: true
+enabled: true
+updatedAt: 2026-04-28T15:57:00.000Z
+provider: x-smart-flow
+---
+
+# 代码质量标准
+
+> **定位**: 本规则为飞轮在 IMPLEMENT 阶段生成代码时的质量约束。  
+> **可选性**: 用户可删除本文件或在工作空间中定义自己的业务规则覆盖，不影响飞轮核心编排能力。  
+> **注释规范**: 飞轮的 `@changelog` 编码索引规范定义在 `references/code-indexing-spec.md`，本文件仅做引用，不重复定义。
+
+---
+
+## 1. 架构设计原则
+
+- **复用优先**: 新增功能前先评估现有架构，优先扩展已有模块，避免补丁式代码
+- **单一职责**: 每个模块/类/函数只做一件事，合并相似功能到统一模块
+- **防冗余**: 新增文件前检查是否已有类似功能，禁止创建功能重复的工具函数或服务
+
+## 2. 多语言代码风格
+
+### 2.1 通用规范（所有语言）
+
+- **命名**: 清晰、描述性，避免缩写（除公认缩写如 `ID`、`URL`、`HTTP`）
+- **函数**: 短小精悍，单一职责，建议不超过 40 行
+- **格式**: 使用语言官方格式化工具自动格式化
+
+### 2.2 语言特定
+
+| 语言 | 命名风格 | 格式化工具 | 错误/异常处理 |
+|------|---------|-----------|-------------|
+| **Java** | 类 `UpperCamelCase`，方法/变量 `lowerCamelCase`，常量 `UPPER_SNAKE_CASE` | `google-java-format` | 显式处理受检异常，禁止空 catch 块 |
+| **Go** | 导出 `MixedCaps`，内部 `mixedCaps`，避免下划线 | `gofmt` / `goimports` | 显式处理所有 `error`，不忽略返回值 |
+| **TypeScript/JS** | 类 `PascalCase`，函数/变量 `camelCase`，常量 `UPPER_SNAKE_CASE` | `prettier` / `eslint` | 使用 `try-catch` 或 `.catch()`，避免吞掉异常 |
+| **Python** | 类 `PascalCase`，函数/变量 `snake_case`，常量 `UPPER_SNAKE_CASE` | `black` / `ruff` | 捕获具体异常类型，禁止裸 `except:` |
+
+## 3. 注释规范
+
+### 3.1 `@changelog` 编码索引（核心）
+
+飞轮在 IMPLEMENT 阶段要求所有新增/重度修改的代码文件头部维护 `@changelog` 结构化索引。
+
+> **📎 完整规范**: 参见 `references/code-indexing-spec.md`  
+> **强制要求**: 编写代码时同步写入 `@changelog`（Phase 10），不得留到自检阶段补写
+
+**最小必填项**:
+- `<!-- @changelog -->` / `<!-- /@changelog -->` 标记对
+- 版本号 + 变更说明 + `REQ` 需求关联 + `TECH` 设计关联
+- `@author {git用户名}`（通过 `git config user.name` 获取）
+
+**非 Java 语言适配**:
+
+```go
+// @changelog
+// | 版本   | 变更说明           | 关联                                          |
+// | v1.0.0 | 初始实现：商品搜索  | REQ: 20260401-商品搜索 TECH: tech-design §3.1  |
+// /@changelog
+//
+// @author {git_user}
+```
+
+```typescript
+/**
+ * @changelog
+ * | 版本   | 变更说明           | 关联                                          |
+ * | v1.0.0 | 初始实现：商品搜索  | REQ: 20260401-商品搜索 TECH: tech-design §3.1  |
+ * /@changelog
+ *
+ * @author {git_user}
+ */
+```
+
+```python
+"""
+@changelog
+| 版本   | 变更说明           | 关联                                          |
+| v1.0.0 | 初始实现：商品搜索  | REQ: 20260401-商品搜索 TECH: tech-design §3.1  |
+/@changelog
+
+@author {git_user}
+"""
+```
+
+### 3.2 一般注释要求
+
+- 导出的函数/类型/常量**必须**有文档注释
+- 注释应解释**"为什么"**而非"做什么"
+- 复杂逻辑需要行内注释说明意图
+- 禁止无意义的重复性注释（如 `// 设置名称` 在 `setName()` 上方）
+
+## 4. 文件组织
+
+- 遵循项目既定的目录结构，不随意创建顶层目录
+- 测试文件与源文件保持就近原则（同目录或 `__tests__/` 子目录）
+- 避免循环依赖；接口定义在使用方，实现在提供方
+- 使用依赖注入降低耦合
+
+## 5. 安全基线
+
+- SQL **必须**使用参数化查询，禁止字符串拼接
+- 动态列名/表名必须走白名单校验
+- Controller 入参必须校验（Java: `@Valid`，Go: 手动校验，TS: `zod`/`class-validator`）
+- 敏感信息（密钥、Token）禁止硬编码，使用环境变量或配置中心
+
+## 6. 重构 / Breaking 类需求 AC 度量原则（v1.1 新增 — EVOL-20260428-002）
+
+> 适用范围：模块化拆分、Manager 瘦身、Breaking 删除、迁移类需求
+
+- **行数类 AC 必须区分主指标 / 副指标**：
+  - **主指标（强约束）**：业务行 = 总行 - 注释行 - 空行（grep `^\s*(//|\*|/\*|$)` 统计）
+  - **副指标（软约束）**：总行（`wc -l`），超阈 ≤30% 时由 ACCEPTANCE 评审注释合理性
+- **禁止使用 `wc -l` 单一指标**评估「文件已瘦身」类目标，避免被 `@changelog` 大段注释 / 删除项迁移说明误判
+- **业务清理验证**: 对每个被声明「已删除」的方法/字段，应 grep 业务实现行（排除注释行），命中数 = 0 才算真删除
+- **超阈值决策树**:
+  1. 主指标通过 → ACCEPT
+  2. 主指标失败但注释 100% 为「迁移痕迹 / @changelog / 废弃说明」→ 评审蒸馏到独立 MIGRATION.md
+  3. 主指标失败且注释含活跃业务说明 → 回退 IMPLEMENT 优化
+- **TEST_PLAN 编写者**应在 Phase 12 同步定义两段式行数验证脚本（参见 `.codebuddy/skills/x-smart-workflow/phases/12-test-plan.md` §3.5）
+
+## 7. ESLint 自检流程（v1.1 新增 — EVOL-20260428-001）
+
+> 适用范围：Phase 11 IMPL_SELF_CHECK 阶段所有前端/TypeScript 变更
+
+- **强制两步流程**：先 `eslint --fix`（自动修复 prettier 行宽 / import 排序 / quote-style 等可机械修复规则），再 `eslint --check --max-warnings=0`（保证零残留）
+- **禁止仅跑 `--check`** —— prettier 类确定性问题应在 self-check 内消除，避免流到测试阶段被记为 AUTO-FIX 缺陷（污染缺陷分级，淹没真业务缺陷）
+- **完成条件**: 业务代码 0 ERROR 才放行进入 Phase 12 TEST_PLAN
+- **执行细节**参见 `.codebuddy/skills/x-smart-workflow/phases/11-impl-self-check.md` §4.7

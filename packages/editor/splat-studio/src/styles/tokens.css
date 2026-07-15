@@ -1,0 +1,52 @@
+/* === Design Tokens === */
+/* SplatStudio Dark Theme — based on #1a1a1d + #4184d2 */
+
+:root {
+  /* --- 基础色板 --- */
+  --color-bg-base:       #111113;
+  --color-bg-panel:      #1a1a1d;
+  --color-bg-panel-alt:  #242428;
+  --color-bg-hover:      #2c2c32;
+  --color-bg-active:     #363640;
+  --color-bg-elevated:   #2a2a30;
+
+  /* --- 边界 --- */
+  --color-border:        rgba(255, 255, 255, 0.10);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-divider:       rgba(255, 255, 255, 0.08);
+
+  /* --- 文字 --- */
+  --color-text-primary:  rgba(255, 255, 255, 0.92);
+  --color-text-secondary: rgba(255, 255, 255, 0.72);
+  --color-text-muted:    rgba(255, 255, 255, 0.55);
+  --color-text-subtle:   rgba(255, 255, 255, 0.32);
+
+  /* --- 强调色（蓝色 #4184d2） --- */
+  --color-accent:        #4184d2;
+  --color-accent-hover:  #5a9be0;
+  --color-accent-muted:  rgba(65, 132, 210, 0.20);
+  --color-accent-strong: rgba(65, 132, 210, 0.35);
+
+  /* --- 功能色 --- */
+  --color-success:       #4ade80;
+  --color-warning:       #fbbf24;
+  --color-danger:        #f87171;
+
+  /* --- 对象类型 --- */
+  --color-type-floor:    #a78bfa;
+  --color-type-prop:     #34d399;
+
+  /* --- 圆角 --- */
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  8px;
+
+  /* --- 阴影 --- */
+  --shadow-panel:    0 2px 12px rgba(0, 0, 0, 0.50), 0 0 1px rgba(0,0,0,0.30);
+  --shadow-toolbar:  0 4px 24px rgba(0, 0, 0, 0.60), 0 0 1px rgba(0,0,0,0.40);
+  --shadow-dropdown: 0 8px 30px rgba(0, 0, 0, 0.70);
+
+  /* --- 过渡 --- */
+  --transition-fast: 100ms ease-out;
+  --transition-base: 200ms ease-out;
+}

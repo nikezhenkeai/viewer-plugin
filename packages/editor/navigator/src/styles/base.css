@@ -1,0 +1,53 @@
+/*
+ * @changelog
+ * | 版本   | 变更说明                         | 关联                |
+ * | v1.0.0 | 初始实现：编辑器导航页全局样式   | REQ: feat-navigator |
+ * /@changelog
+ *
+ * @author DannyCheung
+ */
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #app {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(47, 84, 235, 0.13), transparent 32%),
+      radial-gradient(circle at 78% 4%, rgba(89, 126, 247, 0.16), transparent 30%),
+      linear-gradient(135deg, #f7f9fc 0%, #eef1f6 100%);
+    color: var(--navigator-text);
+    font-family: 'PingFang SC', 'Microsoft YaHei', Inter, system-ui, sans-serif;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid rgba(47, 84, 235, 0.38);
+    outline-offset: 2px;
+  }
+}

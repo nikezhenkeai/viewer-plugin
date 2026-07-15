@@ -1,0 +1,61 @@
+{
+  "name": "soulmate-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "packages/editor/navigator",
+    "packages/editor/splat-studio",
+    "packages/editor/character-editor",
+    "packages/editor/meta-editor",
+    "packages/editor/map-editor",
+    "packages/scene-operator-template/h5"
+  ],
+  "scripts": {
+    "lint": "eslint \"packages/*/src/**/*.{ts,tsx,vue}\" \"packages/editor/*/src/**/*.{ts,tsx,vue}\"",
+    "lint:fix": "eslint \"packages/*/src/**/*.{ts,tsx,vue}\" \"packages/editor/*/src/**/*.{ts,tsx,vue}\" --fix",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx,js,jsx,vue,css,scss,json}\" \"packages/editor/*/src/**/*.{ts,tsx,js,jsx,vue,css,scss,json}\"",
+    "format:check": "prettier --check \"packages/*/src/**/*.{ts,tsx,js,jsx,vue,css,scss,json}\" \"packages/editor/*/src/**/*.{ts,tsx,js,jsx,vue,css,scss,json}\"",
+    "build": "npm run build --workspaces --if-present",
+    "build:viewer": "npm run build -w packages/viewer-sdk",
+    "build:viewer:mp": "npm run build:webpack:mp -w packages/viewer-sdk",
+    "build:h5": "npm run build -w packages/scene-operator-template/h5",
+    "build:navigator": "npm run build -w packages/editor/navigator",
+    "build:splat-studio": "npm run build -w packages/editor/splat-studio",
+    "build:character": "npm run build -w packages/editor/character-editor",
+    "build:meta": "npm run build -w packages/editor/meta-editor",
+    "build:map": "npm run build -w packages/editor/map-editor",
+    "dev:viewer": "npm run dev -w packages/viewer-sdk",
+    "dev:h5": "npm run dev -w packages/scene-operator-template/h5",
+    "dev:navigator": "npm run dev -w packages/editor/navigator",
+    "dev:character": "npm run dev -w packages/editor/character-editor",
+    "dev:meta": "npm run dev -w packages/editor/meta-editor",
+    "dev:map": "npm run dev -w packages/editor/map-editor",
+    "server:h5": "npm run server -w packages/scene-operator-template/h5",
+    "publish:npm": "npm run publish:npm -w packages/viewer-sdk"
+  },
+  "dependencies": {
+    "@tencent/spark": "^0.1.12",
+    "patch-package": "^8.0.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.8",
+    "@tencent/eslint-config-tencent": "^1.1.2",
+    "@tencent/three-platformize-adapt": "^1.182.1",
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
+    "@typescript-eslint/parser": "^8.41.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-vue": "^9.33.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.0.0",
+    "vue-eslint-parser": "^9.4.3"
+  },
+  "overrides": {
+    "@types/three": "0.180.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

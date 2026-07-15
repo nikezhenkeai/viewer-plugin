@@ -1,0 +1,16 @@
+{
+  "publicComponents": {
+    "transfer-component": "components/transfer"
+  },
+  "pages": {
+    "authorize": "pages/authorize/index",
+    "link": "pages/link/index"
+  },
+  "main": "index.js",
+  "include-functional-pages": true,
+  "permission": {
+    "navigateToMiniProgram": {},
+    "navigateToMiniProgramAppIdList" : ["wxf722beac911a6047"]
+  },
+  "navigateToMiniProgramAppIdList" : ["wxf722beac911a6047"]
+}

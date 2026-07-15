@@ -1,0 +1,13 @@
+{
+  "name": "@soulmate/mp",
+  "version": "1.0.0",
+  "description": "Mini-program project",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ts-essentials": "^9.3.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,151 @@
+{
+  "version": "2.0",
+  "reqId": "20260422-渲染视口ECS模块",
+  "title": "Renderer & Viewport ECS 模块设计",
+  "createdAt": "2026-04-22T10:41:00+08:00",
+  "updatedAt": "2026-04-24T02:20:00+08:00",
+  "currentPhase": "COMPLETED",
+  "phases": {
+    "INIT_SETUP": { "status": "COMPLETED", "startedAt": "2026-04-22T10:41:00+08:00", "completedAt": "2026-04-22T10:41:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN": { "status": "COMPLETED", "startedAt": "2026-04-22T10:42:00+08:00", "completedAt": "2026-04-22T10:42:00+08:00", "agent": "01-init-agent" },
+    "CLARIFY_ANALYZE": { "status": "COMPLETED", "startedAt": "2026-04-22T11:10:00+08:00", "completedAt": "2026-04-22T11:12:00+08:00", "agent": "02-clarify-agent", "notes": "PRD 完整度高，无 P0/P1 待澄清项，跳过澄清对话" },
+    "CLARIFY_DIALOG": { "status": "SKIPPED", "notes": "无需澄清" },
+    "CLARIFY_REFINE": { "status": "SKIPPED", "notes": "无需澄清" },
+    "DESIGN_EXPLORE": { "status": "COMPLETED", "startedAt": "2026-04-22T11:12:00+08:00", "completedAt": "2026-04-22T11:18:00+08:00", "agent": "04-design-agent", "outputs": ["04_design_tech-design.md"] },
+    "DESIGN_ARCHITECT": { "status": "COMPLETED", "startedAt": "2026-04-22T11:12:00+08:00", "completedAt": "2026-04-22T11:19:00+08:00", "agent": "04-design-agent", "outputs": ["04_design_tech-design.md", "risks.json"] },
+    "DESIGN_TASK_SPLIT": { "status": "COMPLETED", "startedAt": "2026-04-22T11:19:00+08:00", "completedAt": "2026-04-22T11:20:00+08:00", "agent": "04-design-agent", "outputs": ["05_design_task-breakdown.md"] },
+    "IMPL_ARCHITECT_BACKEND": { "status": "COMPLETED", "startedAt": "2026-04-23T17:30:00+08:00", "completedAt": "2026-04-24T00:30:00+08:00", "agent": "09-architect-agent", "outputs": ["types/engine.ts (v2.2.0)", "types/ecs.ts (v2.2.2)", "renderer/renderer-module.ts (v2.3.0)"], "notes": "v2.1 泛型化；CORR-003/004 清理死代码；CORR-005 dispose(ctx) 签名；CORR-006 删除零调用 setModuleState；CORR-007 register 异步化；CORR-008 RendererModuleState 新增 scene/renderer/labelRenderer + static getScene(ctx)" },
+    "IMPL_CODE": { "status": "COMPLETED", "startedAt": "2026-04-23T20:55:00+08:00", "completedAt": "2026-04-24T00:30:00+08:00", "agent": "10-code-agent", "outputs": ["viewport/viewport-module.ts (v2.2.0)", "renderer/renderer-module.ts (v2.3.0)", "scene-manager.ts (v1.4.0)", "sdk/index.ts (initManagers async)", "9 个 adapters dispose 签名更新"], "notes": "CORR-005 静态方法化；CORR-007 register→async；CORR-008 构造函数删除三行占位 new（scene/renderer/labelRenderer），字段改 definite assertion，DebugManager/NPCManager/TerrainManager/PhysicsWorldManager 实例化推迟到 init()" },
+    "IMPL_SELF_CHECK": { "status": "COMPLETED", "startedAt": "2026-04-23T22:20:00+08:00", "completedAt": "2026-04-24T00:30:00+08:00", "agent": "11-self-check-agent", "outputs": [".codebuddy/memory/evolve/corrections.md (EVOL-20260423-005/006/007/008)", ".codebuddy/memory/daily/2026-04-23.md"], "notes": "tsc --noEmit 涉及文件零编译错误（过滤预存 TS6133）；零 lint 警告；构造函数内零 this.xxx 实际访问（仅注释）" },
+    "TEST_PLAN": { "status": "COMPLETED", "startedAt": "2026-04-24T01:10:00+08:00", "completedAt": "2026-04-24T01:15:00+08:00", "agent": "12-test-plan-agent", "outputs": ["08_test_plan.md"], "notes": "覆盖 CORR-001~008 所有变更；6 层测试策略：L1 编译/L2 静态审查/L3 启动冒烟/L4 行为回归/L5 register 契约/L6 记忆一致性；无单元测试框架，以编译+静态+手动冒烟+浏览器可视化为主" },
+    "TEST_EXECUTE": { "status": "COMPLETED", "startedAt": "2026-04-24T01:53:00+08:00", "completedAt": "2026-04-24T02:10:00+08:00", "agent": "05-test-agent", "outputs": ["09_test_report.md"], "notes": "L1/L2/L3/L6 自动化部分全绿；L4/L5 的浏览器内交互项留给用户手测；Vite dev server @localhost:8080 持续运行；零阻断缺陷" },
+    "TEST_VERDICT": { "status": "COMPLETED", "startedAt": "2026-04-24T02:10:00+08:00", "completedAt": "2026-04-24T02:15:00+08:00", "agent": "05-test-agent", "outputs": ["10_test_acceptance-checklist.md"], "notes": "ACCEPT — 18/18 验收项通过；零缺陷；RISK-DA005 状态 open→mitigated；用户在 HALT 确认继续进入 ARCHIVE" },
+    "ARCHIVE_COMPLETE": { "status": "COMPLETED", "startedAt": "2026-04-24T02:15:00+08:00", "completedAt": "2026-04-24T02:20:00+08:00", "agent": "06-archive-agent", "outputs": ["12_archive_summary.md", "docs/evolve-log/pending/EVOL-20260424-001.md", "docs/evolve-log/pending/EVOL-20260424-002.md", ".codebuddy/memory/long-term/project-conventions.md (+ECS-002)", ".codebuddy/memory/index.json (totalEntries 18→19)"], "notes": "新增 1 条长期记忆 + 2 条待审 EVOL；风险回顾 80% 预测准确；搜索预算消耗 20/100" }
+  },
+  "evolution": {
+    "corrections": [
+      {
+        "id": "CORR-001",
+        "date": "2026-04-23",
+        "trigger": "user-correction",
+        "summary": "IEngineModule 接口重构为 thirdroom defineModule 风格（v2.1）",
+        "original": "viewport/renderer 用 class 实现 IEngineModule，内部又调用并行的 ViewportModuleDef/RendererModuleDef（defineModule），存在双层冗余结构",
+        "correction": "IEngineModule 接口改为泛型 IEngineModule<ModuleState>，新增可选 create/init 方法（签名参照 thirdroom Module<ThreadContext, ModuleState>）；viewport/renderer 重写为对象字面量形式；删除并行的 ModuleDef。Adapter 类（不需要内部 state）仍只实现 name/priority/update/dispose，create/init 保持可选",
+        "priority": "high",
+        "keywords": ["IEngineModule", "defineModule", "thirdroom", "对象字面量", "反冗余"],
+        "userAnswers": {
+          "q1": "A-对象字面量完全替代 class",
+          "q2": "A-GameContext 作 ThreadContext，ModuleLoader 简化",
+          "q3": "A-state 存 ctx.__modules，通过 getModule 访问",
+          "q4": "B-保留 engine.register() 逐个注册"
+        }
+      },
+      {
+        "id": "CORR-002",
+        "date": "2026-04-23",
+        "trigger": "user-correction",
+        "summary": "viewport/renderer 恢复 class 写法（保留 v2.1 IEngineModule 接口）",
+        "original": "CORR-001 基础上：viewport/renderer 改为对象字面量 `const XxxModule: IEngineModule<State> = { ... }`，所有对外 API 改为独立的辅助函数（getViewportCamera(ctx)/...）",
+        "correction": "viewport/renderer 恢复为 `class ViewportModule implements IEngineModule<ViewportModuleState>` / `class RendererModule implements IEngineModule<RendererModuleState>` 的类写法；create/init/update/dispose 作为 class 方法；所有对外 API 改回 class 实例方法（viewportModule.getCamera() / rendererModule.setToneMappingType(type) 等）。IEngineModule 接口本身保持 v2.1 不变（泛型 + create?/init?），Adapter 类继续无需改动。scene-manager 恢复 new ViewportModule() / new RendererModule() 后通过 register(instance) 注册；WebEngine.register() 继续自动调用 create/init 生命周期（对 class 实例和对象字面量一视同仁）",
+        "priority": "high",
+        "keywords": ["IEngineModule", "class 写法", "实例方法", "OOP 风格", "回调整"],
+        "rationale": "用户偏好：模块持有 Three.js 运行时对象引用时，class 的封装性和 IDE 友好度优于对象字面量；辅助函数方案虽然更函数式，但调用层（WebEngine）需要记忆大量散落的函数名，类方法更内聚"
+      },
+      {
+        "id": "CORR-003",
+        "date": "2026-04-23",
+        "trigger": "user-correction",
+        "summary": "清理 types/ecs.ts 中未被使用的 defineModule/ModuleDef/ModuleInitFn/initializeModules（死代码）",
+        "original": "v2.1 为支持对象字面量 Module 而保留的 defineModule 相关导出，在 CORR-002 改回 class 写法后全部成为死代码（除 types/ecs.ts 自身定义之外无任何使用点），但仍保留在代码中",
+        "correction": "删除 defineModule / ModuleDef / ModuleInitFn / initializeModules；保留 ModuleLike + getModule/tryGetModule/setModuleState/removeModuleState（这些是 class 访问自己 state 的核心 API）。同时删除 types/engine.ts 中未使用的类型别名 AsModuleDef / ModuleStateOf。更新 __modules 注释和 getModule 错误消息以反映当前架构",
+        "priority": "medium",
+        "keywords": ["反冗余", "死代码清理", "defineModule", "ModuleDef", "AsModuleDef", "ModuleStateOf"]
+      },
+      {
+        "id": "CORR-004",
+        "date": "2026-04-23",
+        "trigger": "user-correction",
+        "summary": "持续清理：删除 viewport/renderer 中外部零调用的实例方法 + ecs.ts 中未使用的工具函数",
+        "original": "CORR-003 清理后，viewport/renderer/types/ecs 中仍残留一些为 API 完整性预留但项目内零调用的导出（getGameContext / setRenderSizeLimit / getRenderScale / tryGetModule / hasResource / SystemFn），engine.ts JSDoc 仍宣传'对象字面量风格优先'与 CORR-002 的 class-first 决策不符",
+        "correction": "删除 viewport: getGameContext/setRenderSizeLimit/getRenderScale；删除 renderer: getGameContext；删除 ecs.ts: tryGetModule/hasResource/SystemFn；修订 engine.ts IEngineModule JSDoc 改为'推荐 class 实现，也支持对象字面量'。最终 v2.x 模块定义形态：IEngineModule<State> 接口 + getModule/setModuleState/removeModuleState 状态管理 + class implements 推荐写法 + new + register(instance) 集成",
+        "priority": "medium",
+        "keywords": ["反冗余", "死代码清理", "API 表面最小化", "持续重构", "tryGetModule", "hasResource", "SystemFn", "getGameContext"]
+      },
+      {
+        "id": "CORR-005",
+        "date": "2026-04-23",
+        "trigger": "user-correction",
+        "summary": "去除 ViewportModule/RendererModule 的 private ctx 缓存；对外 API 改为静态方法；IEngineModule.dispose 签名增加 ctx 参数",
+        "original": "ViewportModule 和 RendererModule 各自持有 private ctx: GameContext | null 字段用于缓存上下文，所有对外实例方法依赖 this.ctx。模块有可变运行时字段，失去了纯粹的'定义'语义",
+        "correction": "彻底去除 private ctx 字段；IEngineModule.dispose 签名改为 dispose(ctx: EngineContext)，9 个 Adapter 同步加 _ctx 参数；对外 API 全部改为静态方法，首参 ctx: GameContext（如 ViewportModule.getCamera(ctx) / RendererModule.setToneMappingType(ctx, instance, type)）；涉及模块 state 的静态方法还需第二参数 instance 作为 Map key。scene-manager 所有调用改为 ClassName.method(this.gameContext, ...)；WebEngine.unregister 在调用 module.dispose 时构造 EngineContext 并传入",
+        "priority": "high",
+        "keywords": ["去 private ctx", "静态方法", "无状态模块", "dispose(ctx)", "命名空间"]
+      },
+      {
+        "id": "CORR-006",
+        "date": "2026-04-23",
+        "trigger": "user-correction",
+        "summary": "删除 types/ecs.ts 中零调用的 setModuleState（scene-manager 直接操作 __modules.set）",
+        "original": "types/ecs.ts 保留 setModuleState / getModule / removeModuleState 三件套对称 API，但 grep 全仓后 setModuleState 无任何业务调用点",
+        "correction": "删除 setModuleState 导出函数（ecs.ts 从 312 行缩至 299 行）。scene-manager.register() 第 615 行维持直接调用 this.gameContext.__modules.set(module, state) 写入（唯一写入点，来自框架内部，就地注释已足够清晰）。保留 getModule（13 处业务调用）和 removeModuleState（viewport/renderer dispose 共 2 处）。ecs.ts @changelog 更新到 v2.2.2；tsc --noEmit 通过",
+        "priority": "medium",
+        "keywords": ["反冗余", "死代码清理", "setModuleState", "API 表面最小化", "持续重构"]
+      },
+      {
+        "id": "CORR-007",
+        "date": "2026-04-23",
+        "trigger": "user-correction",
+        "summary": "register 异步化：async Promise<void> + 新增 registerAll 批量串行 + bootstrap 异步启动入口",
+        "original": "WebEngine.register 为同步方法，检测到 module.create/init 返回 Promise 时主动抛错（'请等待 register 异步版本'）；构造函数直接调用 this.init() 完成 ECS 模块注册，异步模块无法落地",
+        "correction": "①register 改 async，签名 Promise<void>，内部对 create/init 返回值统一 await（同步值零代价兼容）；②新增 registerAll(modules[]) 内部 for...of await 串行；③init() 改 async；④构造函数移除 this.init() 调用，拆出 public async bootstrap()（原想叫 start() 但与已有主循环 start() 方法冲突改名）；⑤外层 ViewerSDK.initManagers 改 async，在 new WebEngine(...) 后插入 await sceneManager.bootstrap()；ViewerSDK.init 中调用处加 await；⑥unregister/dispose 保持同步（Q4=B 最小扩散）",
+        "priority": "high",
+        "keywords": ["async register", "registerAll", "bootstrap", "启动链路异步化", "Promise<void>", "构造函数副作用下沉"],
+        "userAnswers": {
+          "q1": "A-register 改 async，所有调用方 await",
+          "q2": "B-新增 registerAll(modules[]) 批量串行 await",
+          "q3": "A-scene-manager 启动入口一并 async 化，外层调用 await",
+          "q4": "B-只改 register，unregister/dispose 保持同步"
+        }
+      },
+      {
+        "id": "CORR-008",
+        "date": "2026-04-23",
+        "trigger": "user-correction",
+        "summary": "scene/renderer/labelRenderer 实例化下沉到 RendererModule.create（对齐 thirdroom），构造函数删除三行占位 new，Manager 推迟到 init()",
+        "original": "WebEngine 构造函数直接 new THREE.Scene()/WebGLRenderer()/CSS2DLabelRenderer() 三行占位赋值（renderer/labelRenderer 会被 bootstrap 后真实实例覆盖），setResource(SceneResource, this.scene)；DebugManager/NPCManager 在构造函数内 new 并接收 this.scene 作为参数；浪费资源，违反'模块负责实例化'语义",
+        "correction": "①RendererModule v2.3.0：RendererModuleState 新增 scene/renderer/labelRenderer 字段；create 中 new Scene()+setResource(SceneResource)+RendererInitSystem；新增 static getScene(ctx)。②scene-manager v1.4.0：构造函数删除三行 new 占位和 setResource(SceneResource)；this.scene/camera/renderer/labelRenderer 字段改定义断言(!)；DebugManager/NPCManager/TerrainManager/PhysicsWorldManager 四个 Manager 推迟到 init() 实例化（对应字段也改定义断言）；init() 执行顺序：registerAll(renderer,viewport)→回填 this.scene/renderer/labelRenderer/camera→设 scene.background→new 依赖 scene 的 Manager→其余初始化。③63 处 this.scene 使用点零改动（缓存字段由 bootstrap 回填，向后兼容 SceneResource 消费者）",
+        "priority": "high",
+        "keywords": ["RendererModule", "create 返回 state", "scene 下沉", "thirdroom 对齐", "构造函数职责收敛", "definite assertion", "Manager 依赖推迟"],
+        "userAnswers": {
+          "q1": "A-state 新增 scene+renderer+labelRenderer，保留 this.xxx 缓存字段避免 63+ 使用点全改",
+          "q2": "A-删除三行占位，字段改 definite assertion，bootstrap 后回填",
+          "q3": "A-DebugManager/NPCManager 等依赖 scene 的 Manager 推迟到 bootstrap"
+        }
+      }
+    ],
+    "retries": [],
+    "learnings": []
+  },
+  "searchBudget": {
+    "totalUsed": 20,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 15, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 5, "limit": 20 }
+    }
+  },
+  "context": {
+    "techDesign": "04_design_tech-design.md",
+    "adrCount": 7,
+    "riskCount": 5
+  },
+  "metadata": {
+    "priority": "P0",
+    "keywords": ["renderer", "viewport", "bitECS", "ECS", "WebGLRenderer", "Camera", "OrbitControls", "模块化"],
+    "relatedArchives": [],
+    "prdSource": "docs/prd/20260422-renderer-viewport-ecs-modules.md",
+    "iteratesFrom": null
+  }
+}

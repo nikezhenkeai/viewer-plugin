@@ -1,0 +1,209 @@
+---
+description: 
+alwaysApply: true
+enabled: true
+updatedAt: 2026-03-26T09:54:40.543Z
+provider: 
+---
+
+# AI 记忆系统 — 自动行为规则（Always Apply）
+
+> 本规则始终生效，无需用户触发，无需加载任何 Skill。
+> AI 在每次对话中必须自动执行「按需检索」和「进化信号监控」。
+
+## ⚡ 本规则 vs Commands 斜杠指令 vs Skills 的分工
+
+| 行为 | 由谁执行 | 触发方式 |
+|------|---------|---------|
+| 记忆系统初始化 | **本规则（自动）** | 首次写入记忆文件前自动检查 |
+| 按需检索记忆 | **本规则（自动）** | 每次会话自动执行 |
+| 进化信号监控 | **本规则（自动）** | 持续监控用户消息 |
+| 短期记忆有效性检查 | **本规则（自动）** | 读取记忆时自动检查 |
+| 用户检索/保存/删除记忆 | **Commands 斜杠指令** | `/memory:recall`、`/memory:save` 等 |
+| 启动/恢复/查看工作流 | **Commands 斜杠指令** | `/x-flow:run`、`/x-flow:resume`、`/x-flow:status`、`/x-flow:list` |
+| PRD 需求文档创建 | prd-creator Skill | 由 `/x-flow:run` 命令调用 |
+| 工作流编排执行 | x-smart-workflow Skill | 由 `/x-flow:run` 或 `/x-flow:resume` 命令调用 |
+
+**三层能力架构**:
+- **Rules**（`.codebuddy/rules/`）: 被动能力，始终生效，自动执行
+- **Commands**（`.codebuddy/commands/`）: 主动能力，用户输入斜杠指令触发，是用户交互入口
+- **Skills**（`.codebuddy/skills/`）: 专业能力，由 Commands 或自然语言调用，提供领域专业流程
+
+**关键设计**: 
+- Commands 是用户触发入口（如 `/x-flow:run`），可以在内部调用一个或多个 Skills（如 `prd-creator`、`x-smart-workflow`）来完成复杂工作流。
+- 日常对话中 AI 不需要加载 memory-manager Skill 就能自动检索和捕获记忆。
+
+---
+
+## 1. 记忆系统自动初始化（首次使用时触发）
+
+**任何记忆读写操作前**，先检查记忆基础设施是否就绪。如果是全新工作空间（clone 后首次使用），自动创建缺失的文件：
+
+```
+function ensureMemoryInfrastructure():
+    
+    // 1. 确保目录存在
+    ensureDir(".codebuddy/memory/")
+    ensureDir(".codebuddy/memory/long-term/")
+    ensureDir(".codebuddy/memory/short-term/")
+    ensureDir(".codebuddy/memory/evolve/")
+    ensureDir(".codebuddy/memory/daily/")
+    
+    // 2. 确保 index.json 存在（记忆系统核心）
+    IF NOT exists(".codebuddy/memory/index.json"):
+        writeJSON(".codebuddy/memory/index.json", {
+            "version": "1.0",
+            "lastUpdated": NOW_ISO,
+            "stats": { "totalEntries": 0, "longTerm": 0, "shortTerm": 0, "evolve": 0 },
+            "entries": []
+        })
+    
+    // 3. 确保记忆分类文件存在（带标题头）
+    ensureMemoryFile("long-term/project-conventions.md",
+        "# 项目约定 — 长期记忆\n\n> 本文件由 AI 记忆系统自动维护。\n\n---\n")
+    ensureMemoryFile("long-term/lessons-learned.md",
+        "# 踩坑经验 — 长期记忆\n\n> 本文件由 AI 记忆系统自动维护。\n\n---\n")
+    ensureMemoryFile("long-term/decision-records.md",
+        "# 技术决策记录 — 长期记忆\n\n> 本文件由 AI 记忆系统自动维护。\n\n---\n")
+    ensureMemoryFile("long-term/user-preferences.md",
+        "# 用户偏好 — 长期记忆\n\n> 本文件由 AI 记忆系统自动维护。\n\n---\n")
+    ensureMemoryFile("short-term/code-patterns.md",
+        "# 代码模式 — 短期记忆\n\n> 本文件由 AI 记忆系统自动维护。\n\n---\n")
+    ensureMemoryFile("short-term/task-contexts.md",
+        "# 任务上下文 — 短期记忆\n\n> 本文件由 AI 记忆系统自动维护。\n\n---\n")
+    ensureMemoryFile("short-term/debug-traces.md",
+        "# 调试经验 — 短期记忆\n\n> 本文件由 AI 记忆系统自动维护。\n\n---\n")
+    ensureMemoryFile("short-term/api-contracts.md",
+        "# 接口约定 — 短期记忆\n\n> 本文件由 AI 记忆系统自动维护。\n\n---\n")
+    ensureMemoryFile("evolve/corrections.md",
+        "# 进化记忆 — 用户纠正 & 经验沉淀\n\n> 本文件记录 AI 自我进化的关键记忆。\n\n---\n")
+
+// 辅助函数
+function ensureMemoryFile(relativePath, headerContent):
+    fullPath = ".codebuddy/memory/" + relativePath
+    IF NOT exists(fullPath):
+        writeFile(fullPath, headerContent)
+```
+
+**触发时机**: 
+- 按需检索协议的 Step 1（读取 index.json 前）
+- 进化信号捕获的写入步骤前
+- `/memory:save` 命令执行前
+- Phase 15 归档写入记忆前
+
+**幂等保证**: 所有检查都是"不存在则创建"，已存在的文件不会被覆盖或清空。
+
+---
+
+## 2. 按需检索协议（每次会话自动执行）
+
+**每次会话开始处理任务时**，执行以下轻量级检索：
+
+```
+Step 1: 读取 .codebuddy/memory/index.json（仅此一个文件，< 3KB）
+Step 2: 从用户当前请求中提取 2-5 个关键词
+Step 3: 用关键词匹配 index.entries[].keywords
+Step 4: 计算相关性分数:
+        Score = 匹配关键词数 × priority_weight + recency_bonus
+        priority_weight: high=3, medium=2, low=1
+        recency_bonus: 7天内=2, 30天内=1, 其他=0
+Step 5: Score >= 3 的条目 → 读取对应文件的锚点段落作为上下文
+Step 6: Score < 3 的条目 → 忽略，不加载
+```
+
+⚠️ **关键约束**: 
+- 绝不一次性读取所有记忆文件
+- 只读取 index.json + 命中条目的文件片段
+- 如果没有命中任何条目，不读取任何记忆文件
+
+## 3. 进化信号监控（Always Active）
+
+### 2.1 用户纠正信号
+
+**检测词**: "不对"、"不是这样"、"应该是"、"改成"、"错了"、"不要这样"、"正确的做法是"、"你搞错了"
+
+当检测到时：
+1. 暂停当前任务
+2. 提取「原始做法」和「正确做法」
+3. 生成进化记忆条目追加到 `.codebuddy/memory/evolve/corrections.md`
+4. 在 `.codebuddy/memory/index.json` 中添加索引条目
+5. 如果经验具有普遍性（不只适用于当前场景），同步更新相关 Rules
+6. 恢复当前任务，应用纠正后的做法
+
+### 2.2 多次尝试成功信号
+
+**检测条件**: 当前任务/问题已经尝试了 ≥2 种不同方案
+
+当最终成功时：
+1. 回顾失败方案和成功方案
+2. 提取「失败原因」和「成功关键」
+3. 生成进化记忆条目
+4. 将成功方案记录为 lesson-learned（如果具有复用价值）
+
+### 2.3 用户告知关键信息信号
+
+**检测词**: "其实"、"你需要知道"、"这里有个坑"、"注意"、"特殊情况"、"补充一下"、"关键是"
+
+**检测条件**: 用户主动提供了信息，且该信息改变了 AI 的执行方式
+
+当检测到时：
+1. 提取关键信息的核心内容
+2. 判断信息类型（项目约定？技术限制？环境配置？）
+3. 保存到对应的记忆分类中
+4. 如果是项目级约定，同步到 project-conventions
+
+## 4. 短期记忆有效性检查
+
+在读取短期记忆条目时，执行有效性检查：
+
+```
+IF entry.expiresAt 存在且 < 当前日期:
+    → 标记为过期，不使用
+    
+IF entry.boundTo.type == "file":
+    → 检查绑定文件是否存在
+    → 如不存在，标记为失效
+    
+IF entry.boundTo.type == "requirement":
+    → 检查 x-flow/active/{ref} 是否存在
+    → 如已移到 completed/，检查完成时间是否超过 30 天
+```
+
+## 5. 记忆保存格式
+
+保存进化记忆时，使用以下标准格式：
+
+```markdown
+## {ID} | {标题} {#{ID}}
+
+- **触发**: {user-correction | retry-success | key-info | defect-trace}
+- **日期**: {YYYY-MM-DD}
+- **优先级**: {high | medium | low}
+- **关键词**: {逗号分隔}
+
+### 原始做法/认知
+{之前的做法或理解}
+
+### 正确做法/新认知
+{纠正后的内容}
+
+### 原因
+{为什么原始做法有问题}
+
+### 适用场景
+{什么情况下应用}
+
+---
+```
+
+## 6. 每日日志协议
+
+每次完成实质性工作后，追加到 `.codebuddy/memory/daily/YYYY-MM-DD.md`：
+
+```markdown
+## {HH:MM} {简要标题}
+- {具体内容}
+- {关联文件/需求}
+```
+
+Daily 日志超过 30 天的，应蒸馏要点到长期记忆文件中，然后删除。

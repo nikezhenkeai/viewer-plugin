@@ -1,0 +1,33 @@
+{
+  "name": "@soulmate/h5",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite dev",
+    "dev:f": "vite dev --force",
+    "preview": "vite preview",
+    "preview2": "node scripts/server.js -d ../dist/h5",
+    "server": "serve -s ../dist/h5 -p 80"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@tencent/viewer-sdk": "*",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "jszip": "^3.10.1",
+    "lucide-vue-next": "^1.0.0",
+    "pinia": "^3.0.3",
+    "vconsole": "^3.15.1",
+    "vite": "^6.3.5",
+    "vue": "^3.5.17"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "globals": "^16.3.0",
+    "serve": "^14.2.6",
+    "vite-prerender-plugin": "^0.5.13"
+  }
+}

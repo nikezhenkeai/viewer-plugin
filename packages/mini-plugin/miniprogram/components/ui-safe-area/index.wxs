@@ -1,0 +1,18 @@
+/**
+ * @param {'top'|'bottom'|'left'|'right'} side - 安全区方位。
+ * @param {boolean} useMargin - 是否使用 margin。
+ * @returns {string}
+ */
+module.exports.getClass = function (side, useMargin) {
+  return 'safe-' + side + (useMargin ? '--margin' : '');
+};
+
+/**
+ * @param {'top'|'bottom'|'left'|'right'} side - 安全区方位。
+ * @param {number} length - 安全区长度，单位为 px。
+ * @param {boolean} useMargin - 是否使用 margin。
+ * @returns {string}
+ */
+module.exports.getStyle = function (side, length, useMargin) {
+  return (useMargin ? 'margin-' : 'padding-') + side + ': ' + length + 'px;';
+};

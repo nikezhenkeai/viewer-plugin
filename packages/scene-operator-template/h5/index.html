@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width,user-scalable=no,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="transparent" />
+
+    <!-- SEO Meta Tags for / -->
+    <title>Web Wide World - 3D场景列表 | 高斯泼溅场景查看器</title>
+    <meta name="description" content="Web Wide World 场景列表。提供多种高质量 3D Gaussian Splatting 重建场景，支持虚拟角色在场景中自由探索。By Nobody, For Everyone - 平凡人共创普惠世界。" />
+    <meta name="keywords" content="3D Gaussian Splatting, 3DGS, 高斯泼溅, 3D场景列表, 虚拟角色, 场景探索, 元宇宙, Three.js, WebGL" />
+    <meta name="author" content="Web Wide World Team" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook（静态部分） -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Web Wide World - 3D场景列表" />
+    <meta property="og:description" content="探索多种高质量 3D Gaussian Splatting 重建场景，控制虚拟角色自由探索虚拟世界。" />
+    <meta property="og:locale" content="zh_CN" />
+
+    <!-- Twitter（静态部分） -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Web Wide World - 3D场景列表" />
+    <meta name="twitter:description" content="探索多种高质量 3D Gaussian Splatting 重建场景。" />
+
+    <!-- 动态 SEO：构建时通过 VITE_SITE_URL 注入生产域名，未设置则 fallback 到 window.location.origin -->
+    <script>
+      (function() {
+        var origin = '%SITE_URL%' || window.location.origin;
+        var homeUrl = origin + '/';
+
+        // canonical
+        var link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = homeUrl;
+        document.head.appendChild(link);
+
+        // OG url + image
+        var ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        ogUrl.setAttribute('content', homeUrl);
+        document.head.appendChild(ogUrl);
+
+        var ogImg = document.createElement('meta');
+        ogImg.setAttribute('property', 'og:image');
+        ogImg.setAttribute('content', origin + '/og-image.png');
+        document.head.appendChild(ogImg);
+
+        // Twitter url + image
+        var twUrl = document.createElement('meta');
+        twUrl.setAttribute('name', 'twitter:url');
+        twUrl.setAttribute('content', homeUrl);
+        document.head.appendChild(twUrl);
+
+        var twImg = document.createElement('meta');
+        twImg.setAttribute('name', 'twitter:image');
+        twImg.setAttribute('content', origin + '/og-image.png');
+        document.head.appendChild(twImg);
+
+        // JSON-LD 结构化数据
+        var ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          'name': 'Web Wide World - 3D场景列表',
+          'description': 'Web Wide World 的3D场景集合，提供多种高质量 3D Gaussian Splatting 重建场景供探索。',
+          'url': homeUrl,
+          'isPartOf': {
+            '@type': 'WebApplication',
+            'name': 'Web Wide World',
+            'url': homeUrl
+          },
+          'mainEntity': {
+            '@type': 'ItemList',
+            'name': '3D场景列表',
+            'description': '可探索的3D Gaussian Splatting场景',
+            'itemListElement': [
+              { '@type': 'ListItem', 'position': 1, 'name': '3D重建场景', 'description': '使用高斯泼溅技术重建的高质量3D场景' }
+            ]
+          },
+          'potentialAction': {
+            '@type': 'ViewAction',
+            'name': '浏览3D场景',
+            'target': origin + '/viewer2'
+          }
+        });
+        document.head.appendChild(ld);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="prerender" style="display: none;"></div>
+    <script type="module" crossorigin src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+# 本地开发覆盖（个人偏好/敏感信息）：忽略
+.env
+.env.local
+.env.*.local
+# 团队约定层（.env.development / .env.production / .env.staging 等）
+# 显式纳入版本管理：作为内置默认值，不在此忽略
+
+# TypeScript cache
+*.tsbuildinfo
+
+# ESLint cache
+.eslintcache
+
+# Prettier cache
+.prettiercache
+
+# Test coverage
+coverage/
+
+# Miniprogram specific
+miniprogram_npm/

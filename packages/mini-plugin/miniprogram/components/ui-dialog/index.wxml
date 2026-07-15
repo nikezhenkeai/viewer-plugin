@@ -1,0 +1,18 @@
+<view class="dialog-container"  style="z-index: {{curZIndex}}" wx:if="{{dialogOption.show}}">
+    <view class="dialog">
+        <view class="title" wx:if="{{dialogOption.title && dialogOption.title !== ''}}">
+            {{dialogOption.title}}
+        </view>
+        <text class="desc" wx:if="{{dialogOption.content && dialogOption.content !== ''}}">
+            {{dialogOption.content}}
+        </text>
+        <view class="dialog-button">
+            <button class="btn-reject" style="background:{{dialogOption.cancleBg}};color:{{cancleColor}}" hover-class="btn-hover" wx:if="{{dialogOption.showCancel}}" bind:tap="cancelFunc">
+                {{dialogOption.cancelText}}
+            </button>
+            <button class="btn-accept" style="background:{{dialogOption.confirmBg}};color:{{confirmColor}}" hover-class="btn-hover" bind:tap="comfirmFunc">
+                {{dialogOption.confirmText}}
+            </button>
+        </view>
+    </view>
+</view>

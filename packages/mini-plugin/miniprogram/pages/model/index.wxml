@@ -1,0 +1,4 @@
+<!--index.wxml-->
+<web-view
+src="https://res.cymini.qq.com/team6-base/gs-viewer/viewer/index.html#/simple-viewer?hideBackBtn=true&modelUrl=https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/timi-activity/gs-viewer/models/tokyolitev3/model.meta_300k.json"
+></web-view>

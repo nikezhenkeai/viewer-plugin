@@ -1,0 +1,29 @@
+# ============================================================
+# file-converter 聚合 ignore 规则
+# 说明：覆盖 spark/ splat-transform/ web-converter/ 三个子包
+#       根级 .gitignore 已覆盖 node_modules/ 和 web-converter/dist/
+#       此处补充 vendor 包的构建产物
+# ============================================================
+
+# Spark 子包构建产物
+spark/dist/
+
+# Spark Rust 编译产物（双保险，spark/rust/.gitignore 已覆盖）
+spark/rust/target/
+spark/rust/**/pkg/
+
+# Spark 文档站点产物
+spark/site/
+spark/site-repo/
+
+# splat-transform 构建产物（双保险）
+splat-transform/dist/
+splat-transform/docs/
+splat-transform/scenes/
+
+# web-converter wasm 构建产物（由 build-wasm-for-web.ps1 生成，可重建）
+web-converter/src/wasm/*/pkg/
+
+# 通用临时文件
+**/*.log
+**/.DS_Store

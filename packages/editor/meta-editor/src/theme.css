@@ -1,0 +1,415 @@
+/**
+ * @changelog
+ * | 版本   | 变更说明                                |
+ * | v0.2.0 | 设计 token：颜色/间距/字号/阴影/圆角统一 |
+ * /@changelog
+ *
+ * @author v_weiqinlin
+ */
+
+/* ============== Design Tokens ============== */
+.meta-editor-scope {
+  /* —— 颜色：背景层级（从深到浅） —— */
+  --me-bg-canvas: #0a0a0c; /* 最深，预览画布 */
+  --me-bg-base: #131316; /* 主体背景 */
+  --me-bg-elevated: #1a1a1f; /* 面板背景 */
+  --me-bg-elevated-2: #1f1f25; /* 二级面板（属性面板内部分组） */
+  --me-bg-input: #0f0f12; /* 输入框背景 */
+  --me-bg-hover: #26262d; /* hover 态 */
+  --me-bg-active: #2d2d36; /* 激活态 */
+
+  /* —— 颜色：边框 —— */
+  --me-border: #25252b;
+  --me-border-strong: #2f2f37;
+  --me-border-focus: #6366f1;
+
+  /* —— 颜色：文字（4 级层次） —— */
+  --me-text-1: #f4f4f5; /* 主标题/重要数据 */
+  --me-text-2: #d4d4d8; /* 正文 */
+  --me-text-3: #a1a1aa; /* 标签/说明 */
+  --me-text-4: #6b7280; /* 占位符/禁用 */
+  --me-text-5: #4b5563; /* 极弱提示 */
+
+  /* —— 颜色：品牌主色 —— */
+  --me-primary: #6366f1; /* indigo-500 */
+  --me-primary-hover: #818cf8; /* indigo-400 */
+  --me-primary-active: #4f46e5; /* indigo-600 */
+  --me-primary-bg: rgba(99, 102, 241, 0.12);
+  --me-primary-bg-strong: rgba(99, 102, 241, 0.2);
+
+  /* —— 颜色：语义色 —— */
+  --me-success: #10b981;
+  --me-warning: #f59e0b;
+  --me-danger: #ef4444;
+  --me-warning-bg: rgba(245, 158, 11, 0.1);
+  --me-danger-bg: rgba(239, 68, 68, 0.1);
+
+  /* —— 颜色：JSON 高亮 —— */
+  --me-json-key: #60a5fa;
+  --me-json-string: #fbbf24;
+  --me-json-number: #34d399;
+  --me-json-bool: #f472b6;
+  --me-json-null: #94a3b8;
+
+  /* —— 间距 —— */
+  --me-sp-1: 4px;
+  --me-sp-2: 8px;
+  --me-sp-3: 12px;
+  --me-sp-4: 16px;
+  --me-sp-5: 20px;
+  --me-sp-6: 24px;
+  --me-sp-8: 32px;
+
+  /* —— 圆角 —— */
+  --me-radius-sm: 4px;
+  --me-radius: 6px;
+  --me-radius-md: 8px;
+  --me-radius-lg: 10px;
+  --me-radius-xl: 14px;
+
+  /* —— 阴影（基于黑色叠加，更精致） —— */
+  --me-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --me-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --me-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --me-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55), 0 4px 8px rgba(0, 0, 0, 0.35);
+
+  /* —— 字号（v0.4 整体上调一档，对中文更友好） —— */
+  --me-fs-xs: 11px;   /* 极弱提示（kbd / 状态栏 / hint） */
+  --me-fs-sm: 12px;   /* 次级文字（label / desc） */
+  --me-fs-base: 13px; /* 正文基础（输入框 / 列表项） */
+  --me-fs-md: 14px;   /* 面板标题 / 菜单项 */
+  --me-fs-lg: 15px;   /* 副标题 */
+  --me-fs-xl: 17px;   /* 大标题（预览占位标题） */
+
+  /* —— 字重 —— */
+  --me-fw-normal: 400;
+  --me-fw-medium: 500;
+  --me-fw-semibold: 600;
+
+  /* —— 行高 —— */
+  --me-lh-tight: 1.2;
+  --me-lh-base: 1.5;
+  --me-lh-relaxed: 1.7;
+
+  /* —— 过渡 —— */
+  --me-trans-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --me-trans: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --me-trans-slow: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* —— 字体 —— */
+  --me-font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --me-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, 'Liberation Mono', monospace;
+
+  /* —— 全局基线 —— */
+  background: var(--me-bg-base);
+  color: var(--me-text-2);
+  font-family: var(--me-font-sans);
+  font-size: var(--me-fs-base);
+  line-height: var(--me-lh-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============== 通用滚动条美化 ============== */
+.meta-editor-scope ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.meta-editor-scope ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.meta-editor-scope ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background var(--me-trans);
+}
+
+.meta-editor-scope ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+.meta-editor-scope ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ============== 滚动条占位稳定 ==============
+ * 防止内容超长产生滚动条时容器宽度抖动。
+ * scrollbar-gutter: stable 让浏览器始终预留滚动条空间，
+ * 即使没有滚动条也保持相同宽度。
+ */
+.meta-editor-scope [data-scroll-stable],
+.meta-editor-scope .property-content,
+.meta-editor-scope .tree-section,
+.meta-editor-scope .raw-editor {
+  scrollbar-gutter: stable;
+}
+
+/* ============== 全局 focus 规则 ============== */
+/* 移除所有 button 默认的 focus 描边（保留输入控件的 focus） */
+.meta-editor-scope button:focus,
+.meta-editor-scope button:focus-visible {
+  outline: none;
+}
+
+/* ============== 通用输入控件基础样式 ============== */
+.meta-editor-scope .me-input {
+  width: 100%;
+  background: var(--me-bg-input);
+  border: 1px solid var(--me-border);
+  color: var(--me-text-1);
+  padding: 7px 10px;
+  border-radius: var(--me-radius);
+  font-size: var(--me-fs-base);
+  font-family: inherit;
+  outline: none;
+  transition: all var(--me-trans-fast);
+  box-sizing: border-box;
+}
+
+.meta-editor-scope .me-input::placeholder {
+  color: var(--me-text-4);
+}
+
+.meta-editor-scope .me-input:hover {
+  border-color: var(--me-border-strong);
+}
+
+.meta-editor-scope .me-input:focus {
+  border-color: var(--me-border-focus);
+  box-shadow: 0 0 0 3px var(--me-primary-bg);
+}
+
+.meta-editor-scope .me-input.me-input-mono {
+  font-family: var(--me-font-mono);
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ============== 通用按钮样式 ============== */
+.meta-editor-scope .me-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--me-sp-1);
+  background: var(--me-bg-elevated);
+  color: var(--me-text-2);
+  border: 1px solid var(--me-border);
+  border-radius: var(--me-radius);
+  padding: 6px 12px;
+  font-size: var(--me-fs-base);
+  font-family: inherit;
+  font-weight: var(--me-fw-medium);
+  cursor: pointer;
+  transition: all var(--me-trans-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.meta-editor-scope .me-btn:hover {
+  background: var(--me-bg-hover);
+  border-color: var(--me-border-strong);
+  color: var(--me-text-1);
+}
+
+.meta-editor-scope .me-btn:active {
+  transform: translateY(1px);
+}
+
+.meta-editor-scope .me-btn-primary {
+  background: var(--me-primary);
+  border-color: var(--me-primary);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3);
+}
+
+.meta-editor-scope .me-btn-primary:hover {
+  background: var(--me-primary-hover);
+  border-color: var(--me-primary-hover);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+.meta-editor-scope .me-btn-sm {
+  padding: 4px 10px;
+  font-size: var(--me-fs-sm);
+}
+
+.meta-editor-scope .me-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.meta-editor-scope .me-btn-ghost:hover {
+  background: var(--me-bg-hover);
+}
+
+/* ============== Switch 开关 ============== */
+.meta-editor-scope .me-switch {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.meta-editor-scope .me-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.meta-editor-scope .me-switch-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--me-border-strong);
+  transition: var(--me-trans);
+  border-radius: 18px;
+}
+
+.meta-editor-scope .me-switch-slider::before {
+  content: '';
+  position: absolute;
+  height: 14px;
+  width: 14px;
+  left: 2px;
+  bottom: 2px;
+  background: #fff;
+  transition: var(--me-trans);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.meta-editor-scope .me-switch input:checked + .me-switch-slider {
+  background: var(--me-primary);
+}
+
+.meta-editor-scope .me-switch input:checked + .me-switch-slider::before {
+  transform: translateX(14px);
+}
+
+/* ============== Checkbox ============== */
+.meta-editor-scope .me-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--me-sp-2);
+  cursor: pointer;
+  font-size: var(--me-fs-base);
+  color: var(--me-text-2);
+  user-select: none;
+}
+
+.meta-editor-scope .me-checkbox input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--me-border-strong);
+  border-radius: 3px;
+  background: var(--me-bg-input);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--me-trans-fast);
+  flex-shrink: 0;
+}
+
+.meta-editor-scope .me-checkbox input:hover {
+  border-color: var(--me-primary);
+}
+
+.meta-editor-scope .me-checkbox input:checked {
+  background: var(--me-primary);
+  border-color: var(--me-primary);
+}
+
+.meta-editor-scope .me-checkbox input:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ============== Radio ============== */
+.meta-editor-scope .me-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--me-sp-2);
+  cursor: pointer;
+  font-size: var(--me-fs-sm);
+  color: var(--me-text-3);
+  user-select: none;
+  transition: color var(--me-trans-fast);
+}
+
+.meta-editor-scope .me-radio:hover {
+  color: var(--me-text-2);
+}
+
+.meta-editor-scope .me-radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--me-border-strong);
+  border-radius: 50%;
+  background: var(--me-bg-input);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--me-trans-fast);
+  flex-shrink: 0;
+}
+
+.meta-editor-scope .me-radio input:checked {
+  border-color: var(--me-primary);
+  border-width: 4px;
+}
+
+/* ============== Tag/Badge ============== */
+.meta-editor-scope .me-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: var(--me-fs-xs);
+  font-weight: var(--me-fw-medium);
+  border-radius: 3px;
+  background: var(--me-bg-hover);
+  color: var(--me-text-3);
+  letter-spacing: 0.3px;
+}
+
+.meta-editor-scope .me-tag-primary {
+  background: var(--me-primary-bg);
+  color: var(--me-primary-hover);
+}
+
+/* ============== 通用工具类 ============== */
+.meta-editor-scope .me-divider {
+  height: 1px;
+  background: var(--me-border);
+  margin: var(--me-sp-2) 0;
+}
+
+.meta-editor-scope .me-flex {
+  display: flex;
+}
+
+.meta-editor-scope .me-flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-editor-scope .me-mono {
+  font-family: var(--me-font-mono);
+  font-feature-settings: 'tnum' 1;
+}

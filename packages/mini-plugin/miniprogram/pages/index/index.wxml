@@ -1,0 +1,7 @@
+<!-- Web-view 内容 -->
+<web-view
+wx:if="{{isAuth}}"
+src="{{url}}"
+scroll="false"
+bindmessage="onMessage"
+></web-view>

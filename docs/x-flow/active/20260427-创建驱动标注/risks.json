@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "reqId": "20260427-创建驱动标注",
+  "createdAt": "2026-04-27T12:10:00+08:00",
+  "updatedAt": "2026-04-27T14:20:00+08:00",
+  "risks": [
+    {
+      "id": "RISK-DS001",
+      "category": "timing-conflict",
+      "severity": "medium",
+      "probability": "medium",
+      "description": "commitPendingAsFloor 内部会写 selectedConfigKey，InspectorPanel 立刻响应；若 watch 清理 pendingCreateKind 慢于 UI 渲染会出现混合中间态",
+      "strategy": "mitigate",
+      "mitigation": "Viewport watch 分支使用同步顺序 commitPending* → pendingCreateKind=null → setTool('select')，同一 microtask 内完成",
+      "needsUserDecision": false,
+      "discoveredAt": "2026-04-27T14:15:00+08:00",
+      "phase": "DESIGN_ARCHITECT"
+    },
+    {
+      "id": "RISK-DS002",
+      "category": "existing-system-interference",
+      "severity": "medium",
+      "probability": "low",
+      "description": "ESC 双档语义需兼容 pendingCreateKind 三态（idle / 创建意图中+无dragging / 无意图但工具为 region-select）",
+      "strategy": "mitigate",
+      "mitigation": "requestCancelSelection 内部清 pendingCreateKind；ESC 二档触发的 setTool('select') 在清完意图后执行安全",
+      "needsUserDecision": false,
+      "discoveredAt": "2026-04-27T14:15:00+08:00",
+      "phase": "DESIGN_ARCHITECT"
+    },
+    {
+      "id": "RISK-DS003",
+      "category": "circular-dependency",
+      "severity": "low",
+      "probability": "low",
+      "description": "sceneStore.startCreateFloor 调 useEditorStore().setTool()，两 store 互相引用",
+      "strategy": "accept",
+      "mitigation": "Pinia setup-store 在 action 内调用 useXxxStore() 是延迟绑定的安全模式；现有代码已有同类用法（scene→panels）",
+      "needsUserDecision": false,
+      "discoveredAt": "2026-04-27T14:15:00+08:00",
+      "phase": "DESIGN_ARCHITECT"
+    },
+    {
+      "id": "RISK-DS004",
+      "category": "build-integrity",
+      "severity": "low",
+      "probability": "low",
+      "description": "删除 Toolbar.vue 和 AnnotationBar.vue 后，若其他位置仍 import 会编译失败",
+      "strategy": "mitigate",
+      "mitigation": "IMPL 阶段删除前先全局 search_content 这两个文件名，确认只有 SplatStudio.vue 和 InspectorPanel.vue 引用",
+      "needsUserDecision": false,
+      "discoveredAt": "2026-04-27T14:15:00+08:00",
+      "phase": "DESIGN_ARCHITECT"
+    },
+    {
+      "id": "RISK-DS005",
+      "category": "state-corruption",
+      "severity": "low",
+      "probability": "low",
+      "description": "场景 unload 时若 pendingCreateKind 还有值，下次加载场景按钮会显示旧激活态",
+      "strategy": "mitigate",
+      "mitigation": "Viewport.teardownViewerSDK 补一行 pendingCreateKind = null，与现有 discardPendingSelection/setSelectionDragging(false) 同组清理",
+      "needsUserDecision": false,
+      "discoveredAt": "2026-04-27T14:15:00+08:00",
+      "phase": "DESIGN_ARCHITECT"
+    },
+    {
+      "id": "RISK-DS006",
+      "category": "state-corruption",
+      "severity": "low",
+      "probability": "low",
+      "description": "意图覆盖（Floor→Prop）时若有残留 pendingSelection 会被错误提交",
+      "strategy": "mitigate",
+      "mitigation": "startCreateFloor/Prop 内部先 discardPendingSelection() 再赋值新 kind",
+      "needsUserDecision": false,
+      "discoveredAt": "2026-04-27T14:15:00+08:00",
+      "phase": "DESIGN_ARCHITECT"
+    },
+    {
+      "id": "RISK-DS007",
+      "category": "regression",
+      "severity": "low",
+      "probability": "low",
+      "description": "addFloor/addProp 旧入口被其他地方依赖",
+      "strategy": "accept",
+      "mitigation": "保留旧 action，仅改变 UI 入口；Git 可回退",
+      "needsUserDecision": false,
+      "discoveredAt": "2026-04-27T14:15:00+08:00",
+      "phase": "DESIGN_ARCHITECT"
+    }
+  ]
+}

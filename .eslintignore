@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/
+*.min.js
+*.d.ts
+miniprogram_npm/
+typings/
+packages/mini-plugin/miniprogram/libs/
+packages/mini-plugin/plugin/libs/

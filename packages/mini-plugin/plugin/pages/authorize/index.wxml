@@ -1,0 +1,22 @@
+<view class="container">
+  <block wx:if="{{modelTypeList.length > 0}}" wx:for="{{modelTypeList}}" wx:key="modelType">
+    <block wx:if="{{item.modelType === modelType }}">
+      <block wx:if="{{isMobile && isPortrait}}">
+        <image class="background-image" src="{{item.imgPortraitUrl}}" mode="{{item.imgPortraitMode}}">
+          <image class="background-image2 {{item.closeClassNamePortrait}}" src="/static/img/activity/close_2.png" bind:tap="back"></image>
+        </image>
+      </block>
+      <block wx:else>
+        <image class="background-image" src="{{item.imgUrl}}" mode="{{item.imgMode}}">
+          <image class="background-image2-h-pc" src="/static/img/activity/close_2.png" bind:tap="back"></image>
+        </image>
+      </block>
+      <view class="button-container {{item.buttonClassName}}">
+        <button class="golden-button" bind:tap="onTap2">{{item.btnText}}</button>
+      </view>
+    </block>
+  </block>
+</view>
+<!-- <cover-view class="close-view">
+  <button bind:tap="onTest4">auth</button>
+</cover-view> -->

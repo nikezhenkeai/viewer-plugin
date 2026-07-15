@@ -1,0 +1,92 @@
+{
+  "name": "@tencent/viewer-sdk",
+  "version": "1.0.101",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "miniprogram": "miniprogram_dist",
+  "sideEffects": true,
+  "exports": {
+    ".": {
+      "types": {
+        "development": "./src/index.ts",
+        "default": "./dist/types/index.d.ts"
+      },
+      "development": "./src/index.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./mp": {
+      "types": {
+        "development": "./src/mp/index.ts",
+        "default": "./dist/types/mp/index.d.ts"
+      },
+      "development": "./src/mp/index.ts",
+      "import": "./dist/esm/mp/index.js",
+      "require": "./dist/cjs/mp/index.js"
+    },
+    "./mp/component": {
+      "types": {
+        "development": "./src/mp/component.ts",
+        "default": "./dist/types/mp/component.d.ts"
+      },
+      "development": "./src/mp/component.ts",
+      "import": "./dist/esm/mp/component.js",
+      "require": "./dist/cjs/mp/component.js",
+      "default": "./dist/cjs/mp/component.js"
+    }
+  },
+  "scripts": {
+    "dev": "tsc --project tsconfig.esm.json -w",
+    "prepublishOnly": "npm run build",
+    "build": "npm run build:types && npm run build:webpack && npm run copy:mp-assets",
+    "copy:mp-assets": "node scripts/copy-mp-assets.js",
+    "build:types": "tsc --project tsconfig.esm.json --emitDeclarationOnly --declaration --declarationDir dist/types",
+    "build:cjs": "tsc --project tsconfig.cjs.json",
+    "build:esm": "tsc --project tsconfig.esm.json",
+    "build:tsc": "npm run build:esm && npm run build:cjs",
+    "build:webpack": "webpack --config webpack.config.js",
+    "build:webpack:esm": "webpack --config webpack.config.js --config-name esm",
+    "build:webpack:cjs": "webpack --config webpack.config.js --config-name cjs",
+    "build:webpack:mp": "webpack --config webpack.config.js --config-name mp",
+    "start:webpack": "webpack serve",
+    "test": "npm run build:cjs && node --test test/**/*.test.mjs",
+    "publish:npm": "node scripts/publish.js",
+    "publish:pack": "node scripts/pack.js",
+    "sync:demo": "node scripts/sync-to-demo.js"
+  },
+  "files": [
+    "dist",
+    "miniprogram_dist"
+  ],
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.19.3",
+    "@mkkellogg/gaussian-splats-3d": "^0.4.7",
+    "@pmndrs/pointer-events": ">=6.0.0",
+    "@preact/signals-core": "^1.13.0",
+    "@react-three/fiber": ">=9.0.0",
+    "@react-three/uikit": ">=1.0.0",
+    "@sparkjsdev/spark": "^2.0.0",
+    "@tencent/spark": "^0.1.11",
+    "@tencent/spark2.0": "^0.0.3",
+    "@tencent/web-sdk": "^0.0.46",
+    "bitecs": "^0.3.40",
+    "gl-matrix": "^3.4.0",
+    "lil-gui": "^0.20.0",
+    "playcanvas": "^2.18.0",
+    "postprocessing": "^6.39.1",
+    "react": ">=18.0.0",
+    "stats.js": "^0.17.0",
+    "three": "^0.180.0",
+    "vconsole": "^3.15.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "@types/wechat-miniprogram": "^3.4.8",
+    "patch-package": "^8.0.1",
+    "ts-loader": "^9.2.6",
+    "webpack": "^5.52.0",
+    "webpack-cli": "^4.8.0",
+    "webpack-dev-server": "^4.2.1"
+  }
+}

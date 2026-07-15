@@ -1,0 +1,16 @@
+*.splat filter=lfs diff=lfs merge=lfs -text
+*.ksplat filter=lfs diff=lfs merge=lfs -text
+/public/models/Gothic_castle/Area1/800k_999radius.blend1 filter=lfs diff=lfs merge=lfs -text
+/public/models/Gothic_castle/Area1/800k_999radius.glb filter=lfs diff=lfs merge=lfs -text
+/public/models/Gothic_castle/Area1/800k_999radius.ply filter=lfs diff=lfs merge=lfs -text
+/public/models/Gothic_castle/Area2/600k_999radius.ply filter=lfs diff=lfs merge=lfs -text
+/public/models/Gothic_castle/Area3/700k_999radius.ply filter=lfs diff=lfs merge=lfs -text
+/public/models/Gothic_castle/Area1/800k_999radius.blend filter=lfs diff=lfs merge=lfs -text
+/public/blender/area3.blend1 filter=lfs diff=lfs merge=lfs -text
+/public/models/Gothic_castle/allblend.blend filter=lfs diff=lfs merge=lfs -text
+/public/models/tokyo/700k/Tokyo_street_700k.ply filter=lfs diff=lfs merge=lfs -text
+/public/models/tokyo/700k/tokyo.blend1 filter=lfs diff=lfs merge=lfs -text
+/public/models/tokyo/tokyo.blend filter=lfs diff=lfs merge=lfs -text
+/public/models/tokyo/tokyo.blend1 filter=lfs diff=lfs merge=lfs -text
+/public/models/tokyo/700k/Tokyo_street_700k_r999.ply filter=lfs diff=lfs merge=lfs -text
+/public/models/tokyo/700k/tokyo.blend filter=lfs diff=lfs merge=lfs -text

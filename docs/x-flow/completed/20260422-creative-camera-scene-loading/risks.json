@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "reqId": "20260422-creative-camera-scene-loading",
+  "risks": [
+    {
+      "id": "RISK-DA001",
+      "phase": "DESIGN_ARCHITECT",
+      "severity": "low",
+      "probability": "possible",
+      "category": "integration",
+      "description": "创造模式下 camera.position.clone() 每 300ms 调用一次，频繁克隆 Vector3",
+      "impact": "极微的性能开销",
+      "mitigation": "300ms 节流已存在，Vector3 克隆开销极小（3 个 float 拷贝），无需优化",
+      "strategy": "accept",
+      "status": "accepted",
+      "needsUserDecision": false,
+      "discussionStatus": "not_needed",
+      "createdAt": "2026-04-22T15:48:00+08:00"
+    },
+    {
+      "id": "RISK-DA002",
+      "phase": "DESIGN_ARCHITECT",
+      "severity": "low",
+      "probability": "unlikely",
+      "category": "integration",
+      "description": "创造模式初始相机位置与 startPoint 兜底逻辑的交互",
+      "impact": "初始加载时可能短暂加载错误区域",
+      "mitigation": "positionProvider 返回的是实际相机位置（setupInitialCamera 已设置），不触发 startPoint 兜底",
+      "strategy": "mitigate",
+      "status": "open",
+      "needsUserDecision": false,
+      "discussionStatus": "not_needed",
+      "createdAt": "2026-04-22T15:48:00+08:00"
+    }
+  ],
+  "lastUpdated": "2026-04-22T15:48:00+08:00"
+}

@@ -1,0 +1,6 @@
+*.ksplat !text !filter !merge !diff
+*.splat !text !filter !merge !diff
+*.blend !text !filter !merge !diff
+*.blend1 !text !filter !merge !diff
+*.ply !text !filter !merge !diff
+*.glb !text !filter !merge !diff

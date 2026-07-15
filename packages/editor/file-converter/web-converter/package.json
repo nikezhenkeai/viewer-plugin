@@ -1,0 +1,29 @@
+{
+  "name": "splat-studio-web-converter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "self-test": "echo \"Open SELF_TEST.md and run the browser checklist.\""
+  },
+  "dependencies": {
+    "@playcanvas/splat-transform": "2.1.0",
+    "fflate": "^0.8.2",
+    "pathe": "^2.0.3",
+    "playcanvas": "^2.18.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@types/node": "^24.12.3",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.0.11",
+    "vitest": "^4.1.6"
+  }
+}

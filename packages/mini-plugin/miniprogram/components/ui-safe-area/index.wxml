@@ -1,0 +1,13 @@
+<wxs module="m" src="./index.wxs"></wxs>
+
+<!-- <view
+  class="container"
+  style="
+    {{ !skipTop     ? m.getStyle('top', top, useMargin)       : '' }}
+    {{ !skipBottom  ? m.getStyle('bottom', bottom, useMargin) : '' }}
+    {{ !skipLeft    ? m.getStyle('left', left, useMargin)     : '' }}
+    {{ !skipRight   ? m.getStyle('right', right, useMargin)   : '' }}
+  "
+>
+  <slot></slot>
+</view> -->

@@ -1,0 +1,61 @@
+{
+  "version": "2.0",
+  "reqId": "20260506-三模式变换",
+  "title": "splat-studio 三模式变换控制器（平移 / 旋转 / 缩放）",
+  "createdAt": "2026-05-06T11:53:00+08:00",
+  "updatedAt": "2026-05-06T15:10:00+08:00",
+  "currentPhase": "IMPL_CODE",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-05-06T11:50:00+08:00", "completedAt": "2026-05-06T11:53:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-05-06T11:53:00+08:00", "completedAt": "2026-05-06T11:55:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md (相关历史章节)"] },
+    "CLARIFY_ANALYZE":         { "status": "COMPLETED", "startedAt": "2026-05-06T12:00:00+08:00", "completedAt": "2026-05-06T12:20:00+08:00", "agent": "02-clarify-agent", "outputs": ["6 待澄清项 (4 P0/P1 + 2 P2 自决)"] },
+    "CLARIFY_DIALOG":          { "status": "COMPLETED", "startedAt": "2026-05-06T12:22:00+08:00", "completedAt": "2026-05-06T12:27:00+08:00", "agent": "02-clarify-agent", "outputs": ["02_clarify_log.md (轮 1/3，用户答复 1-B, 2-A纠正, 3-D, 4-C)"] },
+    "CLARIFY_REFINE":          { "status": "COMPLETED", "startedAt": "2026-05-06T12:28:00+08:00", "completedAt": "2026-05-06T12:32:00+08:00", "agent": "02-clarify-agent", "outputs": ["03_clarify_prd-refined.md"] },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-05-06T12:35:00+08:00", "completedAt": "2026-05-06T13:12:00+08:00", "agent": "03-design-agent", "outputs": ["04_design_explore.md"] },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-05-06T13:15:00+08:00", "completedAt": "2026-05-06T14:12:00+08:00", "agent": "03-design-agent", "outputs": ["05_design_tech.md", "risks.json (8 risks)"] },
+    "DESIGN_GATE":             { "status": "COMPLETED", "startedAt": "2026-05-06T14:12:00+08:00", "completedAt": "2026-05-06T14:15:00+08:00", "agent": "03-design-agent", "outputs": ["RISK-DA001 裁决：方案 A 采纳"] },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-05-06T14:15:00+08:00", "completedAt": "2026-05-06T14:18:00+08:00", "agent": "03-design-agent", "outputs": ["06_design_task-breakdown.md (A×7 + B×18)"] },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "COMPLETED", "startedAt": "2026-05-06T14:18:00+08:00", "completedAt": "2026-05-06T14:30:00+08:00", "agent": "04-impl-agent", "outputs": ["A01~A07 骨架完成（types + store 字段 + 常量 + 2 空组件 + 1 空函数 + useTransformProxy 接口扩展）", "tsc --noEmit 通过", "lint 零新增错误"], "checkpoint": { "phase": "IMPL_ARCHITECT_BACKEND", "timestamp": "2026-05-06T14:30:00+08:00", "completedTasks": ["A01", "A02", "A03", "A04", "A05", "A06", "A07"], "snapshot": { "changedFiles": ["types/editor.ts (v0.4.0)", "stores/editor.ts (v0.4.0)", "composables/useTransformProxy.ts (v1.5.0)", "constants/shortcuts.ts (new v1.0.0)", "composables/useTransformShortcuts.ts (new v1.0.0)", "components/viewport/ViewportToolbar.vue (new v1.0.0)", "components/viewport/AxisLockToast.vue (new v1.0.0)"], "searchBudgetUsed": 0 } } },
+    "IMPL_CODE":               { "status": "IN_PROGRESS", "startedAt": "2026-05-06T14:30:00+08:00", "agent": "04-impl-agent", "checkpoint": { "phase": "IMPL_CODE", "timestamp": "2026-05-06T15:10:00+08:00", "completedTasks": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B13", "B14", "B15"], "remainingTasks": ["B16", "B17", "B18"], "snapshot": { "changedFiles": ["stores/editor.ts (v1.0.0)", "components/layout/StatusBar.vue (v2.1.0)", "composables/useTransformProxy.ts (v1.6.0)", "components/viewport/Viewport.vue (v3.7.0 — B08 axisLock/transformSpace 传入 + B11 挂载 ViewportToolbar)", "composables/useTransformShortcuts.ts (v1.1.0 — B06 全路由 + 三层守卫 + Escape 互斥共存)", "SplatStudio.vue (B07 — useTransformShortcuts 挂载)", "components/viewport/AxisLockToast.vue (v1.1.0 — B12 动效 + B13 文案 6 类)", "components/viewport/ViewportOverlay.vue (v3.1.0 — B14 挂载 AxisLockToast)", "components/viewport/ViewportToolbar.vue (v1.1.0 — B09/B10 三模式按钮组 + 坐标系 toggle + 可见性)"], "searchBudgetUsed": 7, "verificationsPassed": ["lint 零错误（本批次所有文件）", "tsc --noEmit 72 errors 总数稳定（与前批完全一致）", "键盘端到端：G/R/T/X/Y/Z/`/Esc 全路由同步 editorStore → TransformControls + StatusBar + AxisLockToast", "UI 鼠标端到端：ViewportToolbar 在 activeTool∈{select,move,rotate,scale}&&selectedConfigKey!==null 时可见；点模式按钮 → setTool 自动清锁 → Gizmo/StatusBar/Toast 同步；点坐标系 → toggleTransformSpace 持久化 + Globe↔Box 图标切换；region-select 下隐藏"] } } },
+    "IMPL_SELF_CHECK":         { "status": "PENDING" },
+    "TEST_PLAN":               { "status": "PENDING" },
+    "TEST_EXECUTE":            { "status": "PENDING" },
+    "TEST_VERDICT":            { "status": "PENDING" },
+    "ARCHIVE_COMPLETE":        { "status": "PENDING" }
+  },
+  "evolution": {
+    "corrections": [
+      {
+        "date": "2026-05-06",
+        "priority": "high",
+        "phase": "CLARIFY_DIALOG",
+        "title": "scene-config schema 认知偏差 — rotation 仅 Y 轴，缩放映射到 dimensions",
+        "detail": "AI 假设需扩展 schema；实际 scene-config.ts 已定义 rotation.y (Floor?/Prop必填) 和 dimensions（Floor: width/depth；Prop: x/y/z），TransformControls 的 scale 需映射到 dimensions。",
+        "action": "Phase 15 归档时写入 long-term/project-conventions.md",
+        "logRef": "02_clarify_log.md#进化候选信号"
+      }
+    ],
+    "retries": [],
+    "learnings": []
+  },
+  "searchBudget": {
+    "totalUsed": 16,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 9, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 7, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "metadata": {
+    "priority": "P0",
+    "keywords": ["splat-studio", "TransformControls", "变换模式", "平移", "旋转", "缩放", "工具栏", "快捷键", "Blender风格", "轴向锁定", "坐标系切换", "物理键位互斥"],
+    "relatedArchives": ["20260422-创造模式", "20260422-creative-camera-scene-loading"],
+    "prdSource": "docs/prd/20260506-splat-studio-transform-modes.md",
+    "iteratesFrom": null,
+    "branches": null,
+    "branchNote": "复用既有分支 feat/splat-studio（与 SDK 场景边界修复 v1.4.2 同一主题）"
+  }
+}

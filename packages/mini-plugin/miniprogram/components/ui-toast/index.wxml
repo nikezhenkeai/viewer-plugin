@@ -1,0 +1,8 @@
+<view class="ui-toast" wx:if="{{show && text !== ''}}">
+  <view class="container">
+    <block wx:if="{{iconImage && iconImage !== ''}}">
+      <image class="icon" mode="widthFixed" src="{{iconImage}}"></image>
+    </block>
+    <view class="text" wx:if="{{text && text !== ''}}">{{text}}</view>
+  </view>
+</view>

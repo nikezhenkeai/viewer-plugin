@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@tencent/viewer-plugin": ["packages/viewer-plugin/src"],
+      "@tencent/viewer-plugin/*": ["packages/viewer-plugin/src/*"],
+      "@tencent/scene-operator-template": ["packages/scene-operator-template/src"],
+      "@tencent/scene-operator-template/*": ["packages/scene-operator-template/src/*"],
+      "@tencent/mini-plugin": ["packages/mini-plugin/plugin/api"],
+      "@tencent/mini-plugin/*": ["packages/mini-plugin/plugin/*"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.tsx",
+    "packages/*/src/**/*.vue",
+    "packages/*/mp/**/*.ts",
+    "packages/*/mp/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "dist", "**/dist/**", "**/node_modules/**"]
+}

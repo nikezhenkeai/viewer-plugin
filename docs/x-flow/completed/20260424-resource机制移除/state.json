@@ -1,0 +1,45 @@
+{
+  "version": "2.0",
+  "reqId": "20260424-resource机制移除",
+  "title": "移除 Resource 机制，运行时对象下沉到 Module.state",
+  "createdAt": "2026-04-24T10:58:00+08:00",
+  "updatedAt": "2026-04-24T15:18:00+08:00",
+  "currentPhase": "COMPLETED",
+  "phases": {
+    "INIT_SETUP":              { "status": "COMPLETED", "startedAt": "2026-04-24T10:58:00+08:00", "completedAt": "2026-04-24T10:58:00+08:00", "agent": "01-init-agent", "outputs": ["01_init_prd.md"] },
+    "INIT_ARCHIVE_SCAN":       { "status": "COMPLETED", "startedAt": "2026-04-24T10:59:00+08:00", "completedAt": "2026-04-24T10:59:00+08:00", "agent": "01-init-agent", "notes": "docs/x-flow/completed/ 为空（父需求 20260422-渲染视口ECS模块 仍在 active/，state=COMPLETED 但未物理迁移）。通过 iteratesFrom 显式关联。" },
+    "CLARIFY_ANALYZE":         { "status": "COMPLETED", "startedAt": "2026-04-24T11:13:00+08:00", "completedAt": "2026-04-24T11:13:00+08:00", "agent": "02-clarify-agent", "notes": "PRD 通过 4 轮 ask_followup_question 澄清（Q1-Q4），覆盖所有关键决策；迭代父需求的基础设施在 12_archive_summary.md 和 ECS-002 中有清晰定义；无 P0/P1 待澄清项" },
+    "CLARIFY_DIALOG":          { "status": "SKIPPED", "notes": "无待澄清项" },
+    "CLARIFY_REFINE":          { "status": "SKIPPED", "notes": "无待澄清项，直接使用 01_init_prd.md 作为下游输入" },
+    "DESIGN_EXPLORE":          { "status": "COMPLETED", "startedAt": "2026-04-24T11:14:00+08:00", "completedAt": "2026-04-24T11:18:00+08:00", "agent": "03-design-agent", "notes": "三层记忆检索：迭代上下文优先。枚举 Resource 使用点：13 个文件共 97 处命中；Resource 共 6 个（Camera/OrbitControls/Renderer/LabelRenderer/Scene/Container）而非 PRD 预估的 1 个；9 个 Adapter 未命中 Resource（零改动）" },
+    "DESIGN_ARCHITECT":        { "status": "COMPLETED", "startedAt": "2026-04-24T11:18:00+08:00", "completedAt": "2026-04-24T11:46:00+08:00", "agent": "03-design-agent", "teamsMode": "single", "outputs": ["04_design_tech-design.md", "risks.json"], "notes": "用户决策：全部 A（ToneMapping static 保留 + ContainerResource → EngineContext.container）；6 个风险全部 closed/mitigated" },
+    "DESIGN_TASK_SPLIT":       { "status": "COMPLETED", "startedAt": "2026-04-24T11:47:00+08:00", "completedAt": "2026-04-24T11:48:00+08:00", "agent": "03-design-agent", "outputs": ["05_design_task-breakdown.md"], "notes": "8 个任务（Phase 09: 2，Phase 10: 7）覆盖 14 个文件（含 1 个整文件删除）" },
+    "IMPL_ARCHITECT_BACKEND":  { "status": "PENDING" },
+    "IMPL_CODE":               { "status": "COMPLETED", "startedAt": "2026-04-24T12:00:00+08:00", "completedAt": "2026-04-24T12:20:00+08:00", "agent": "04-implement-agent", "implProgress": { "currentTaskIndex": 7, "completedTasks": ["Task 10-2 init System 返回值化", "Task 10-3 RendererModule 改造 + 单例", "Task 10-4 ViewportModule 改造 + 单例", "Task 10-5 Renderer 3 个 System", "Task 10-6 Viewport 3 个 System", "Task 10-7 scene-manager 收尾", "Task 10-1 删除 types/resources.ts"], "completedFiles": ["packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/systems/camera-init-system.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/systems/renderer-init-system.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/renderer-module.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/viewport-module.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/systems/render-submit-system.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/systems/tone-mapping-system.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/systems/renderer-stats-system.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/systems/camera-config-system.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/systems/orbit-controls-system.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/systems/canvas-management-system.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/viewport/index.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/renderer/index.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/scene-manager.ts", "packages/viewer-sdk/src/infranstructure/viewers/scene-viewer/types/resources.ts (DELETED)"], "lastCompletedAt": "2026-04-24T12:20:00+08:00" }, "notes": "7 任务全部完成；14 个文件改动（13 修改 + 1 删除）；tsc --noEmit 对涉及文件零新增错误（仅预存 TS6133 基线警告）" },
+    "IMPL_SELF_CHECK":         { "status": "COMPLETED", "startedAt": "2026-04-24T12:20:00+08:00", "completedAt": "2026-04-24T12:25:00+08:00", "agent": "04-implement-agent", "outputs": ["06_impl_log.md", "07_impl_changed-files.md"], "notes": "tsc --noEmit 零新增错误；ESLint 零新增警告；14 个文件变更（含 1 删除）；外部 SDK API 零变化" },
+    "TEST_PLAN":               { "status": "COMPLETED", "startedAt": "2026-04-24T14:56:00+08:00", "completedAt": "2026-04-24T14:57:00+08:00", "agent": "05-test-agent", "outputs": ["08_test_plan.md"], "notes": "8 个 TC + 2 个 E2E 覆盖 7 个 PRD 目标" },
+    "TEST_EXECUTE":            { "status": "COMPLETED", "startedAt": "2026-04-24T14:57:00+08:00", "completedAt": "2026-04-24T15:01:00+08:00", "agent": "05-test-agent", "outputs": ["09_test_report.md"], "notes": "8 TC + 2 E2E 全部 PASS；vite dev 在 8082 端口 472ms 启动 + HTTP 200" },
+    "TEST_VERDICT":            { "status": "COMPLETED", "startedAt": "2026-04-24T15:01:00+08:00", "completedAt": "2026-04-24T15:02:00+08:00", "agent": "05-test-agent", "outputs": ["10_test_acceptance-checklist.md"], "notes": "总体 ACCEPT；7/7 验收项通过；零缺陷" },
+    "ARCHIVE_COMPLETE":        { "status": "COMPLETED", "startedAt": "2026-04-24T15:02:00+08:00", "completedAt": "2026-04-24T15:18:00+08:00", "agent": "06-archive-agent", "outputs": ["12_archive_summary.md"], "notes": "新增 ECS-002 v3.x + EVOL-20260424-003；待审阅 EVOL × 1（反 Cargo Cult 框架移植）；飞轮 ROI 13% 搜索预算 + 100% 风险预测准确率，首个自我修订型需求正反馈案例" }
+  },
+  "evolution": { "corrections": [], "retries": [], "learnings": [] },
+  "searchBudget": {
+    "totalUsed": 13,
+    "totalLimit": 100,
+    "byPhase": {
+      "DESIGN_EXPLORE": { "used": 13, "limit": 50 },
+      "IMPL_ARCHITECT_BACKEND": { "used": 0, "limit": 10 },
+      "IMPL_CODE": { "used": 0, "limit": 20 },
+      "TEST_EXECUTE": { "used": 0, "limit": 20 }
+    }
+  },
+  "context": {},
+  "metadata": {
+    "priority": "P0",
+    "keywords": ["ECS", "Resource", "反冗余", "RendererModule", "ViewportModule", "getModule", "__resource", "API 表面最小化", "职责分离"],
+    "relatedArchives": ["20260422-渲染视口ECS模块"],
+    "prdSource": "docs/prd/20260424-ecs-resource-removal.md",
+    "iteratesFrom": "20260422-渲染视口ECS模块",
+    "branches": null
+  }
+}

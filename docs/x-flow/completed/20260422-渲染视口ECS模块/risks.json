@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "reqId": "20260422-渲染视口ECS模块",
+  "risks": [
+    {
+      "id": "RISK-DA001",
+      "category": "integration",
+      "severity": "medium",
+      "probability": "possible",
+      "description": "初始化顺序：GaussianSplattingManager 构造时需要 camera/renderer，如果模块 init 时机不对会 NPE",
+      "strategy": "mitigate",
+      "mitigation": "ADR-004: ViewportModule.init() 和 RendererModule.init() 在 GaussianSplattingManager 创建前显式调用",
+      "status": "mitigated",
+      "relatedADR": "ADR-004"
+    },
+    {
+      "id": "RISK-DA002",
+      "category": "integration",
+      "severity": "medium",
+      "probability": "possible",
+      "description": "handleResize 跨模块联动：renderer.setSize 和 camera.aspect 需要同步更新",
+      "strategy": "mitigate",
+      "mitigation": "ADR-006: ViewportModule 统一处理 resize，通过 EngineContext 获取 renderer 引用",
+      "status": "mitigated",
+      "relatedADR": "ADR-006"
+    },
+    {
+      "id": "RISK-DA003",
+      "category": "integration",
+      "severity": "low",
+      "probability": "unlikely",
+      "description": "现有 OrbitControlModuleAdapter 与新 ViewportModule 冲突：OrbitControls.update() 被调用两次",
+      "strategy": "avoid",
+      "mitigation": "ADR-007: 注册 ViewportModule 后自动注销 OrbitControlModuleAdapter",
+      "status": "mitigated",
+      "relatedADR": "ADR-007"
+    },
+    {
+      "id": "RISK-DA004",
+      "category": "dependency",
+      "severity": "low",
+      "probability": "unlikely",
+      "description": "bitecs 包版本兼容性：^0.3.x 的 API 是否稳定",
+      "strategy": "accept",
+      "mitigation": "bitecs 0.3.x 是稳定版，API 已经成熟；安装时锁定具体版本",
+      "status": "accepted",
+      "relatedADR": "ADR-001"
+    },
+    {
+      "id": "RISK-DA005",
+      "category": "technical",
+      "severity": "low",
+      "probability": "unlikely",
+      "description": "animate() 中硬编码调用移除不完整：遗漏某个 render/update 调用导致功能缺失",
+      "strategy": "mitigate",
+      "mitigation": "PRD §4 迁移映射表逐行对照；移除硬编码时逐项验证",
+      "status": "mitigated",
+      "relatedADR": null,
+      "closedAt": "2026-04-24T02:15:00+08:00",
+      "closeEvidence": "scene-manager.ts:313-316 注释确认 orbitControls.update / renderer.render / labelRenderer.render 已迁移到 ViewportModule/RendererModule；Phase 13 T2.1 验证构造函数内零 this.xxx 访问"
+    }
+  ]
+}
